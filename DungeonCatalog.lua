@@ -627,8 +627,8 @@ local extra = {
 			},
 			{
 				id = 2283, name = "Necklace Recovery", minLevel = 37, side = "Horde",
-				drop = true,
-				tip = "The shattered necklace drops from Shadowforge dwarves outside Uldaman.",
+				start = { mapId = 1454, x = 59.50, y = 36.60, npc = "Dran Droffers" },
+				tip = "Dran Droffers wants a necklace found inside Uldaman.",
 			},
 			{
 				id = 2198, name = "The Shattered Necklace", minLevel = 37, side = "Alliance",
@@ -1123,8 +1123,8 @@ local extra = {
 			},
 			{
 				id = 4742, name = "Seal of Ascension", minLevel = 57,
-				drop = true,
-				tip = "The unadorned seal and the three gemstones drop in Lower Blackrock Spire.",
+				inside = true,
+				tip = "Find the Scarshield Infiltrator inside. The unadorned seal and the three gemstones drop there too.",
 			},
 			{
 				id = 4788, name = "The Final Tablets", minLevel = 40,
@@ -1272,11 +1272,11 @@ local extra = {
 				tip = "Lorekeeper Lydros in the Athenaeum wants Hydrospawn's essence from the East wing.",
 			},
 			{
-				id = 7488, name = "Lethtendris's Web", minLevel = 54, side = "Horde",
+				id = 7489, name = "Lethtendris's Web", minLevel = 54, side = "Horde",
 				start = { mapId = 1444, x = 76.00, y = 43.00, npc = "Talo Thornhoof" },
 			},
 			{
-				id = 7489, name = "Lethtendris's Web", minLevel = 54, side = "Alliance",
+				id = 7488, name = "Lethtendris's Web", minLevel = 54, side = "Alliance",
 				start = { mapId = 1444, x = 30.00, y = 46.00, npc = "Latronicus Moonspear" },
 			},
 		},
@@ -1494,7 +1494,7 @@ local extra = {
 }
 
 local notes = {
-	[483] = { npcId = 2078, about = "Athridas Bearmantle in Dolanaar wants the four relics from the chests inside Ban'ethil. Gnarlpine Corruption comes first." },
+	[483] = { about = "Athridas Bearmantle in Dolanaar wants the four relics from the chests inside Ban'ethil. Gnarlpine Corruption comes first." },
 	[2541] = { about = "Oben Rageclaw inside Ban'ethil wants a shaman voodoo charm from the Gnarlpine." },
 	[2561] = { about = "After the charm is studied, Oben asks you to free his body deeper in the den." },
 	[99053] = { about = "Sentinel Lynessa Duskblossom is trapped on the lower floor. Walk her out to the road." },
@@ -1582,7 +1582,7 @@ local notes = {
 	[17] = { about = "Ghak Healtouch in Thelsamar wants the Uldaman reagent run finished." },
 	[2342] = { about = "Patrick Garrett in the Undercity wants the reclaimed treasures from Uldaman." },
 	[2202] = { about = "Jarkal Mossmeld in Kargath wants the Uldaman reagent run finished." },
-	[2283] = { about = "The shattered necklace starts the Horde Uldaman jewelry chain." },
+	[2283] = { about = "Dran Droffers in Orgrimmar sends you to find a necklace lost inside Uldaman. It starts the Horde jewelry chain." },
 	[2198] = { about = "The shattered necklace starts the Alliance Uldaman jewelry chain." },
 	[2278] = { about = "The Platinum Discs wait in the chamber after Archaedas." },
 	[2768] = { about = "Bilgewhizzle in Gadgetzan wants the divino-matic rod from Zul'Farrak." },
@@ -1684,9 +1684,9 @@ local notes = {
 	[7703] = { about = "Captain Kromcrush in Dire Maul North wants the Gauntlet of Gordok Might from Prince Tortheldrin in the West wing." },
 	[7461] = { about = "The Shen'dralar Ancient in Dire Maul West wants the madness inside ended." },
 	[7507] = { about = "A dusty tome in the West wing library starts Nostro's Compendium. Take the book to Lorekeeper Lydros." },
-	[7488] = { about = "Talo Thornhoof in Camp Mojache wants Lethtendris's web from Dire Maul East." },
+	[7489] = { about = "Talo Thornhoof in Camp Mojache wants Lethtendris's web from Dire Maul East." },
 	[7481] = { about = "Sage Korolusk in Camp Mojache wants the Elven Legends book from Dire Maul North." },
-	[7489] = { about = "Latronicus Moonspear at Feathermoon wants Lethtendris's web from Dire Maul East." },
+	[7488] = { about = "Latronicus Moonspear at Feathermoon wants Lethtendris's web from Dire Maul East." },
 	[7482] = { about = "Scholar Runethorn at Feathermoon wants the Elven Legends book from Dire Maul North." },
 	[5382] = { about = "Eva Sarkhoff at Caer Darrow wants the Butcher killed in Scholomance." },
 	[5383] = { about = "Eva Sarkhoff wants Krastinov's bag after the Butcher falls." },

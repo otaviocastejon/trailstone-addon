@@ -91,7 +91,7 @@ local function run(tongue)
 			ns.Viewer:Update()
 			look("window, " .. tab .. at, ns.Viewer.frame)
 		end
-		ns.Viewer:OpenDungeon("wailing")
+		ns.Viewer:OpenDungeon("wc")
 		look("window, a dungeon" .. at, ns.Viewer.frame)
 		ns.Viewer.frame:Hide()
 		ns.Crossroads:Open()

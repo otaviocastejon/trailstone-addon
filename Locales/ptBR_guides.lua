@@ -4303,8 +4303,8 @@ Ele quer um boneco de alvo avançado, que os engenheiros fazem.
 ]])
 
 ns:RegisterWords("dungeons", [[
-The satchel starts from a drop inside Ragefire Chasm.
-A sacola que inicia a missão é um saque dentro das {a2437|Ragefire Chasm}.
+Maur Grimtotem's body inside Ragefire Chasm gives this.
+O corpo de Maur Grimtotem, dentro das {a2437|Ragefire Chasm}, oferece esta missão.
 Take the Burning Blade work at Skull Rock, then return to Thrall.
 Aceite o trabalho sobre a Lâmina Ardente na {a817|Skull Rock} e depois volte a falar com Thrall.
 Take the insignia to Neeru Fireblade in the Cleft of Shadow, then return to Thrall.
@@ -4353,8 +4353,8 @@ VanCleef drops the letter. It opens the Stockade chain later.
 VanCleef deixa cair a carta. Ela abre a série de {a717|The Stockade} mais tarde.
 Argent Guard Thaelrid offers this inside Blackfathom Deeps.
 Argent Guard Thaelrid oferece esta missão dentro das {a719|Blackfathom Deeps}.
-A damp note from a tide priestess outside the instance starts this.
-Um bilhete úmido de uma sacerdotisa das marés fora da instância inicia esta missão.
+Bring Je'neu the damp note from a tide priestess first.
+Antes, leve a Je'neu o bilhete úmido de uma sacerdotisa das marés.
 Turn this in to Argent Guard Thaelrid inside Blackfathom Deeps.
 Entregue esta missão a Argent Guard Thaelrid dentro das {a719|Blackfathom Deeps}.
 Argent Guard Thaelrid offers this inside. In Search of Thaelrid is the outdoor lead-in.
@@ -4373,8 +4373,8 @@ Rahauro in Thunder Bluff sends you into Ragefire Chasm to test yourself against 
 Rahauro, no {a1638|Thunder Bluff}, envia você às {a2437|Ragefire Chasm} para testar sua força contra o culto de lá.
 Rahauro wants Maur Grimtotem's satchel from Ragefire Chasm. This opens the return trip.
 Rahauro quer a sacola de Maur Grimtotem, que está nas {a2437|Ragefire Chasm}. Isso abre a viagem de volta.
-The satchel starts as a drop inside Ragefire Chasm. Take it back to Rahauro in Thunder Bluff.
-A sacola que inicia a missão é um saque dentro das {a2437|Ragefire Chasm}. Leve-a a Rahauro no {a1638|Thunder Bluff}.
+Find Maur Grimtotem's body inside Ragefire Chasm, then take the satchel back to Rahauro in Thunder Bluff.
+Encontre o corpo de Maur Grimtotem dentro das {a2437|Ragefire Chasm} e depois leve a sacola a Rahauro em {a1638|Thunder Bluff}.
 Thrall wants the Burning Blade threat in Orgrimmar finished. Hidden Enemies is the last step of that chain.
 Thrall quer acabar com a ameaça da Lâmina Ardente em {a1637|Orgrimmar}. Hidden Enemies é o último passo dessa série.
 Thom Filch in Old Ironforge wants dwarven heirlooms gathered from the Hall of Thanes.
@@ -4453,8 +4453,8 @@ Je'neu Sancrea wants the ruined fathom stone work finished inside Blackfathom De
 Je'neu Sancrea quer concluir o trabalho da pedra abissal arruinada dentro das {a719|Blackfathom Deeps}.
 Argent Guard Thaelrid inside Blackfathom Deeps asks Horde adventurers to stop the twilight work.
 Argent Guard Thaelrid, dentro das {a719|Blackfathom Deeps}, pede aos aventureiros da Horda que detenham o trabalho do Crepúsculo.
-A damp note from a tide priestess outside the instance starts Allegiance to the Old Gods.
-Um bilhete úmido de uma sacerdotisa das marés fora da instância inicia Allegiance to the Old Gods.
+Je'neu Sancrea at Zoram Strand wants Lorgus Jett killed inside Blackfathom Deeps. Bring him the damp note from a tide priestess first.
+Je'neu Sancrea, na {a414|The Zoram Strand}, quer que você mate Lorgus Jett dentro das {a719|Blackfathom Deeps}. Antes, leve a ele o bilhete úmido de uma sacerdotisa das marés.
 Gerrig Bonegrip in Ironforge wants Lorgalis manuscript pages from Blackfathom Deeps.
 Gerrig Bonegrip, em {a1537|Ironforge}, quer páginas do manuscrito de Lorgalis das {a719|Blackfathom Deeps}.
 Gershala Nightwhisper in Auberdine wants the corrupted brain stems from Blackfathom Deeps.
@@ -4549,6 +4549,8 @@ Finish the Ironforge threat chain, then kill Ambassador Infernus at Angor Fortre
 Conclua a série da ameaça em {a1537|Ironforge} e depois mate Ambassador Infernus na {a338|Angor Fortress}.
 The shattered necklace drops from Shadowforge dwarves outside Uldaman.
 Os anões Umbraforja fora de {a1337|Uldaman} deixam cair o colar despedaçado.
+Dran Droffers wants a necklace found inside Uldaman.
+Dran Droffers quer que você ache um colar dentro de {a1337|Uldaman}.
 The Discs of Norgannon sit in the chamber after Archaedas.
 Os Discos de Norgannon estão na câmara depois de Archaedas.
 Cavindra waits outside the inner instance. The Celebrian Diamond comes from Lord Vyletongue on this purple path.
@@ -4577,8 +4579,8 @@ The feathered charm necklace drops inside Blackmaw Hold.
 O colar de amuletos com penas cai dentro da {a1216|Blackmaw Hold}.
 Warosh patrols near the start of Lower Blackrock Spire.
 Warosh patrulha perto do começo da parte inferior do {a1583|Blackrock Spire}.
-The unadorned seal and the three gemstones drop in Lower Blackrock Spire.
-O selo sem adornos e as três gemas caem na parte inferior do {a1583|Blackrock Spire}.
+Find the Scarshield Infiltrator inside. The unadorned seal and the three gemstones drop there too.
+Encontre Scarshield Infiltrator lá dentro. O selo sem adornos e as três gemas também caem lá.
 The command letter drops from Overlord Wyrmthalak. Take it to Marshal Maxwell.
 Overlord Wyrmthalak deixa cair a carta de comando. Leve-a a Marshal Maxwell.
 The torn field journal sits at the abandoned camp just inside the terrace.
@@ -4783,8 +4785,8 @@ Patrick Garrett in the Undercity wants the reclaimed treasures from Uldaman.
 Patrick Garrett, na {a1497|Undercity}, quer os tesouros recuperados de {a1337|Uldaman}.
 Jarkal Mossmeld in Kargath wants the Uldaman reagent run finished.
 Jarkal Mossmeld, em {a340|Kargath}, quer concluir a busca de reagentes em {a1337|Uldaman}.
-The shattered necklace starts the Horde Uldaman jewelry chain.
-O colar despedaçado inicia a série de joias da Horda em {a1337|Uldaman}.
+Dran Droffers in Orgrimmar sends you to find a necklace lost inside Uldaman. It starts the Horde jewelry chain.
+Dran Droffers, em {a1637|Orgrimmar}, manda você achar um colar perdido dentro de {a1337|Uldaman}. Isso inicia a série de joias da Horda.
 The shattered necklace starts the Alliance Uldaman jewelry chain.
 O colar despedaçado inicia a série de joias da Aliança em {a1337|Uldaman}.
 The Platinum Discs wait in the chamber after Archaedas.

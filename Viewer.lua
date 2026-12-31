@@ -574,10 +574,16 @@ function Viewer:Open(tab)
 	self.frame:Show()
 end
 
-function Viewer:OpenDungeon(id)
+-- A dungeon opens with its first quest beside it. Closing that panel keeps it closed.
+function Viewer:PickDungeon(id)
 	self:ResetDungeonPick()
 	self.dungeonId = id
 	self.dungeonResetScroll = true
+	self.dungeonFirst = true
+end
+
+function Viewer:OpenDungeon(id)
+	self:PickDungeon(id)
 	self:Open("dungeons")
 end
 
@@ -810,6 +816,14 @@ function Viewer:CreateDungeonDetail(frame)
 	local model = CreateFrame("PlayerModel", nil, portraitBack)
 	model:SetPoint("TOPLEFT", 2, -2)
 	model:SetPoint("BOTTOMRIGHT", -2, 2)
+	model:SetScript("OnModelLoaded", function(self)
+		if panel.portraitKey and panel.portraitKey ~= "icon" then
+			panel.portraitSeen = true
+			pcall(self.SetPortraitZoom, self, 1)
+			self:SetAlpha(1)
+			panel.fallback:Hide()
+		end
+	end)
 	panel.model = model
 
 	local fallback = portraitBack:CreateTexture(nil, "ARTWORK")
@@ -917,50 +931,34 @@ function Viewer:CreateDungeonDetail(frame)
 	placeDungeonDetail(panel, frame)
 end
 
-local function modelIsShown(model)
-	if not model or not model.IsShown then
-		return false
+-- The game draws only creatures it knows. For any other the call says nothing,
+-- so the icon stands until the model reports itself, and we ask a few more times.
+local PORTRAIT_TRIES = { 0.5, 1.5, 4 }
+
+local function askPortrait(panel, npcId, try)
+	if panel.portraitKey ~= npcId or panel.portraitSeen then
+		return
 	end
-	local ok, shown = pcall(model.IsShown, model)
-	return ok and shown and true or false
+	pcall(panel.model.SetCreature, panel.model, npcId)
+	if not panel.portraitSeen and PORTRAIT_TRIES[try] then
+		C_Timer.After(PORTRAIT_TRIES[try], function()
+			askPortrait(panel, npcId, try + 1)
+		end)
+	end
 end
 
-local function showPortrait(panel, npcId, fallbackTexture)
-	local key = npcId or ("icon:" .. tostring(fallbackTexture or ""))
-	if panel.portraitKey == key then
-		if npcId and modelIsShown(panel.model) then
-			return
-		end
-		if not npcId and panel.fallback and panel.fallback:IsShown() then
-			return
-		end
+local function showPortrait(panel, npcId, icon)
+	panel.fallback:SetTexture(icon)
+	if panel.portraitKey == (npcId or "icon") then
+		return
 	end
-	panel.portraitKey = key
-	local shown = false
-	if npcId and panel.model then
-		panel.model:Show()
-		if panel.model.ClearModel then
-			pcall(panel.model.ClearModel, panel.model)
-		end
-		if panel.model.SetCreature then
-			shown = pcall(panel.model.SetCreature, panel.model, npcId)
-		end
-		if shown and panel.model.SetPortraitZoom then
-			pcall(panel.model.SetPortraitZoom, panel.model, 1)
-		end
-		if shown and panel.model.SetCamDistanceScale then
-			pcall(panel.model.SetCamDistanceScale, panel.model, 1)
-		end
-	end
-	if shown then
-		panel.fallback:Hide()
-		panel.model:Show()
-	else
-		if panel.model then
-			panel.model:Hide()
-		end
-		panel.fallback:SetTexture(fallbackTexture or "Interface\\GossipFrame\\AvailableQuestIcon")
-		panel.fallback:Show()
+	panel.portraitKey = npcId or "icon"
+	panel.portraitSeen = false
+	panel.fallback:Show()
+	pcall(panel.model.ClearModel, panel.model)
+	panel.model:SetAlpha(0)
+	if npcId then
+		askPortrait(panel, npcId, 1)
 	end
 end
 
@@ -1032,6 +1030,9 @@ function Viewer:ShowDungeonDetail(quest)
 	Skin.Ink(panel.place, "muted")
 	panel.status:SetText(ns.Dungeons:StatusText(quest))
 	Skin.Ink(panel.status, "muted")
+	-- A long name or place reaches below the portrait; the text starts under both.
+	local beside = 18 + Skin.TextHeight(panel.giver, "body") + Skin.TextHeight(panel.place, "caption") + Skin.TextHeight(panel.status, "caption")
+	panel.about:SetPoint("TOPLEFT", panel.portraitBack, "BOTTOMLEFT", 0, -14 - math.max(0, beside - 84))
 	ns:LoadWords("dungeons")
 	panel.about:SetText(ns:Say((note and note.about) or quest.tip or ""))
 	Skin.Ink(panel.about, "text")
@@ -1076,7 +1077,7 @@ function Viewer:ShowDungeonDetail(quest)
 	Skin.Ink(panel.rep, "muted")
 	placeDungeonDetail(panel, frame)
 	panel:Show()
-	showPortrait(panel, note and note.npcId, ns.Dungeons:QuestIcon(quest))
+	showPortrait(panel, ns.Dungeons:Giver(quest), ns.Dungeons:QuestIcon(quest))
 end
 
 function Viewer:CreateDungeonRow(index)
@@ -1110,10 +1111,7 @@ function Viewer:CreateDungeonRow(index)
 			if Viewer.frame and Viewer.frame.dungeonsScroll then
 				Viewer.dungeonListScroll = Viewer.frame.dungeonsScroll:GetVerticalScroll()
 			end
-			Viewer.dungeonId = self.dungeonId
-			Viewer.dungeonQuestId = nil
-			Viewer.dungeonResetScroll = true
-			Viewer:HideDungeonDetail()
+			Viewer:PickDungeon(self.dungeonId)
 			Viewer:UpdateDungeons()
 		end
 	end)
@@ -1160,6 +1158,10 @@ function Viewer:UpdateDungeons()
 		frame.dungeonBack:Show()
 		frame.dungeonStart:Show()
 		local quests = ns.Dungeons:VisibleQuests(dungeon)
+		if self.dungeonFirst then
+			self.dungeonFirst = nil
+			self.dungeonQuestId = quests[1] and quests[1].id
+		end
 		for i = 1, #quests do
 			local quest = quests[i]
 			shown = shown + 1
