@@ -85,7 +85,20 @@ function Report:Text(kind)
 	if #left > 0 then
 		add("Left out", table.concat(left, ", ", 1, math.min(#left, 20)))
 	end
-	add("Last error", ns.Events.lastError or "none")
+	local errors = ns.Events.errors
+	for i = 1, #errors do
+		local entry = errors[i]
+		add("Error", (entry.count > 1 and entry.count .. " times: " or "") .. entry.text:sub(1, 300))
+		if entry.stack then
+			lines[#lines + 1] = entry.stack:sub(1, 500)
+		end
+	end
+	if ns.Events.moreErrors then
+		add("Other errors", ns.Events.moreErrors)
+	end
+	if #errors == 0 then
+		add("Error", "none")
+	end
 	return table.concat(lines, "\n")
 end
 

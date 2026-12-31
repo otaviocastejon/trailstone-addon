@@ -2,7 +2,7 @@
 
 local ADDON, ns = ...
 
-ns.VERSION = "0.65.0"
+ns.VERSION = "0.65.1"
 ns.SCHEMA = 8
 -- Where reports go. The game opens no browser, so the player copies it.
 ns.REPORTS = "github.com/otaviocastejon/trailstone-addon/issues"
@@ -15,12 +15,11 @@ local Compat = ns.Compat
 local L = ns.L
 
 local accountDefaults = {
-	schemaVersion = ns.SCHEMA,
 	frame = { point = "CENTER", x = -300, y = 20 },
 	card = { point = "TOPRIGHT", x = -350, y = -250, shown = true },
 	arrow = { point = "TOP", x = 0, y = -140 },
 	skills = { point = "LEFT", x = 24, y = 40 },
-	minimap = { hide = false, angle = 305 },
+	minimap = { hide = false },
 	locked = false,
 	hideCompleted = true,
 	showArrow = true,
@@ -36,7 +35,6 @@ local accountDefaults = {
 }
 
 local charDefaults = {
-	schemaVersion = ns.SCHEMA,
 	currentGuideId = nil,
 	currentStep = 1,
 	confirmed = {},
@@ -88,6 +86,11 @@ end
 function ns:InitDB()
 	TrailstoneDB = TrailstoneDB or {}
 	TrailstoneCharDB = TrailstoneCharDB or {}
+	-- Asked before the defaults fill the gaps. Empty is new, and data without a version is older than versions.
+	local function savedVersion(data)
+		return data.schemaVersion or next(data) == nil and ns.SCHEMA or 0
+	end
+	local account, character = savedVersion(TrailstoneDB), savedVersion(TrailstoneCharDB)
 
 	if TrailstoneDB.currentGuideId and not TrailstoneCharDB.currentGuideId then
 		TrailstoneCharDB.currentGuideId = TrailstoneDB.currentGuideId
@@ -115,21 +118,16 @@ function ns:InitDB()
 		TrailstoneDB.skills.x = 24
 		TrailstoneDB.skills.y = 40
 	end
-	if (TrailstoneDB.schemaVersion or 0) < 5 then
-		TrailstoneDB.minimap = TrailstoneDB.minimap or {}
-		TrailstoneDB.minimap.angle = 305
+	if account < 5 then
 		TrailstoneDB.minimap.hide = false
 	end
-	if (TrailstoneDB.schemaVersion or 0) < 6 then
+	if account < 6 then
 		TrailstoneDB.showArrow = true
 		TrailstoneDB.showWaypoints = true
 		TrailstoneDB.showAdvice = true
 		TrailstoneDB.scale = 1
 	end
-	if (TrailstoneCharDB.schemaVersion or 0) < 7 then
-		TrailstoneCharDB.skipped = TrailstoneCharDB.skipped or {}
-	end
-	if (TrailstoneCharDB.schemaVersion or 0) < 8 then
+	if character < 8 then
 		-- Older keys were step numbers, which move when a route gains a step.
 		TrailstoneCharDB.confirmed = {}
 		TrailstoneCharDB.skipped = {}

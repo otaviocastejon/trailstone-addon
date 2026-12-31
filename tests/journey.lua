@@ -111,10 +111,10 @@ function GetTrainerServiceInfo(i) return "Lesson " .. i, "", "available" end
 function GetTrainerServiceCost() return price end
 local function visit() Client:Fire("TRAINER_SHOW") Client:Fire("TRAINER_CLOSED") Client:Flush() end
 visit()
-check("a class trainer sets the price of the class", ns.cachedClassCost == 16000, ns.cachedClassCost)
+check("a class trainer sets the price of the class", ns.Skills:TotalCost() == 16000, ns.Skills:TotalCost())
 teaches, price = 2, 50
 visit()
-check("a profession trainer does not", ns.cachedClassCost == 16000 and ns.cachedProfessionCost == nil, ns.cachedClassCost)
+check("a profession trainer does not", ns.Skills:TotalCost() == 16000 and ns.cachedProfessionCost == nil, ns.Skills:TotalCost())
 
 C_Container = C_Container or {}
 C_Container.GetContainerNumFreeSlots = function(bag)

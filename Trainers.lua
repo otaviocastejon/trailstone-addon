@@ -845,8 +845,11 @@ function ns:GuideToClassTrainer()
 		y = trainer.y,
 	}
 	local pending = ns.Skills and ns.Skills:Count() or 0
+	local cost, exact = 0, false
 	if pending > 0 then
-		local cost, exact = ns.Professions:ClassTrainCost()
+		cost, exact = ns.Skills:TotalCost()
+	end
+	if cost > 0 then
 		local costText = exact and ns:FormatMoney(cost) or L["about %s"]:format(ns:FormatMoney(cost))
 		self:Print(L["Guiding to %s in %s. Training costs %s."]:format(trainer.name, trainer.town, costText))
 	else
@@ -1036,8 +1039,10 @@ function ns:DescribeTrainerNav()
 	if self.nav.kind == "class" then
 		local pending = ns.Skills and ns.Skills:Count() or 0
 		if pending > 0 then
-			local cost, exact = ns.Professions:ClassTrainCost()
-			costText = exact and ns:FormatMoney(cost) or L["about %s"]:format(ns:FormatMoney(cost))
+			local cost, exact = ns.Skills:TotalCost()
+			if cost > 0 then
+				costText = exact and ns:FormatMoney(cost) or L["about %s"]:format(ns:FormatMoney(cost))
+			end
 		end
 	else
 		local skill

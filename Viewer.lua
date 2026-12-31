@@ -1636,9 +1636,9 @@ function Viewer:Services()
 	local pending = ns.Skills:Count()
 	local note
 	if pending > 0 then
-		local cost, exact = ns.Professions:ClassTrainCost()
+		local cost, exact = ns.Skills:TotalCost()
 		note = L["%d skills ready"]:format(pending)
-		if cost then
+		if cost > 0 then
 			note = note .. ", " .. (exact and L["Cost: %s"] or L["About %s"]):format(ns:FormatMoney(cost))
 		end
 	end

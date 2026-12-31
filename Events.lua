@@ -2,12 +2,28 @@
 
 local ADDON, ns = ...
 
-ns.Events = { counts = {} }
+ns.Events = { counts = {}, errors = {} }
 local Events = ns.Events
 
--- Every error is kept for the report, then goes on to the game's own handler.
+local KEPT_ERRORS = 3
+local seen = {}
+
+-- The first errors are kept for the report, since later ones are often only their echo.
+-- One that repeats many times a second is counted, and the game's own handler hears of it once.
 local function onError(err)
-	Events.lastError = tostring(err)
+	local text = tostring(err)
+	local known = seen[text]
+	if known then
+		known.count = known.count + 1
+		return
+	end
+	known = { text = text, count = 1, stack = debugstack and debugstack(2, 6, 0) or nil }
+	seen[text] = known
+	if #Events.errors < KEPT_ERRORS then
+		Events.errors[#Events.errors + 1] = known
+	else
+		Events.moreErrors = (Events.moreErrors or 0) + 1
+	end
 	geterrorhandler()(err)
 end
 
@@ -22,6 +38,16 @@ function Events.After(seconds, work)
 	C_Timer.After(seconds, function() Events.Try(work) end)
 end
 
+-- xpcall takes no arguments in every Lua, so they wait here. They are read at once, so an event inside an event is safe.
+local handler, count, args = nil, 0, {}
+local function run()
+	return handler(unpack(args, 1, count))
+end
+local function call(work, ...)
+	handler, count, args = work, select("#", ...), { ... }
+	xpcall(run, onError)
+end
+
 local frame = CreateFrame("Frame")
 local listeners = {}
 
@@ -32,10 +58,7 @@ frame:SetScript("OnEvent", function(_, event, ...)
 	end
 	Events.counts[event] = (Events.counts[event] or 0) + 1
 	for i = 1, #list do
-		local ok, err = pcall(list[i], event, ...)
-		if not ok then
-			onError(err)
-		end
+		call(list[i], event, ...)
 	end
 end)
 

@@ -74,7 +74,6 @@ local indoorRadius = {
 	[5] = 25,
 }
 
-local lastError
 
 local function frameNumber(frame, method)
 	if not frame or not frame[method] then
@@ -370,14 +369,7 @@ function Waypoint:Create()
 				return
 			end
 			Waypoint.elapsed = 0
-			local ok, err = pcall(Waypoint.Update, Waypoint)
-			if not ok and err ~= lastError then
-				lastError = err
-				ns.Events.lastError = tostring(err)
-				if ns.Print then
-					ns:Print(tostring(err))
-				end
-			end
+			ns.Events.Try(Waypoint.Update, Waypoint)
 		end)
 	end
 end

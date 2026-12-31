@@ -89,24 +89,6 @@ local GATHER_GUIDE = {
 	},
 }
 
-local CLASS_COST = {
-	[2] = 10,
-	[4] = 100,
-	[6] = 200,
-	[8] = 400,
-	[10] = 1000,
-	[12] = 2000,
-	[14] = 3000,
-	[16] = 5000,
-	[18] = 8000,
-	[20] = 12000,
-	[22] = 16000,
-	[24] = 22000,
-	[26] = 28000,
-	[28] = 36000,
-	[30] = 45000,
-}
-
 local RANK_COST = {
 	[75] = 50000,
 	[150] = 500000,
@@ -310,17 +292,6 @@ function Professions:RankNeed(skill, level)
 	return nil
 end
 
-function Professions:ClassTrainCost(level)
-	level = level or ns:PlayerLevel()
-	if ns.liveTrainCost and ns.liveTrainKind == "class" then
-		return ns.liveTrainCost, true
-	end
-	if ns.cachedClassCost and ns.cachedClassLevel == level then
-		return ns.cachedClassCost, true
-	end
-	return CLASS_COST[level] or CLASS_COST[level - 1] or 0, false
-end
-
 function Professions:ProfessionTrainCost(skill)
 	if ns.liveTrainCost and ns.liveTrainKind == "profession" then
 		return ns.liveTrainCost, true
@@ -355,9 +326,6 @@ function Professions:NoteTrainerWindow()
 	if kind == "profession" then
 		ns.cachedProfessionCost = total
 		ns.cachedProfessionName = errand
-	elseif kind == "class" then
-		ns.cachedClassCost = total
-		ns.cachedClassLevel = ns:PlayerLevel()
 	end
 end
 
