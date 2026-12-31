@@ -1348,6 +1348,91 @@ function Viewer:CreateGatherRow(index)
 	return row
 end
 
+function Viewer:CreateRecipeRow(index)
+	local row = CreateFrame("Frame", nil, self.frame.profContent)
+	row:SetWidth(LIST_WIDTH)
+	Skin.Mark(row)
+	row.icon = Skin.Icon(row, 22)
+	row.icon:SetPoint("LEFT", 12, 0)
+	row.go = Skin.TextButton(row, L["Take me there"])
+	row.go:SetPoint("RIGHT", -8, 0)
+	row.go:SetText(L["Take me there"])
+	row.go:SetScript("OnClick", function()
+		if row.seller then
+			ns.Recipes:Go(row.seller)
+		end
+	end)
+	local width = LIST_WIDTH - 48 - row.go:GetWidth() - 18
+	row.name = Skin.Text(row, "body")
+	row.name:SetPoint("TOPLEFT", 48, -8)
+	row.name:SetWidth(width)
+	row.name:SetJustifyH("LEFT")
+	row.sub = Skin.Text(row, "caption")
+	row.sub:SetPoint("TOPLEFT", row.name, "BOTTOMLEFT", 0, -3)
+	row.sub:SetWidth(width)
+	row.sub:SetJustifyH("LEFT")
+	self.recipeRows[index] = row
+	return row
+end
+
+-- What somebody on this map sells for these professions. Returns where the next part begins.
+function Viewer:UpdateRecipes(y)
+	local frame = self.frame
+	frame.recipeRows = frame.recipeRows or {}
+	self.recipeRows = frame.recipeRows
+	local matters = ns.Recipes:Matters()
+	if not frame.recipeTitle then
+		frame.recipeTitle = Skin.Text(frame.profContent, "body")
+		frame.recipeTitle:SetJustifyH("LEFT")
+		frame.recipeTitle:SetText(L["Recipes for sale on this map"])
+		frame.recipeNone = Skin.Text(frame.profContent, "caption")
+		frame.recipeNone:SetWidth(LIST_WIDTH - 16)
+		frame.recipeNone:SetJustifyH("LEFT")
+		frame.recipeNone:SetText(L["Nobody here sells a recipe you need right now."])
+	end
+	frame.recipeTitle:SetShown(matters)
+	local shown = 0
+	if matters then
+		frame.recipeTitle:ClearAllPoints()
+		frame.recipeTitle:SetPoint("TOPLEFT", 8, -y - 6)
+		Skin.Ink(frame.recipeTitle, "text")
+		y = y + Skin.Line("body") + 12
+		local offers = ns.Recipes:Here()
+		for i = 1, #offers do
+			for n = 1, #offers[i] do
+				local recipe = offers[i][n]
+				shown = shown + 1
+				local row = self.recipeRows[shown] or self:CreateRecipeRow(shown)
+				row.seller = offers[i].seller
+				row.icon:Set(ns.Professions:Icon(recipe.skill))
+				row.name:SetText(recipe.name)
+				Skin.Ink(row.name, recipe.open and "text" or "muted")
+				local sub = recipe.open and L["%s, %s"]:format(row.seller.name, L[recipe.skill]) or L["%s, opens at %s %d"]:format(row.seller.name, L[recipe.skill], recipe.rank)
+				row.sub:SetText(recipe.few and sub .. L[", may be sold out"] or sub)
+				Skin.Ink(row.sub, "muted")
+				row:ClearAllPoints()
+				row:SetPoint("TOPLEFT", 0, -y)
+				local height = 19 + Skin.TextHeight(row.name, "body") + Skin.TextHeight(row.sub, "caption")
+				row:SetHeight(height)
+				row:SetMark(false)
+				row:Show()
+				y = y + height
+			end
+		end
+	end
+	for i = shown + 1, #self.recipeRows do
+		self.recipeRows[i]:Hide()
+	end
+	frame.recipeNone:SetShown(matters and shown == 0)
+	if matters and shown == 0 then
+		frame.recipeNone:ClearAllPoints()
+		frame.recipeNone:SetPoint("TOPLEFT", 8, -y)
+		Skin.Ink(frame.recipeNone, "muted")
+		y = y + Skin.TextHeight(frame.recipeNone, "caption") + 6
+	end
+	return y
+end
+
 function Viewer:UpdateProfessions()
 	local frame = self.frame
 	if not frame or not frame.profContent or not ns.Professions then
@@ -1479,6 +1564,8 @@ function Viewer:UpdateProfessions()
 	elseif frame.profSlotHint then
 		frame.profSlotHint:Hide()
 	end
+
+	y = self:UpdateRecipes(y)
 
 	local guide = selected and ns.Professions:GatherGuide(selected)
 	local skillRank = 0

@@ -1018,6 +1018,12 @@ function ns:DescribeTrainerNav()
 			detail = self.nav.town,
 		}
 	end
+	if self.nav.kind == "recipe" then
+		return {
+			headline = L["Buy from %s"]:format(self.nav.name),
+			detail = self.Recipes:Names(self.nav.seller) or self.nav.town,
+		}
+	end
 	if self.nav.kind == "flight" then
 		return {
 			headline = L["Speak with the flight master of %s"]:format(self.nav.name),

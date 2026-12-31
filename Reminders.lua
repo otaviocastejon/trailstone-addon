@@ -15,6 +15,7 @@ Reminders.kinds = {
 	{ id = "route", name = "Which route to take next", needs = {} },
 	{ id = "gear", name = "Repairs and full bags", needs = { "repair", "bags", "junk" } },
 	{ id = "skills", name = "Skills, talents, and professions", needs = { "skills", "talents", "profession", "pace" } },
+	{ id = "recipes", name = "Recipes for your professions", needs = { "recipe" } },
 	{ id = "class", name = "Class quests", needs = { "classQuest" } },
 	{ id = "upgrades", name = "Better gear", needs = { "upgrade", "bagUpgrade" } },
 	{ id = "keep", name = "Things to keep for later", needs = { "keep", "sell" } },

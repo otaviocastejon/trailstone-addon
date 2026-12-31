@@ -1597,6 +1597,28 @@ function Compat.ItemInfo(item)
 	return info
 end
 
+-- Whether this character knows what a recipe teaches: true, false, or nil when the game does not say.
+function Compat.RecipeKnown(itemId)
+	local data = C_TooltipInfo and Compat.Call(C_TooltipInfo.GetItemByID, itemId)
+	if type(data) ~= "table" or Compat.IsSecret(data) or type(data.lines) ~= "table" or type(ITEM_SPELL_KNOWN) ~= "string" then
+		return nil
+	end
+	for i = 1, #data.lines do
+		local text = type(data.lines[i]) == "table" and data.lines[i].leftText
+		if Compat.IsSecret(text) then
+			return nil
+		end
+		if text == ITEM_SPELL_KNOWN then
+			return true
+		end
+	end
+	-- A tooltip with only the name is still being loaded.
+	if #data.lines < 2 then
+		return nil
+	end
+	return false
+end
+
 local function containerSlots(bag)
 	local getter = (C_Container and C_Container.GetContainerNumSlots) or GetContainerNumSlots
 	return Compat.Number(Compat.Call(getter, bag)) or 0
