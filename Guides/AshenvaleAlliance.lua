@@ -20,6 +20,13 @@ next wetlands-alliance
 
 step
 only NightElf
+note Take Trek to Ashenvale from Sentinel Selarin in Auberdine.
+optional
+accept 990
+goto 1439 39.30 43.50
+
+step
+only NightElf
 note Follow the south road out of Auberdine into Ashenvale. Maestra's Post is the first camp.
 tip Set your hearth in Astranaar once the inn is open. The flight master is on the west side of town.
 goto 1440 26.80 36.80

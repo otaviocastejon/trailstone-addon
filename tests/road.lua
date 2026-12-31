@@ -7,7 +7,9 @@ local ns = Client:Load(root)
 -- One continent for the Eastern Kingdoms maps, another for the rest.
 local EAST = {}
 for _, id in ipairs({ 1416, 1417, 1418, 1419, 1420, 1421, 1422, 1423, 1424, 1425, 1426, 1427, 1428, 1429, 1430, 1431, 1432, 1433, 1434, 1435, 1436, 1437, 1453, 1455, 1458 }) do EAST[id] = true end
-C_Map.GetWorldPosFromMapPos = function(id, v) return EAST[id] and 0 or 1, { x = -v.y * 4000, y = -v.x * 4000 } end
+-- Yards north to south: Menethil, Thelsamar, Ironforge, Stormwind, eastern Elwynn, Redridge.
+local SOUTH = { [1437] = 0, [1432] = 2000, [1455] = 4000, [1453] = 9000, [1429] = 12500, [1433] = 13000 }
+C_Map.GetWorldPosFromMapPos = function(id, v) return EAST[id] and 0 or 1, { x = -v.y * 4000 - (SOUTH[id] or 0), y = -v.x * 4000 } end
 Client:Fire("ADDON_LOADED", "Trailstone")
 Client:Fire("PLAYER_LOGIN")
 local failed = 0
@@ -54,6 +56,46 @@ Client.done = {}
 local arathi = ns:EnsureParsed(ns.guidesById["stranglethorn-alliance"])
 for i = 1, #arathi.steps do if arathi.steps[i].action == "accept" then Client.done[arathi.steps[i].quest] = true break end end
 check("one shared quest does not call the player away", ns:RouteState(arathi).begun <= 1 and fresh(31) ~= "stranglethorn-alliance", ns.char.currentGuideId)
+
+-- Night Elves sail to Redridge, Orcs go through Silverpine. A crossing is over for a player on the far side.
+local function be(race, faction)
+	Client.race, Client.raceFile, Client.faction, Client.done = race, race, faction, {}
+	ns:RoadChanged()
+end
+local function live() local step = ns:GetLiveStep() return step and (step.action or "") .. " " .. tostring(step.gotoPoint and step.gotoPoint.mapId) end
+be("NightElf", "Alliance")
+finish("shadowglen-nightelf") finish("teldrassil-nightelf")
+Client.map, Client.x, Client.y = 1439, 0.4, 0.4
+check("no Redridge before Darkshore is done", fresh(14, "darkshore-nightelf") == "darkshore-nightelf", ns.char.currentGuideId)
+finish("darkshore-nightelf")
+check("after Darkshore comes Redridge", fresh(19, "darkshore-nightelf") == "redridge-alliance", ns.char.currentGuideId)
+check("by boat", live() == "boat 1439", live())
+Client.map = 1429
+fresh(19, "redridge-alliance")
+check("no boat for one already over the sea", live() ~= "boat 1439", live())
+for _, at in ipairs({ { 1437, " 1437" }, { 1432, " 1432" }, { 1455, " 1455" }, { 1453, " 1453" }, { 1429, " 1433" } }) do
+	Client.map = at[1]
+	fresh(19, "redridge-alliance")
+	check("the way to Redridge from map " .. at[1], live() == at[2], live())
+end
+finish("ashenvale-alliance", 0.3)
+Client.map = 1440
+check("one who is in Ashenvale stays there", fresh(22, "ashenvale-alliance") == "ashenvale-alliance", ns.char.currentGuideId)
+be("Orc", "Horde")
+finish("valley-of-trials-orc") finish("durotar-orc")
+Client.map = 1411
+check("after Durotar comes Silverpine", fresh(12, "durotar-orc") == "silverpine-horde", ns.char.currentGuideId)
+check("by zeppelin", live() == "zeppelin 1411", live())
+Client.map = 1421
+fresh(12, "silverpine-horde")
+check("no zeppelin for one already there", live() ~= "zeppelin 1411", live())
+finish("silverpine-horde")
+check("and then the Barrens", fresh(15, "silverpine-horde") == "barrens-horde", ns.char.currentGuideId)
+be("Tauren", "Horde")
+finish("camp-narache-tauren") finish("mulgore-tauren")
+check("a Tauren goes straight to the Barrens", fresh(12, "mulgore-tauren") == "barrens-horde", ns.char.currentGuideId)
+finish("barrens-horde")
+check("and does not cross the sea for Silverpine", fresh(18, "barrens-horde") == "stonetalon-horde", ns.char.currentGuideId)
 
 end
 -- Every race at every level: a route that is open, never a side route, never another faction's.

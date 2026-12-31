@@ -9,14 +9,14 @@ ns:RegisterGuide({
 	minLevel = 10,
 	maxLevel = 20,
 	only = "NightElf",
-	next = "ashenvale-alliance",
+	next = "redridge-alliance",
 	text = [[
 # Original Trailstone route for a Night Elf leaving Teldrassil.
 guide Darkshore (Night Elf)
 level 10 20
 fits 11
 only NightElf
-next ashenvale-alliance
+next redridge-alliance
 
 step
 only NightElf
@@ -797,13 +797,6 @@ goto 1439 39.37 43.48
 
 step
 only NightElf
-note Take Trek to Ashenvale from Sentinel Selarin if she offers it after Volcor. Skip if she is not there.
-opens 15
-accept 990
-goto 1439 39.30 43.50
-
-step
-only NightElf
 note Kill Murkdeep at the southern murloc camp when you are ready for the bounty.
 tip This is a tougher shoreline fight. Bring help if the camp overwhelms you.
 kill 4740
@@ -855,14 +848,6 @@ goto 1439 54.97 24.89
 
 step
 only NightElf
-note Take The Tower of Althalaxx's Ashenvale delivery from Balthule Shadowstrike.
-opens 13
-after 966
-accept 967
-goto 1439 54.97 24.89
-
-step
-only NightElf
 note Place Buzzbox 525 on the southern cliffs and fill it.
 collect 1003
 goto 1439 41.40 80.60
@@ -895,15 +880,6 @@ goto 1439 56.70 13.50
 
 step
 only NightElf
-note Accept Researching the Corruption from Gershala Nightwhisper when you are ready for Blackfathom.
-tip This dungeon work waits until about level 18. The Deeps sit in Ashenvale.
-group
-opens 18
-accept 1275
-goto 1439 38.30 43.00
-
-step
-only NightElf
 note Accept Holy Diver from Gwennyth Bly'Leggonde after the beach reports are done.
 optional
 opens 15
@@ -931,7 +907,7 @@ goto 1438 56.30 92.40
 step
 only NightElf
 note Darkshore is done for now.
-tip Ashenvale is the next Night Elf map. Take the south road out of Auberdine. Balthule's last Althalaxx step waits at Maestra's Post.
+tip Redridge Mountains is next. Take the Auberdine boat to Menethil Harbor. From there the road leads through Loch Modan to Ironforge, and the tram to Stormwind.
 confirm
 ]],
 })

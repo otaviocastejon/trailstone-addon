@@ -68,11 +68,12 @@ function ns:OwnRoad()
 	return road
 end
 
+-- By the first place on the map itself: the crossing that leads there starts on another one.
 local function continentOf(guide)
 	if guide.continent == nil then
 		guide.continent = false
 		for i = 1, #ns:EnsureParsed(guide).steps do
-			local point = guide.steps[i].gotoPoint
+			local point = not ns:IsTravelStep(guide.steps[i]) and guide.steps[i].gotoPoint
 			if point then
 				guide.continent = Compat.PlaceWorldPos(point.mapId, point.x, point.y) or false
 				break

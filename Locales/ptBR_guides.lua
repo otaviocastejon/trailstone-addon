@@ -1445,6 +1445,8 @@ Tan'jani, irmão dele, está em Rog'mar, nas {a16591|Riverglades}.
 ]])
 
 ns:RegisterWords("ashenvale-alliance", [[
+Take Trek to Ashenvale from Sentinel Selarin in Auberdine.
+Aceite {q990|Trek to Ashenvale} com Sentinel Selarin em {a442|Auberdine}.
 Take the Menethil boat to Southshore.
 Pegue o barco de {a150|Menethil Harbor} para {a271|Southshore}.
 The north pier goes to Southshore, then Auberdine. Leave at the first stop.
@@ -2619,6 +2621,10 @@ Um engenheiro pode fazer o {i4389|Gyrochronatom}. A casa de leilões também pod
 ]])
 
 ns:RegisterWords("barrens-horde", [[
+Take the letter from Razor Hill to Kargal Battlescar at Far Watch Post.
+Leve a carta de {a362|Razor Hill} a Kargal Battlescar, no {a379|Far Watch Post}.
+Accept Crossroads Conscription from Kargal.
+Aceite {q842|Crossroads Conscription} com Kargal.
 Take the Undercity zeppelin to Orgrimmar if you are still in Tirisfal.
 Pegue o zepelim da {a1497|Undercity} para {a1637|Orgrimmar} se ainda estiver nas {a85|Tirisfal Glades}.
 The tower stands between Brill and Undercity. The west platform goes to Orgrimmar.
@@ -3809,8 +3815,6 @@ Fight Volcor down to the southern road. Skip if Escape Through Force is not open
 Abra caminho com Volcor até a estrada do sul. Pule se {q994|Escape Through Force} não estiver aberta.
 Report the force escape to Terenthis.
 Informe Terenthis sobre a fuga à força.
-Take Trek to Ashenvale from Sentinel Selarin if she offers it after Volcor. Skip if she is not there.
-Aceite {q990|Trek to Ashenvale} com Sentinel Selarin se for oferecida depois de Volcor. Pule se ela não estiver lá.
 Kill Murkdeep at the southern murloc camp when you are ready for the bounty.
 Mate Murkdeep no acampamento murloc do sul quando estiver pronto para a recompensa.
 This is a tougher shoreline fight. Bring help if the camp overwhelms you.
@@ -3829,8 +3833,6 @@ Collect worn scrolls from the dark strand satyrs for Balthule.
 Colete pergaminhos gastos com os sátiros Dark Strand para Balthule.
 Return The Tower of Althalaxx to Balthule Shadowstrike.
 Entregue {q966|The Tower of Althalaxx} a Balthule Shadowstrike.
-Take The Tower of Althalaxx's Ashenvale delivery from Balthule Shadowstrike.
-Aceite com Balthule Shadowstrike a entrega da {a444|Tower of Althalaxx} para o {a331|Ashenvale}.
 Place Buzzbox 525 on the southern cliffs and fill it.
 Encontre {q1003|Buzzbox 525} nos penhascos do sul e encha a caixa.
 Return Buzzbox 525 to Wizbang Cranktoggle.
@@ -3841,8 +3843,6 @@ Recover Gyromast's three ship parts along the northern coast.
 Recupere as três peças do navio de Gyromast ao longo da costa norte.
 Return Gyromast's Retrieval to Gelkak Gyromast.
 Entregue {q2098|Gyromast's Retrieval} a Gelkak Gyromast.
-Accept Researching the Corruption from Gershala Nightwhisper when you are ready for Blackfathom.
-Aceite {q1275|Researching the Corruption} com Gershala Nightwhisper quando estiver pronto para Blackfathom.
 This dungeon work waits until about level 18. The Deeps sit in Ashenvale.
 Esta missão de masmorra espera até por volta do nível 18. {a719|Blackfathom Deeps} fica no {a331|Ashenvale}.
 Accept Holy Diver from Gwennyth Bly'Leggonde after the beach reports are done.
@@ -3855,10 +3855,10 @@ Return to Nessa Shadowsong in Rut'theran with Laird's reply if you still carry i
 Entregue {q6343|Return to Nessa} a Nessa Shadowsong em Rut'theran com a resposta de Laird, se ainda a tiver.
 Darkshore is done for now.
 A {a148|Darkshore} está concluída por enquanto.
-Ashenvale is the next Night Elf map. Take the south road out of Auberdine. Balthule's last Althalaxx step waits at Maestra's Post.
-{a331|Ashenvale} é o próximo mapa dos elfos noturnos. Pegue a estrada sul para sair de {a442|Auberdine}. A última etapa de Althalaxx de Balthule espera em {a413|Maestra's Post}.
 Find the large red crystal at the foot of the eastern mountains.
 Encontre o grande cristal vermelho ao pé das montanhas do leste.
+Redridge Mountains is next. Take the Auberdine boat to Menethil Harbor. From there the road leads through Loch Modan to Ironforge, and the tram to Stormwind.
+As {a44|Redridge Mountains} vêm a seguir. Pegue o barco de {a442|Auberdine} até {a150|Menethil Harbor}. De lá, a estrada passa por {a38|Loch Modan} até {a1537|Ironforge}, e o metrô leva a {a1519|Stormwind City}.
 ]])
 
 ns:RegisterWords("deathknell-undead", [[
@@ -5353,16 +5353,10 @@ Return the amulet to Misha.
 Entregue o amuleto a Misha.
 Speak with Takrin Pathseeker in Razor Hill.
 Fale com Takrin Pathseeker em {a362|Razor Hill}.
-Take the west road into the Barrens and deliver the letter to Kargal Battlescar.
-Siga a estrada do oeste até os {a17|The Barrens} e entregue a carta a Kargal Battlescar.
-Accept Crossroads Conscription from Kargal.
-Aceite {q842|Crossroads Conscription} com Kargal.
-Follow the road south to the Crossroads and report to Sergra Darkthorn.
-Siga a estrada para o sul até {a380|The Crossroads} e apresente-se a Sergra Darkthorn.
 Durotar is done for now.
 {a14|Durotar}: tudo concluído por enquanto.
-The Barrens are next. Take the road west from Razor Hill past Far Watch Post to the Crossroads.
-Os {a17|The Barrens} vêm a seguir. Pegue a estrada para o oeste a partir de {a362|Razor Hill}, passe por {a379|Far Watch Post} e siga até {a380|The Crossroads}.
+Silverpine Forest is next. Take the zeppelin from the tower outside Orgrimmar to Undercity, then the road southwest to the Sepulcher. Keep Conscript of the Horde: it is handed in on the way to the Barrens later.
+A {a130|Silverpine Forest} vem a seguir. Pegue o zepelim na torre fora de {a1637|Orgrimmar} até {a1497|Undercity}, depois a estrada para o sudoeste até {a228|The Sepulcher}. Guarde {q840|Conscript of the Horde}: ela é entregue mais tarde, no caminho para os {a17|The Barrens}.
 ]])
 
 ns:RegisterWords("duskwood-alliance", [[
@@ -9704,6 +9698,26 @@ Termine nos mapas de nível alto, onde as feras ainda dão perícia.
 ]])
 
 ns:RegisterWords("redridge-alliance", [[
+Take the Auberdine boat to Menethil Harbor.
+Pegue o barco de {a442|Auberdine} para o {a150|Menethil Harbor}.
+The south pier is the Menethil ship.
+No píer sul fica o navio para o {a150|Menethil Harbor}.
+Learn the Menethil Harbor flight path from Shellei Brondir.
+Aprenda a rota de voo do {a150|Menethil Harbor} com Shellei Brondir.
+Follow the road to Thelsamar and learn the flight path from Thorgrum Borrelson.
+Siga a estrada até {a144|Thelsamar} e aprenda a rota de voo com Thorgrum Borrelson.
+Take the road east out of Menethil, then south through the Dun Algaz tunnels. Dragonmaw orcs stand by the road there: stay on it and keep moving.
+Saia de Menethil pela estrada do leste e siga para o sul pelos túneis de Dun Algaz. Há orcs Dragonmaw perto da estrada: fique nela e não pare.
+Follow the road to Ironforge and learn the flight path from Gryth Thurden.
+Siga a estrada até {a1537|Ironforge} e aprenda a rota de voo com Gryth Thurden.
+Take the South Gate tunnel west out of Loch Modan, then the road through Dun Morogh.
+Saia de {a38|Loch Modan} pelo túnel do Portão Sul, a oeste, e siga a estrada por {a1|Dun Morogh}.
+Take the Deeprun Tram from Ironforge to Stormwind.
+Pegue o {a2257|Deeprun Tram} de {a1537|Ironforge} para {a1519|Stormwind City}.
+Tinker Town holds the Ironforge platform. The tram runs about every minute.
+A plataforma de {a1537|Ironforge} fica em Tinker Town. O metrô passa mais ou menos a cada minuto.
+Learn the Stormwind flight path from Dungar Longdrink.
+Aprenda a rota de voo de {a1519|Stormwind City} com Dungar Longdrink.
 Follow the east road out of Elwynn to Guard Parker at the Redridge gate.
 Siga a estrada do leste para sair da {a12|Elwynn Forest} até Guard Parker, na entrada das {a44|Redridge Mountains}.
 Take Encroaching Gnolls from Guard Parker.
@@ -11375,6 +11389,14 @@ Cenarion Hold keeps offering field duty and hive reports.
 ]])
 
 ns:RegisterWords("silverpine-horde", [[
+Take the zeppelin from Orgrimmar to Undercity.
+Pegue o zepelim de {a1637|Orgrimmar} para {a1497|Undercity}.
+The tower stands outside the Orgrimmar gate. Ask the zeppelin master for the Undercity platform.
+A torre fica fora do portão de {a1637|Orgrimmar}. Pergunte ao mestre do zepelim qual é a plataforma para {a1497|Undercity}.
+Learn the Undercity flight path from Michael Garrett.
+Aprenda a rota de voo de {a1497|Undercity} com Michael Garrett.
+Undercity lies under the ruins south of the zeppelin tower. Take a lift down to the Trade Quarter.
+{a1497|Undercity} fica sob as ruínas ao sul da torre do zepelim. Desça de elevador até o Trade Quarter.
 The Barrens are next. Take the zeppelin from the tower outside Undercity to Orgrimmar, then the road west past Far Watch Post to the Crossroads.
 Os {a17|The Barrens} vêm a seguir. Pegue o zepelim na torre fora de {a1497|Undercity} até {a1637|Orgrimmar}, depois a estrada para o oeste, passando por {a379|Far Watch Post}, até {a380|The Crossroads}.
 Hand Delivery to Silverpine Forest to Apothecary Renferrel if you still carry it.

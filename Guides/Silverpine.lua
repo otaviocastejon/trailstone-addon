@@ -19,6 +19,20 @@ only Horde
 next barrens-horde
 
 step
+only Orc Troll
+note Take the zeppelin from Orgrimmar to Undercity.
+tip The tower stands outside the Orgrimmar gate. Ask the zeppelin master for the Undercity platform.
+zeppelin 1420 60.70 58.90
+goto 1411 50.80 13.60
+
+step
+only Orc Troll
+note Learn the Undercity flight path from Michael Garrett.
+tip Undercity lies under the ruins south of the zeppelin tower. Take a lift down to the Trade Quarter.
+path
+goto 1458 63.30 48.50
+
+step
 only Undead
 note Hand Delivery to Silverpine Forest to Apothecary Renferrel if you still carry it.
 turnin 445
@@ -659,7 +673,7 @@ turnin 491
 goto 1458 84.20 17.40
 
 step
-only Undead
+only Undead Orc Troll
 note Take the Undercity zeppelin to Orgrimmar.
 tip Climb the tower between Brill and Undercity. The Orgrimmar zeppelin leaves from the west platform.
 zeppelin 1413 52.00 29.90

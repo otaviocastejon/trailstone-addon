@@ -9,13 +9,13 @@ ns:RegisterGuide({
 	minLevel = 5,
 	maxLevel = 12,
 	only = "Orc Troll",
-	next = "barrens-horde",
+	next = "silverpine-horde",
 	text = [[
 # Original Trailstone route for an Orc or Troll leaving the Valley of Trials.
 guide Durotar (Orc and Troll)
 level 5 12
 only Orc Troll
-next barrens-horde
+next silverpine-horde
 
 step
 only Orc Troll
@@ -398,28 +398,8 @@ goto 1411 50.80 43.60
 
 step
 only Orc Troll
-note Take the west road into the Barrens and deliver the letter to Kargal Battlescar.
-turnin 840
-goto 1413 62.20 19.40
-
-step
-only Orc Troll
-note Accept Crossroads Conscription from Kargal.
-opens 10
-after 840
-accept 842
-goto 1413 62.20 19.40
-
-step
-only Orc Troll
-note Follow the road south to the Crossroads and report to Sergra Darkthorn.
-turnin 842
-goto 1413 52.20 31.00
-
-step
-only Orc Troll
 note Durotar is done for now.
-tip The Barrens are next. Take the road west from Razor Hill past Far Watch Post to the Crossroads.
+tip Silverpine Forest is next. Take the zeppelin from the tower outside Orgrimmar to Undercity, then the road southwest to the Sepulcher. Keep Conscript of the Horde: it is handed in on the way to the Barrens later.
 confirm
 ]],
 })

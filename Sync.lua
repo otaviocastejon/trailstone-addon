@@ -295,6 +295,53 @@ function ns:IsOfferPassed(step, guide, index)
 	return (progress.doneAfter[index] or 0) >= MOVED_ON and "past"
 end
 
+-- A crossing is behind a player who already stands on the far side of the sea.
+function ns:IsAcross(step, mapId)
+	local from, to = step.gotoPoint, step.destPoint
+	if not mapId or not from or not to then
+		return false
+	end
+	local origin = Compat.PlaceWorldPos(from.mapId, from.x, from.y)
+	local far = Compat.PlaceWorldPos(to.mapId, to.x, to.y)
+	return origin ~= nil and far ~= nil and origin ~= far and Compat.PlaceWorldPos(mapId, 50, 50) == far
+end
+
+local function yardsTo(continent, x, y, point)
+	local where, px, py = Compat.PlaceWorldPos(point.mapId, point.x, point.y)
+	return where and where == continent and math.sqrt((px - x) ^ 2 + (py - y) ^ 2) or nil
+end
+
+-- A stop on the way to another map, to learn a flight path or take the tram, is behind a player who has
+-- left that map and is already closer to the next one.
+function ns:IsWayBehind(step, guide, index)
+	local mapId = Compat.PlayerMap()
+	local stop, on = step.gotoPoint, step.action == "tram" and step.destPoint or nil
+	if not mapId or not stop or stop.mapId == mapId or not (step.path or on) then
+		return false
+	end
+	local i = index
+	while not on and i < #guide.steps do
+		i = i + 1
+		local point = guide.steps[i].gotoPoint
+		if point and point.mapId ~= stop.mapId and self:IsStepVisible(guide.steps[i]) then
+			on = point
+		end
+	end
+	if not on or on.mapId == stop.mapId then
+		return false
+	end
+	local x, y = Compat.PlayerMapPos(mapId)
+	if not x then
+		return false
+	end
+	local continent, wx, wy = Compat.WorldPos(mapId, x * 100, y * 100)
+	if not continent then
+		return false
+	end
+	local back, ahead = yardsTo(continent, wx, wy, stop), yardsTo(continent, wx, wy, on)
+	return back ~= nil and ahead ~= nil and ahead < back
+end
+
 function ns:IsStepCompleteForSync(step, guide, index)
 	if not step then
 		return true
@@ -311,8 +358,14 @@ function ns:IsStepCompleteForSync(step, guide, index)
 	if self:IsOfferClosed(step) then
 		return true
 	end
+	if guide and index and self:IsWayBehind(step, guide, index) then
+		return true
+	end
 	if self:IsTravelStep(step) then
 		local mapId = Compat.PlayerMap()
+		if self:IsAcross(step, mapId) then
+			return true
+		end
 		if mapId and guide and guide.steps then
 			for i = index + 1, #guide.steps do
 				local later = guide.steps[i]

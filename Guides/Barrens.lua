@@ -27,6 +27,19 @@ goto 1420 60.60 58.90
 
 step
 only Orc Troll
+note Take the letter from Razor Hill to Kargal Battlescar at Far Watch Post.
+turnin 840
+goto 1413 62.20 19.40
+
+step
+only Orc Troll
+note Accept Crossroads Conscription from Kargal.
+after 840
+accept 842
+goto 1413 62.20 19.40
+
+step
+only Orc Troll
 note Report Crossroads Conscription to Sergra Darkthorn if you still have it.
 turnin 842
 goto 1413 52.20 31.00

@@ -19,6 +19,46 @@ only Alliance
 next duskwood-alliance
 
 step
+only NightElf
+note Take the Auberdine boat to Menethil Harbor.
+tip The south pier is the Menethil ship.
+boat 1437 9.60 59.60
+goto 1439 32.30 44.10
+
+step
+only NightElf
+note Learn the Menethil Harbor flight path from Shellei Brondir.
+path
+goto 1437 9.50 59.70
+
+step
+only NightElf
+note Follow the road to Thelsamar and learn the flight path from Thorgrum Borrelson.
+tip Take the road east out of Menethil, then south through the Dun Algaz tunnels. Dragonmaw orcs stand by the road there: stay on it and keep moving.
+path
+goto 1432 33.90 51.00
+
+step
+only NightElf
+note Follow the road to Ironforge and learn the flight path from Gryth Thurden.
+tip Take the South Gate tunnel west out of Loch Modan, then the road through Dun Morogh.
+path
+goto 1455 55.50 47.80
+
+step
+only NightElf
+note Take the Deeprun Tram from Ironforge to Stormwind.
+tip Tinker Town holds the Ironforge platform. The tram runs about every minute.
+tram 1453 69.60 30.30
+goto 1455 76.40 51.10
+
+step
+only NightElf
+note Learn the Stormwind flight path from Dungar Longdrink.
+path
+goto 1453 71.30 72.20
+
+step
 only Alliance
 note Follow the east road out of Elwynn to Guard Parker at the Redridge gate.
 goto 1433 10.20 71.50
