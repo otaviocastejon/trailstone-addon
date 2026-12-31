@@ -1,0 +1,48 @@
+-- Inside a dungeon: no arrow, and the card lists the quests brought along.
+local root = arg and arg[1] or "."
+local Client = dofile(root .. "/tests/client.lua")
+Client.level, Client.faction, Client.race, Client.raceFile = 18, "Horde", "Orc", "Orc"
+local ns = Client:Load(root)
+local instance
+function IsInInstance() return instance ~= nil end
+function GetInstanceInfo() if instance then return instance[1], instance[2], 1, "Normal", 5, 0, false, instance[3] end end
+C_QuestLog.GetQuestObjectives = function(id) return { { type = "item", text = "3/10 Thing", numFulfilled = 3, numRequired = 10 } } end
+Client:Fire("ADDON_LOADED", "Trailstone")
+Client:Fire("PLAYER_LOGIN")
+local failed = 0
+local function check(name, ok, got)
+	print((ok and "ok    " or "FAIL  ") .. name .. ((not ok and got ~= nil) and (" (got " .. tostring(got) .. ")") or ""))
+	if not ok then failed = failed + 1 end
+end
+Client:Accept(962) Client:Accept(1486) Client:Accept(1487)
+check("outside nothing changes", not ns.Inside:Active() and not ns.Card:Describe().inside)
+instance = { "Wailing Caverns", "party", 43 }
+ns:Refresh()
+local view = ns.Card:Describe()
+check("the card stays", ns.Card:IsShown() and view.inside and view.title == "Wailing Caverns", view.title)
+check("the arrow goes", not ns.Arrow.frame:IsShown())
+check("one quest in full, two below", view.text and view.objectives[1] == "3/10 Thing" and #view.here == 2 and view.count == "0 of 3", view.count)
+check("with their counts", view.here[1].text:find("3/10", 1, true) ~= nil, view.here[1].text)
+Client:Finish(962) Client:Finish(1486)
+check("finished quests are ticked off", ns.Card:Describe().count == "2 of 3" and #ns.Card:Describe().here == 0)
+Client:Finish(1487)
+check("then it says so", ns.Card:Describe().text:find("Hand them in outside", 1, true) ~= nil)
+instance = { "Scarlet Monastery", "party", 189 }
+check("wings share one door", #ns.Inside:Dungeons() == 4 and ns.Card:Describe().title == "Scarlet Monastery")
+check("no quests, plain words", ns.Card:Describe().text == "You carry no quest for this dungeon.")
+instance = { "Ban'ethil Barrow Den", "party", 99999 }
+check("a new dungeon is known by name", ns.Inside:Dungeons() and ns.Inside:Dungeons()[1].id == "banethil")
+instance = { "Warsong Gulch", "pvp", 489 }
+ns:Refresh()
+check("a battleground still hides the card", not ns.Card:IsShown())
+instance = { "Wailing Caverns", "party", 43 }
+ns.db.hidden = true
+ns:Refresh()
+check("hide everything wins", not ns.Card:IsShown())
+ns.db.hidden, instance = false, nil
+ns:Refresh()
+check("back outside the route returns", ns.Card:IsShown() and not ns.Card:Describe().inside)
+local bad
+for _, list in ipairs({ ns.Dungeons:VisibleList() }) do for _, d in ipairs(list) do if not ns.Dungeons:ById(d.id) then bad = d.id end end end
+check("no errors", #Client.errors == 0 and not bad, Client.errors[1] or bad)
+os.exit(failed == 0 and 0 or 1)

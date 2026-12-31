@@ -1,0 +1,229 @@
+-- The quick way to an errand or to the next step: on foot, by a flight this character has, or with the hearthstone.
+
+local ADDON, ns = ...
+
+ns.Trips = {}
+local Trips = ns.Trips
+local Compat = ns.Compat
+local L = ns.L
+
+-- Yards per second on foot and in the air, and the seconds lost around a flight and a hearthstone.
+local RUN = 7
+local RIDE = 10
+local RIDE_LEVEL = 40
+local AIR = 28
+local BOARDING = 15
+local HEARTH = 25
+-- A flight must save this much. The hearthstone rests for an hour, so it must save more.
+local WORTH_FLIGHT = 45
+local WORTH_HEARTH = 120
+-- On a route the player may meet other work along the road, so both must save more there.
+local ROUTE_FLIGHT = 90
+local ROUTE_HEARTH = 300
+-- A route that uses the hearthstone itself this many steps ahead keeps it.
+local HEARTH_AHEAD = 40
+local KEEP_SECONDS = 2
+
+-- Cities name the hearthstone after the quarter with the inn.
+local QUARTERS = {
+	["valley of strength"] = "Orgrimmar", ["trade district"] = "Stormwind", ["stormwind city"] = "Stormwind",
+	["the commons"] = "Ironforge", ["the trade quarter"] = "Undercity", ["trade quarter"] = "Undercity",
+	["craftsmen's terrace"] = "Darnassus", ["lower rise"] = "Thunder Bluff",
+}
+
+local function plain(name)
+	return name:lower():gsub("^the ", "")
+end
+
+-- Where the hearthstone leads: the spot noted when it was set, or the inn of that name.
+function Trips:Home()
+	local bound = Compat.HearthTown()
+	if not bound then
+		return nil
+	end
+	local noted = ns.char.home
+	if noted and noted.town == bound then
+		return noted
+	end
+	local town = QUARTERS[bound:lower()] or bound
+	local inn = ns.Trainers:Inn(function(entry) return plain(entry.town) == plain(town) end)
+	return inn and { town = bound, mapId = inn.mapId, x = inn.x, y = inn.y } or nil
+end
+
+local function away(x1, y1, x2, y2)
+	return math.sqrt((x1 - x2) ^ 2 + (y1 - y2) ^ 2)
+end
+
+-- The nearest flight master this character has a path to.
+local function station(continent, x, y)
+	local best, bestAway
+	local nodes = ns.Flights:Nodes()
+	for i = 1, #nodes do
+		if ns.Flights:KnowsNode(nodes[i]) then
+			local c, nx, ny = Compat.PlaceWorldPos(nodes[i].mapId, nodes[i].x, nodes[i].y)
+			local yards = c == continent and nx and away(x, y, nx, ny)
+			if yards and (not bestAway or yards < bestAway) then
+				best, bestAway = nodes[i], yards
+			end
+		end
+	end
+	return best, bestAway
+end
+
+-- Over land from one place to another on the same continent.
+local function travel(continent, x, y, target, worth)
+	local pace = ns:PlayerLevel() >= RIDE_LEVEL and RIDE or RUN
+	local c, tx, ty = Compat.PlaceWorldPos(target.mapId, target.x, target.y)
+	if not tx or c ~= continent then
+		return nil
+	end
+	local plan = { kind = "walk", seconds = away(x, y, tx, ty) / pace }
+	local from, toFrom = station(continent, x, y)
+	local to, toTarget = station(continent, tx, ty)
+	if from and from ~= to then
+		local _, fx, fy = Compat.PlaceWorldPos(from.mapId, from.x, from.y)
+		local _, gx, gy = Compat.PlaceWorldPos(to.mapId, to.x, to.y)
+		local seconds = (toFrom + toTarget) / pace + BOARDING + away(fx, fy, gx, gy) / AIR
+		if seconds + worth < plan.seconds then
+			plan = { kind = "fly", seconds = seconds, from = from, to = to }
+		end
+	end
+	return plan
+end
+
+local function here()
+	local mapId = Compat.PlayerMap()
+	local x, y = Compat.PlayerMapPos(mapId)
+	if not x then
+		return nil
+	end
+	return Compat.WorldPos(mapId, x * 100, y * 100)
+end
+
+-- The way from where the player stands. nil when no way is known.
+function Trips:Plan(target, onRoute, keepStone)
+	local worth = onRoute and ROUTE_FLIGHT or WORTH_FLIGHT
+	local continent, x, y = here()
+	if not x then
+		return nil
+	end
+	local plan = travel(continent, x, y, target, worth)
+	if keepStone or Compat.OnTaxi() or not Compat.HearthReady() then
+		return plan
+	end
+	local home = self:Home()
+	local c, hx, hy
+	if home then
+		c, hx, hy = Compat.PlaceWorldPos(home.mapId, home.x, home.y)
+	end
+	local after = hx and travel(c, hx, hy, target, worth)
+	if after and (not plan or after.seconds + HEARTH + (onRoute and ROUTE_HEARTH or WORTH_HEARTH) < plan.seconds) then
+		return { kind = "hearth", seconds = after.seconds + HEARTH, home = home, after = after }
+	end
+	return plan
+end
+
+-- The place a route step leads to, when the way there is left to the player.
+local function stepPlace(step)
+	if not step then
+		return nil
+	end
+	if not ns:IsTravelStep(step) then
+		return ns:StepPoint(step)
+	end
+	if step.action == "fly" then
+		-- With the path the step is the way itself. Without it the tip may already tell the road.
+		return not step.nopath and ns.Flights:Knows(step.destPoint) == false and step.destPoint or nil
+	end
+	local origin = step.gotoPoint
+	return origin and step.action ~= "hearth" and ns:GetTravelWaypoint(step) == origin and origin or nil
+end
+
+local function stoneIsWanted(step, guide)
+	for i = step.index + 1, math.min(#guide.steps, step.index + HEARTH_AHEAD) do
+		if guide.steps[i].action == "hearth" and ns:IsStepVisible(guide.steps[i]) then
+			return true
+		end
+	end
+	return false
+end
+
+-- Asked many times a second by the arrow, so the answer is kept for a moment.
+function Trips:Current()
+	local nav, step, guide = ns.nav, nil, nil
+	local place = nav
+	if nav then
+		if nav.kind == "corpse" or nav.kind == "spirit" or nav.kind == "flight" then
+			return nil
+		end
+	else
+		if ns.Reminders:IsOff("trips") or Compat.InInstance() then
+			return nil
+		end
+		step, guide = ns:GetLiveStep()
+		place = stepPlace(step)
+	end
+	if not place then
+		return nil
+	end
+	local time = GetTime()
+	local last = self.last
+	if last and last.place == place and time - last.time < KEEP_SECONDS then
+		return last.plan
+	end
+	local plan = self:Plan(place, step ~= nil, step and stoneIsWanted(step, guide))
+	local text = self:Say(plan)
+	local changed = last and last.place == place and last.text ~= text
+	self.last = { place = place, time = time, plan = plan, text = text }
+	if changed then
+		ns:RequestRefresh()
+	end
+	return plan
+end
+
+-- The words for a step, when it is the one the arrow leads to and there is a quicker way than the road.
+function Trips:Way(step)
+	if ns.nav or step ~= ns:GetLiveStep() then
+		return nil
+	end
+	return self:Say(self:Current())
+end
+
+-- The flight master to go to first, or nil when the arrow leads to the place itself.
+function Trips:Point()
+	local plan = self:Current()
+	if not plan or plan.kind ~= "fly" or Compat.OnTaxi() then
+		return nil
+	end
+	if not plan.point then
+		local point = ns.Flights:OnPlayerMap(plan.from)
+		plan.point = { mapId = point.mapId, x = point.x, y = point.y, flight = true }
+	end
+	return plan.point
+end
+
+function Trips:Say(plan)
+	if not plan or Compat.OnTaxi() then
+		return nil
+	end
+	local name = function(node) return ns.Flights:Name(node) end
+	if plan.kind == "fly" then
+		return L["Fly from %s to %s."]:format(name(plan.from), name(plan.to))
+	end
+	if plan.kind == "hearth" then
+		if plan.after.kind == "fly" then
+			return L["Use your hearthstone to %s, then fly to %s."]:format(plan.home.town, name(plan.after.to))
+		end
+		return L["Use your hearthstone to %s."]:format(plan.home.town)
+	end
+	return nil
+end
+
+ns.Events:On("HEARTHSTONE_BOUND", function()
+	local mapId = Compat.PlayerMap()
+	local x, y = Compat.PlayerMapPos(mapId)
+	local town = Compat.HearthTown()
+	if x and town and ns.char then
+		ns.char.home = { town = town, mapId = mapId, x = x * 100, y = y * 100 }
+	end
+end)

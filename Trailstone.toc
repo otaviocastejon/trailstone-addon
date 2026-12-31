@@ -1,0 +1,141 @@
+## Interface: 16001
+## Title: Trailstone
+## Notes: Leveling guide viewer that follows your character's level and quests. /trailstone
+## Version: 0.62.1
+## DefaultState: enabled
+## Category: Quests
+## X-License: GPL-3.0-only
+## IconTexture: Interface\Icons\INV_Misc_Map_01
+## AddonCompartmentFunc: Trailstone_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: Trailstone_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: Trailstone_OnAddonCompartmentLeave
+## SavedVariables: TrailstoneDB
+## SavedVariablesPerCharacter: TrailstoneCharDB
+
+Compat.lua
+Skin.lua
+Locales\enUS.lua
+Locales\ptBR.lua
+Events.lua
+Words.lua
+Locales\ptBR_guides.lua
+Parser.lua
+Guide.lua
+Quest.lua
+Setbacks.lua
+Drops.lua
+Sync.lua
+Road.lua
+ClassQuests.lua
+LeftOut.lua
+Reminders.lua
+Advice.lua
+Professions.lua
+ClassSpells.lua
+Skills.lua
+SkillsWindow.lua
+Trainers.lua
+Dungeons.lua
+DungeonCatalog.lua
+Arrow.lua
+Path.lua
+Flights.lua
+Trips.lua
+Hunt.lua
+Nearby.lua
+Keep.lua
+Carried.lua
+Party.lua
+Inside.lua
+Waypoint.lua
+Crossroads.lua
+Viewer.lua
+Card.lua
+Combat.lua
+AutoQuest.lua
+Minimap.lua
+Config.lua
+Report.lua
+Core.lua
+Speed.lua
+Guides\Northshire.lua
+Guides\Elwynn.lua
+Guides\Westfall.lua
+Guides\Redridge.lua
+Guides\ValleyOfTrials.lua
+Guides\Durotar.lua
+Guides\Barrens.lua
+Guides\Deathknell.lua
+Guides\Tirisfal.lua
+Guides\Silverpine.lua
+Guides\Duskwood.lua
+Guides\Stonetalon.lua
+Guides\SouthernBarrens.lua
+Guides\Shadowglen.lua
+Guides\Teldrassil.lua
+Guides\Coldridge.lua
+Guides\DunMorogh.lua
+Guides\Darkshore.lua
+Guides\LochModan.lua
+Guides\CampNarache.lua
+Guides\Mulgore.lua
+Guides\Skyborne.lua
+Guides\AshenvaleAlliance.lua
+Guides\AshenvaleHorde.lua
+Guides\Wetlands.lua
+Guides\DuskwoodReturn.lua
+Guides\ThousandNeedles.lua
+Guides\HillsbradAlliance.lua
+Guides\HillsbradHorde.lua
+Guides\StranglethornAlliance.lua
+Guides\StranglethornHorde.lua
+Guides\StranglethornSouthAlliance.lua
+Guides\StranglethornSouthHorde.lua
+Guides\ArathiAlliance.lua
+Guides\ArathiHorde.lua
+Guides\DustwallowAlliance.lua
+Guides\BadlandsAlliance.lua
+Guides\BadlandsHorde.lua
+Guides\DustwallowHorde.lua
+Guides\Shendralas.lua
+Guides\StonetalonAlliance.lua
+Guides\DesolaceAlliance.lua
+Guides\DesolaceHorde.lua
+Guides\SwampAlliance.lua
+Guides\SwampHorde.lua
+Guides\RivergladesAlliance.lua
+Guides\RivergladesHorde.lua
+Guides\HinterlandsAlliance.lua
+Guides\HinterlandsHorde.lua
+Guides\TanarisAlliance.lua
+Guides\TanarisHorde.lua
+Guides\FeralasAlliance.lua
+Guides\FeralasHorde.lua
+Guides\UnGoro.lua
+Guides\LinkenStory.lua
+Guides\FelwoodAlliance.lua
+Guides\FelwoodHorde.lua
+Guides\WinterspringAlliance.lua
+Guides\WinterspringHorde.lua
+Guides\Hyjal.lua
+Guides\SearingGorgeAlliance.lua
+Guides\SearingGorgeHorde.lua
+Guides\BurningSteppesAlliance.lua
+Guides\BurningSteppesHorde.lua
+Guides\AzsharaAlliance.lua
+Guides\AzsharaHorde.lua
+Guides\WesternPlaguelandsAlliance.lua
+Guides\WesternPlaguelandsHorde.lua
+Guides\EasternPlaguelands.lua
+Guides\BlastedLands.lua
+Guides\HyjalReturn.lua
+Guides\Silithus.lua
+Guides\ClassHunter.lua
+Guides\ClassDruid.lua
+Guides\ClassWarlock.lua
+Guides\ClassShaman.lua
+Guides\ClassWarrior.lua
+Guides\ClassPaladin.lua
+Guides\ClassRogue.lua
+Guides\ClassPriest.lua
+Guides\ClassMage.lua

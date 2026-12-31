@@ -1,0 +1,20 @@
+<Bindings>
+	<Binding name="TRAILSTONE_TOGGLE" header="TRAILSTONE">
+		Trailstone_Toggle()
+	</Binding>
+	<Binding name="TRAILSTONE_CARD">
+		Trailstone_Card()
+	</Binding>
+	<Binding name="TRAILSTONE_HIDE">
+		Trailstone_Hide()
+	</Binding>
+	<Binding name="TRAILSTONE_NEXT">
+		Trailstone_Next()
+	</Binding>
+	<Binding name="TRAILSTONE_PREV">
+		Trailstone_Prev()
+	</Binding>
+	<Binding name="TRAILSTONE_FOLLOW">
+		Trailstone_Follow()
+	</Binding>
+</Bindings>

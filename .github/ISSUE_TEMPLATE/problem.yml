@@ -1,0 +1,20 @@
+name: Something is wrong
+description: A wrong step, a wrong arrow, an error, or a window that looks off
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What went wrong?
+      placeholder: The arrow points to the cave, but the quest giver is in town.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Text from /trailstone report
+      description: Type it at the wrong step, then copy and paste. It holds no names.
+  - type: textarea
+    id: picture
+    attributes:
+      label: Screenshot
+      description: Optional. Drag a picture here.

@@ -1,0 +1,1037 @@
+-- Dungeon quest catalog and pickup journeys. Quest IDs, NPC roles, and coordinates are public Forever facts.
+
+local ADDON, ns = ...
+
+ns.Dungeons = {}
+local Dungeons = ns.Dungeons
+local L = ns.L
+local Compat = ns.Compat
+
+local function playerFaction()
+	local faction = Compat.Call(UnitFactionGroup, "player")
+	return type(faction) == "string" and faction or ""
+end
+
+local function playerClass()
+	local _, class = Compat.Call(UnitClass, "player")
+	return type(class) == "string" and class:lower() or ""
+end
+
+local function matchesSide(side)
+	if not side or side == "" or side == "Both" then
+		return true
+	end
+	return playerFaction() == side
+end
+
+local function matchesClass(className)
+	if not className or className == "" then
+		return true
+	end
+	return playerClass() == className:lower()
+end
+
+local function playerRace()
+	local race = Compat.PlayerRace and Compat.PlayerRace()
+	return type(race) == "string" and race or ""
+end
+
+local function matchesRace(raceName)
+	if not raceName or raceName == "" then
+		return true
+	end
+	local wanted = raceName:lower():gsub("%s+", "")
+	if wanted == "undead" then
+		wanted = "scourge"
+	end
+	return playerRace() == wanted
+end
+
+local function questDone(questId)
+	return ns.Quest:IsTurnedIn(questId)
+end
+
+local function questHeld(questId)
+	return ns.Quest:IsOnQuest(questId)
+end
+
+local function questReady(questId)
+	return ns.Quest:IsReadyToTurnIn(questId)
+end
+
+-- Pickup spots and chain steps. Notes stay original to Trailstone.
+Dungeons.list = {
+	{
+		id = "rfc",
+		name = "Ragefire Chasm",
+		icon = "Interface\\Icons\\Spell_Fire_Fire",
+		minLevel = 13,
+		maxLevel = 18,
+		side = "Horde",
+		mapId = 1454,
+		x = 52.00,
+		y = 49.00,
+		place = "Orgrimmar, Cleft of Shadow",
+		quests = {
+			{
+				id = 5761, name = "Slaying the Beast", minLevel = 9, side = "Horde",
+				start = { mapId = 1454, x = 49.60, y = 50.40, npc = "Neeru Fireblade" },
+			},
+			{
+				id = 5725, name = "The Power to Destroy...", minLevel = 9, side = "Horde",
+				start = { mapId = 1458, x = 56.20, y = 92.20, npc = "Varimathras" },
+			},
+			{
+				id = 5723, name = "Testing an Enemy's Strength", minLevel = 9, side = "Horde",
+				start = { mapId = 1456, x = 70.14, y = 29.52, npc = "Rahauro" },
+			},
+			{
+				id = 5722, name = "Searching for the Lost Satchel", minLevel = 9, side = "Horde",
+				linked = true,
+				start = { mapId = 1456, x = 70.14, y = 29.52, npc = "Rahauro" },
+			},
+			{
+				id = 5724, name = "Returning the Lost Satchel", minLevel = 9, side = "Horde",
+				drop = true,
+				linked = true,
+				tip = "The satchel starts from a drop inside Ragefire Chasm.",
+			},
+			{
+				id = 5728, name = "Hidden Enemies", minLevel = 9, side = "Horde",
+				start = { mapId = 1454, x = 31.80, y = 37.80, npc = "Thrall" },
+				chain = {
+					{ id = 5726, name = "Hidden Enemies", mapId = 1454, x = 31.80, y = 37.80, npc = "Thrall", work = { mapId = 1411, x = 54.00, y = 27.00, note = "Take the Burning Blade work at Skull Rock, then return to Thrall." } },
+					{ id = 5727, name = "Hidden Enemies", mapId = 1454, x = 31.80, y = 37.80, npc = "Thrall", work = { mapId = 1454, x = 49.60, y = 50.40, note = "Take the insignia to Neeru Fireblade in the Cleft of Shadow, then return to Thrall." }, turnin = { mapId = 1454, x = 31.80, y = 37.80, npc = "Thrall" } },
+				},
+			},
+		},
+	},
+	{
+		id = "thanes",
+		name = "Hall of Thanes",
+		icon = "Interface\\Icons\\INV_Hammer_09",
+		minLevel = 13,
+		maxLevel = 18,
+		side = "Alliance",
+		mapId = 1455,
+		x = 32.60,
+		y = 48.60,
+		place = "Ironforge, Old Ironforge",
+		quests = {
+			{
+				id = 96403, name = "Important Heirlooms", minLevel = 10,
+				start = { mapId = 1455, x = 32.60, y = 44.60, npc = "Thom Filch" },
+			},
+			{
+				id = 96394, name = "The Restless Dead", minLevel = 10, side = "Alliance",
+				start = { mapId = 1455, x = 33.60, y = 48.60, npc = "Afadra Dunwall" },
+			},
+			{
+				id = 96393, name = "Old Ironforge Incursion", minLevel = 9, side = "Alliance",
+				start = { mapId = 1426, x = 64.80, y = 58.40, npc = "Earthseer Farsen" },
+				chain = {
+					{
+						id = 96391, name = "Underground Map",
+						mapId = 1426, x = 77.64, y = 61.51, npc = "Dark Iron Map",
+						drop = true,
+						turnin = { mapId = 1426, x = 64.80, y = 58.40, npc = "Earthseer Farsen" },
+						work = { mapId = 1426, x = 77.64, y = 61.51, note = "Loot the Dark Iron Map from the spies at Helm's Bed Lake, then take it to Earthseer Farsen." },
+					},
+				},
+			},
+			{
+				id = 98423, name = "The Treaty of Understanding", minLevel = 9, side = "Alliance",
+				drop = true,
+				tip = "The treaty tablet sits in a vault past the last Hall of Thanes boss.",
+			},
+			{
+				id = 96395, name = "An Ancient Grudge", minLevel = 10,
+				inside = true,
+				tip = "The Ghostly Attendant offers this inside the Hall of Thanes.",
+			},
+		},
+	},
+	{
+		id = "lordaeron",
+		name = "Ruins of Lordaeron",
+		icon = "Interface\\Icons\\INV_Misc_Bone_HumanSkull_01",
+		minLevel = 15,
+		maxLevel = 20,
+		mapId = 1420,
+		x = 61.80,
+		y = 65.10,
+		place = "Tirisfal Glades, above Undercity",
+		quests = {
+			{
+				id = 92422, name = "The Wrath of Rath'mael", minLevel = 15, side = "Horde",
+				start = { mapId = 1420, x = 65.50, y = 60.30, npc = "Deathguard Kristof" },
+				chain = {
+					{ id = 356, name = "Rear Guard Patrol", mapId = 1420, x = 65.50, y = 60.20, npc = "Deathguard Linnea", work = { mapId = 1420, x = 76.00, y = 61.40, note = "Clear the Scourge around Balnir Farmstead, then report back to Deathguard Linnea." } },
+					{ id = 99156, name = "Rear Guard Patrol", mapId = 1420, x = 65.50, y = 60.20, npc = "Deathguard Linnea", work = { mapId = 1420, x = 86.00, y = 51.00, note = "Find Riptear near Venomweb Vale with a group, then bring the heart back to Deathguard Linnea." } },
+				},
+			},
+			{
+				id = 92401, name = "A Frightened Request", minLevel = 15, side = "Horde",
+				start = { mapId = 1421, x = 44.60, y = 42.80, npc = "Tabitha Heartweaver" },
+			},
+			{
+				id = 92421, name = "Light's Justice", minLevel = 15, side = "Horde",
+				start = { mapId = 1458, x = 57.80, y = 89.80, npc = "Morbin Lightbane" },
+			},
+			{
+				id = 95216, name = "The New Plague", minLevel = 15, side = "Horde",
+				start = { mapId = 1458, x = 46.60, y = 71.80, npc = "Theodore Griffs" },
+				chain = {
+					{ id = 447, name = "A Recipe For Death", mapId = 1421, x = 42.80, y = 40.80, npc = "Apothecary Renferrel", work = { mapId = 1421, x = 37.20, y = 17.40, note = "Collect the bear hearts and spider blood in northern Silverpine, then take them to Master Apothecary Faranell." }, turnin = { mapId = 1458, x = 48.80, y = 69.30, npc = "Master Apothecary Faranell" } },
+					{ id = 450, name = "A Recipe For Death", mapId = 1458, x = 48.80, y = 69.30, npc = "Master Apothecary Faranell", work = { mapId = 1421, x = 43.00, y = 73.00, note = "Loot Berard's journal from the inn in Pyrewood Village, then take it to Apothecary Renferrel." }, turnin = { mapId = 1421, x = 42.80, y = 40.80, npc = "Apothecary Renferrel" } },
+					{ id = 451, name = "A Recipe For Death", mapId = 1421, x = 42.80, y = 40.80, npc = "Apothecary Renferrel", work = { mapId = 1421, x = 74.00, y = 28.00, note = "Collect the lake moss and the hardened tumor on the islands east of Fenris Isle, then return to Master Apothecary Faranell." }, turnin = { mapId = 1458, x = 48.80, y = 69.30, npc = "Master Apothecary Faranell" } },
+				},
+			},
+			{
+				id = 97288, name = "Unending Torment", minLevel = 15,
+				drop = true,
+				tip = "This starts from a drop off The Baron in King's Alley.",
+			},
+			{
+				id = 95204, name = "Crest of Lordaeron", minLevel = 14, side = "Horde",
+				drop = true,
+				tip = "The crest is an item pickup inside the ruins.",
+			},
+			{
+				id = 95189, name = "Crest of Lordaeron", minLevel = 14, side = "Alliance",
+				drop = true,
+				tip = "The crest is an item pickup inside the ruins.",
+			},
+			{
+				id = 95250, name = "Abominable Creatures", minLevel = 15, side = "Alliance",
+				inside = true,
+				tip = "Captain Truman offers this at the dungeon entrance.",
+			},
+			{
+				id = 95195, name = "Bloodied Insignia", minLevel = 15,
+				drop = true,
+				tip = "The insignia drops from undead inside the ruins.",
+			},
+			{
+				id = 92415, name = "Remember That I Love You", minLevel = 15,
+				drop = true,
+				tip = "The keepsake sits near Rath'mael inside the ruins.",
+			},
+		},
+	},
+	{
+		id = "wc",
+		name = "Wailing Caverns",
+		icon = "Interface\\Icons\\INV_Misc_Head_Dragon_Green",
+		minLevel = 15,
+		maxLevel = 25,
+		mapId = 1413,
+		x = 46.00,
+		y = 36.40,
+		place = "The Barrens, west of the Crossroads",
+		quests = {
+			{
+				id = 962, name = "Serpentbloom", minLevel = 14, side = "Horde",
+				start = { mapId = 1456, x = 22.81, y = 20.89, npc = "Apothecary Zamah" },
+			},
+			{
+				id = 1491, name = "Smart Drinks", minLevel = 13,
+				start = { mapId = 1413, x = 62.50, y = 37.50, npc = "Mebok Mizzyrix" },
+				chain = {
+					{ id = 865, name = "Raptor Horns", mapId = 1413, x = 62.50, y = 37.50, npc = "Mebok Mizzyrix", work = { mapId = 1413, x = 57.40, y = 52.00, note = "Collect raptor horns around the Raptor Grounds, then return to Mebok Mizzyrix." } },
+				},
+			},
+			{
+				id = 959, name = "Trouble at the Docks", minLevel = 14,
+				start = { mapId = 1413, x = 63.00, y = 37.20, npc = "Crane Operator Bigglefuzz" },
+			},
+			{
+				id = 1486, name = "Deviate Hides", minLevel = 13,
+				start = { mapId = 1413, x = 46.00, y = 35.00, npc = "Nalpak" },
+			},
+			{
+				id = 1487, name = "Deviate Eradication", minLevel = 15,
+				start = { mapId = 1413, x = 46.00, y = 35.00, npc = "Ebru" },
+			},
+			{
+				id = 6981, name = "The Glowing Shard", minLevel = 15,
+				drop = true,
+				tip = "The shard drops from Mutanus after the Naralex event.",
+			},
+			{
+				id = 914, name = "Leaders of the Fang", minLevel = 10, side = "Horde",
+				start = { mapId = 1456, x = 75.65, y = 31.61, npc = "Nara Wildmane" },
+				chain = {
+					{ id = 886, name = "The Barrens Oases", mapId = 1456, x = 78.50, y = 28.60, npc = "Hamuul Runetotem", turnin = { mapId = 1413, x = 52.20, y = 31.00, npc = "Tonga Runetotem" } },
+					{ id = 870, name = "The Forgotten Pools", mapId = 1413, x = 52.20, y = 31.00, npc = "Tonga Runetotem", work = { mapId = 1413, x = 45.00, y = 22.40, note = "Search the Forgotten Pools northwest of the Crossroads, then return to Tonga." } },
+					{ id = 877, name = "The Stagnant Oasis", mapId = 1413, x = 52.20, y = 31.00, npc = "Tonga Runetotem", work = { mapId = 1413, x = 55.60, y = 42.70, note = "Finish the Stagnant Oasis work, then return to Tonga." } },
+					{ id = 880, name = "Altered Beings", mapId = 1413, x = 52.20, y = 31.00, npc = "Tonga Runetotem", work = { mapId = 1413, x = 55.60, y = 42.70, note = "Collect the altered shells at the Stagnant Oasis, then return to Tonga." } },
+					{ id = 1489, name = "Hamuul Runetotem", mapId = 1413, x = 52.20, y = 31.00, npc = "Tonga Runetotem", turnin = { mapId = 1456, x = 78.50, y = 28.60, npc = "Hamuul Runetotem" } },
+					{ id = 1490, name = "Nara Wildmane", mapId = 1456, x = 78.50, y = 28.60, npc = "Hamuul Runetotem", turnin = { mapId = 1456, x = 75.65, y = 31.61, npc = "Nara Wildmane" } },
+				},
+			},
+		},
+	},
+	{
+		id = "deadmines",
+		name = "The Deadmines",
+		icon = "Interface\\Icons\\INV_Pick_02",
+		minLevel = 18,
+		maxLevel = 23,
+		side = "Alliance",
+		mapId = 1436,
+		x = 42.50,
+		y = 71.70,
+		place = "Westfall, Moonbrook",
+		quests = {
+			{
+				id = 168, name = "Collecting Memories", minLevel = 14, side = "Alliance",
+				start = { mapId = 1453, x = 70.31, y = 40.82, npc = "Wilder Thistlenettle" },
+			},
+			{
+				id = 167, name = "Oh Brother...", minLevel = 15, side = "Alliance",
+				start = { mapId = 1453, x = 70.31, y = 40.82, npc = "Wilder Thistlenettle" },
+			},
+			{
+				id = 2040, name = "Underground Assault", minLevel = 15, side = "Alliance",
+				start = { mapId = 1453, x = 62.63, y = 34.11, npc = "Shoni the Shilent" },
+			},
+			{
+				id = 214, name = "Red Silk Bandanas", minLevel = 14, side = "Alliance",
+				start = { mapId = 1436, x = 56.33, y = 47.52, npc = "Scout Riell" },
+				chain = {
+					{ id = 65, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1433, x = 21.39, y = 45.35, npc = "Wiley the Black" } },
+					{ id = 132, name = "The Defias Brotherhood", mapId = 1433, x = 21.39, y = 45.35, npc = "Wiley the Black", turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
+					{ id = 135, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1453, x = 78.31, y = 70.74, npc = "Mathias Shaw" } },
+					{ id = 141, name = "The Defias Brotherhood", mapId = 1453, x = 78.31, y = 70.74, npc = "Mathias Shaw", turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
+					{ id = 142, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1436, x = 55.60, y = 47.40, npc = "Defias Traitor" } },
+					{ id = 155, name = "The Defias Brotherhood", mapId = 1436, x = 55.60, y = 47.40, npc = "Defias Traitor", work = { mapId = 1436, x = 43.00, y = 69.30, note = "Escort the Defias traitor through Moonbrook, then report to Gryan Stoutmantle." }, turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
+				},
+			},
+			{
+				id = 166, name = "The Defias Brotherhood", minLevel = 14, side = "Alliance",
+				start = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" },
+				chain = {
+					{ id = 65, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1433, x = 21.39, y = 45.35, npc = "Wiley the Black" } },
+					{ id = 132, name = "The Defias Brotherhood", mapId = 1433, x = 21.39, y = 45.35, npc = "Wiley the Black", turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
+					{ id = 135, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1453, x = 78.31, y = 70.74, npc = "Mathias Shaw" } },
+					{ id = 141, name = "The Defias Brotherhood", mapId = 1453, x = 78.31, y = 70.74, npc = "Mathias Shaw", turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
+					{ id = 142, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1436, x = 55.60, y = 47.40, npc = "Defias Traitor" } },
+					{ id = 155, name = "The Defias Brotherhood", mapId = 1436, x = 55.60, y = 47.40, npc = "Defias Traitor", work = { mapId = 1436, x = 43.00, y = 69.30, note = "Escort the Defias traitor through Moonbrook, then report to Gryan Stoutmantle." }, turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
+				},
+			},
+			{
+				id = 92753, name = "Destruction in Deadmines", minLevel = 9, side = "Alliance",
+				start = { mapId = 1436, x = 52.60, y = 53.20, npc = "Alba Fairmoon" },
+				chain = {
+					{ id = 92742, name = "Testing the Wells", mapId = 1436, x = 52.60, y = 53.20, npc = "Alba Fairmoon", work = { mapId = 1436, x = 52.60, y = 53.20, note = "Finish Testing the Wells and the later Alba Fairmoon work before Destruction in Deadmines opens." } },
+				},
+			},
+			{
+				id = 373, name = "The Unsent Letter", minLevel = 16, side = "Alliance",
+				drop = true,
+				linked = true,
+				tip = "VanCleef drops the letter. It opens the Stockade chain later.",
+			},
+			{
+				id = 95036, name = "A Moon-Kissed Blade", minLevel = 20, side = "Horde", class = "paladin", race = "Scourge",
+				start = { mapId = 1421, x = 43.40, y = 41.00, npc = "Lumina Windsinger" },
+			},
+		},
+	},
+	{
+		id = "sfk",
+		name = "Shadowfang Keep",
+		icon = "Interface\\Icons\\INV_Misc_Head_Scourge_01",
+		minLevel = 22,
+		maxLevel = 30,
+		mapId = 1421,
+		x = 44.80,
+		y = 67.80,
+		place = "Silverpine Forest, south of the Sepulcher",
+		quests = {
+			{
+				id = 1013, name = "The Book of Ur", minLevel = 16, side = "Horde",
+				start = { mapId = 1458, x = 53.00, y = 54.00, npc = "Keeper Bel'dugur" },
+			},
+			{
+				id = 1098, name = "Deathstalkers in Shadowfang", minLevel = 18, side = "Horde",
+				start = { mapId = 1421, x = 43.40, y = 40.90, npc = "High Executor Hadrec" },
+			},
+			{
+				id = 1014, name = "Arugal Must Die", minLevel = 18, side = "Horde",
+				start = { mapId = 1421, x = 44.20, y = 39.80, npc = "Dalar Dawnweaver" },
+			},
+			{
+				id = 1740, name = "The Orb of Soran'ruk", minLevel = 20, class = "warlock",
+				start = { mapId = 1413, x = 49.00, y = 57.00, npc = "Doan Karhan" },
+			},
+			{
+				id = 1654, name = "The Test of Righteousness", minLevel = 20, side = "Alliance", class = "paladin",
+				start = { mapId = 1426, x = 52.49, y = 36.92, npc = "Jordan Stilwell" },
+			},
+		},
+	},
+	{
+		id = "bfd",
+		name = "Blackfathom Deeps",
+		icon = "Interface\\Icons\\Spell_Nature_Acid_01",
+		minLevel = 24,
+		maxLevel = 32,
+		mapId = 1440,
+		x = 14.20,
+		y = 14.00,
+		place = "Ashenvale, Zoram Strand",
+		quests = {
+			{
+				id = 6563, name = "The Essence of Aku'Mai", minLevel = 17, side = "Horde",
+				start = { mapId = 1440, x = 11.60, y = 34.30, npc = "Je'neu Sancrea" },
+			},
+			{
+				id = 6921, name = "Amongst the Ruins", minLevel = 21, side = "Horde",
+				start = { mapId = 1440, x = 11.60, y = 34.30, npc = "Je'neu Sancrea" },
+			},
+			{
+				id = 6561, name = "Blackfathom Villainy", minLevel = 18, side = "Horde",
+				inside = true,
+				tip = "Argent Guard Thaelrid offers this inside Blackfathom Deeps.",
+			},
+			{
+				id = 6565, name = "Allegiance to the Old Gods", minLevel = 17, side = "Horde",
+				drop = true,
+				tip = "A damp note from a tide priestess outside the instance starts this.",
+			},
+			{
+				id = 971, name = "Knowledge in the Deeps", minLevel = 18, side = "Alliance",
+				start = { mapId = 1455, x = 50.20, y = 5.70, npc = "Gerrig Bonegrip" },
+			},
+			{
+				id = 1275, name = "Researching the Corruption", minLevel = 18, side = "Alliance",
+				start = { mapId = 1439, x = 38.20, y = 43.00, npc = "Gershala Nightwhisper" },
+			},
+			{
+				id = 1199, name = "Twilight Falls", minLevel = 20, side = "Alliance",
+				start = { mapId = 1457, x = 55.40, y = 24.30, npc = "Argent Guard Manados" },
+			},
+			{
+				id = 1198, name = "In Search of Thaelrid", minLevel = 18, side = "Alliance",
+				linked = true,
+				start = { mapId = 1457, x = 55.40, y = 24.30, npc = "Dawnwatcher Shaedlass" },
+				tip = "Turn this in to Argent Guard Thaelrid inside Blackfathom Deeps.",
+			},
+			{
+				id = 1200, name = "Blackfathom Villainy", minLevel = 18, side = "Alliance",
+				inside = true,
+				tip = "Argent Guard Thaelrid offers this inside. In Search of Thaelrid is the outdoor lead-in.",
+				chain = {
+					{ id = 1198, name = "In Search of Thaelrid", mapId = 1457, x = 55.40, y = 24.30, npc = "Dawnwatcher Shaedlass", work = { mapId = 1440, x = 14.20, y = 14.00, note = "Find Argent Guard Thaelrid inside Blackfathom Deeps and turn in In Search of Thaelrid." }, turnin = { mapId = 1440, x = 14.20, y = 14.00, npc = "Argent Guard Thaelrid" } },
+				},
+			},
+			{
+				id = 1740, name = "The Orb of Soran'ruk", minLevel = 20, class = "warlock",
+				start = { mapId = 1413, x = 49.00, y = 57.00, npc = "Doan Karhan" },
+			},
+		},
+	},
+	{
+		id = "stockade",
+		name = "The Stockade",
+		icon = "Interface\\Icons\\INV_Misc_Key_03",
+		minLevel = 22,
+		maxLevel = 30,
+		side = "Alliance",
+		mapId = 1453,
+		x = 51.40,
+		y = 69.16,
+		place = "Stormwind, the Stockade",
+		quests = {
+			{
+				id = 387, name = "Quell the Uprising", minLevel = 22, side = "Alliance",
+				start = { mapId = 1453, x = 51.49, y = 69.38, npc = "Warden Thelwater" },
+			},
+			{
+				id = 388, name = "The Color of Blood", minLevel = 22, side = "Alliance",
+				start = { mapId = 1453, x = 76.42, y = 63.67, npc = "Nikova Raskol" },
+			},
+			{
+				id = 377, name = "Crime and Punishment", minLevel = 22, side = "Alliance",
+				start = { mapId = 1431, x = 72.00, y = 47.80, npc = "Councilman Millstipe" },
+			},
+			{
+				id = 386, name = "What Comes Around...", minLevel = 22, side = "Alliance",
+				start = { mapId = 1433, x = 21.30, y = 46.60, npc = "Guard Berton" },
+			},
+			{
+				id = 378, name = "The Fury Runs Deep", minLevel = 22, side = "Alliance",
+				start = { mapId = 1437, x = 49.70, y = 18.30, npc = "Motley Garmason" },
+				chain = {
+					{ id = 303, name = "The Dark Iron War", mapId = 1437, x = 49.70, y = 18.30, npc = "Motley Garmason", work = { mapId = 1437, x = 48.00, y = 18.00, note = "Finish The Dark Iron War at Dun Modr, then ask Motley Garmason for the Stockade job." } },
+				},
+			},
+			{
+				id = 391, name = "The Stockade Riots", minLevel = 16, side = "Alliance",
+				start = { mapId = 1453, x = 51.49, y = 69.38, npc = "Warden Thelwater" },
+				chain = {
+					{ id = 373, name = "The Unsent Letter", mapId = 1436, x = 42.50, y = 71.70, npc = "An Unsent Letter", drop = true, turnin = { mapId = 1453, x = 57.74, y = 47.86, npc = "Baros Alexston" }, work = { mapId = 1436, x = 42.50, y = 71.70, note = "The letter drops from VanCleef in the Deadmines. Take it to Baros Alexston in Stormwind." } },
+					{ id = 389, name = "Bazil Thredd", mapId = 1453, x = 57.74, y = 47.86, npc = "Baros Alexston", turnin = { mapId = 1453, x = 51.49, y = 69.38, npc = "Warden Thelwater" } },
+				},
+			},
+		},
+	},
+}
+
+-- Original Trailstone notes and public NPC ids for the dungeon side panel.
+Dungeons.notes = {
+	[5761] = { npcId = 3216, about = "Neeru wants Taragaman the Hungerer dead in Ragefire Chasm. Bring the heart back to the Cleft of Shadow." },
+	[5725] = { npcId = 2425, about = "Varimathras in the Undercity asks you to break the Searing Blade inside Ragefire Chasm." },
+	[5723] = { npcId = 11833, about = "Rahauro in Thunder Bluff sends you into Ragefire Chasm to test yourself against the cult there." },
+	[5722] = { npcId = 11833, about = "Rahauro wants Maur Grimtotem's satchel from Ragefire Chasm. This opens the return trip." },
+	[5724] = { about = "The satchel starts as a drop inside Ragefire Chasm. Take it back to Rahauro in Thunder Bluff." },
+	[5728] = { npcId = 4949, about = "Thrall wants the Burning Blade threat in Orgrimmar finished. Hidden Enemies is the last step of that chain." },
+	[96403] = { npcId = 265003, about = "Thom Filch in Old Ironforge wants dwarven heirlooms gathered from the Hall of Thanes." },
+	[96394] = { npcId = 264943, about = "Afadra Dunwall asks you to quiet the restless dead inside the Hall of Thanes." },
+	[96393] = { npcId = 264936, about = "Earthseer Farsen in Dun Morogh wants the Dark Iron push in Old Ironforge broken. Finish Underground Map first." },
+	[98423] = { about = "The treaty tablet sits in a vault past the last Hall of Thanes boss. Loot it, then take it to Ironforge." },
+	[96395] = { npcId = 265002, npc = "Ghostly Attendant", about = "The Ghostly Attendant inside the Hall of Thanes asks you to settle an old Anvilmar grudge." },
+	[92422] = { npcId = 251001, about = "Deathguard Kristof southeast of Brill wants Rath'mael killed in the Ruins of Lordaeron. Finish the Rear Guard Patrol chain first." },
+	[92401] = { npcId = 250686, about = "Tabitha Heartweaver in Silverpine asks for help tied to the Ruins of Lordaeron." },
+	[92421] = { npcId = 266484, about = "Morbin Lightbane in the Undercity sends you into the Ruins of Lordaeron on Light's Justice." },
+	[95216] = { npcId = 11835, about = "Theodore Griffs in the Undercity wants the new plague work finished. The Recipe for Death chain comes first." },
+	[97288] = { about = "Unending Torment starts from a drop off The Baron in King's Alley inside the ruins." },
+	[95204] = { about = "The Horde crest is an item pickup inside the Ruins of Lordaeron." },
+	[95189] = { about = "The Alliance crest is an item pickup inside the Ruins of Lordaeron." },
+	[95250] = { npcId = 265701, npc = "Captain Truman", about = "Captain Truman at the ruins entrance asks you to cut down the abominations inside." },
+	[95195] = { about = "The bloodied insignia drops from undead inside the Ruins of Lordaeron." },
+	[92415] = { about = "The keepsake sits near Rath'mael inside the ruins. Loot it, then turn the quest in." },
+	[962] = { npcId = 3419, about = "Apothecary Zamah in Thunder Bluff wants serpentbloom from the Wailing Caverns." },
+	[1491] = { npcId = 3446, about = "Mebok Mizzyrix at the Crossroads wants deviate hides brewed after the Raptor Horns work." },
+	[959] = { npcId = 3665, about = "Crane Operator Bigglefuzz at Ratchet wants the Venture Co. trouble in the Wailing Caverns stopped." },
+	[1486] = { npcId = 5767, about = "Nalpak at the cavern mouth wants deviate hides from the mutated beasts inside." },
+	[1487] = { npcId = 5768, about = "Ebru at the cavern mouth wants the deviate leaders inside Wailing Caverns killed." },
+	[6981] = { about = "The glowing shard drops from Mutanus after the Naralex event. Take it to the cavern mouth." },
+	[914] = { npcId = 5770, about = "Nara Wildmane in Thunder Bluff wants the Fang leaders killed. The Barrens oases chain comes first." },
+	[168] = { npcId = 656, about = "Wilder Thistlenettle in Stormwind wants miners' gear recovered from the Deadmines." },
+	[167] = { npcId = 656, about = "Wilder Thistlenettle wants news of his brother inside the Deadmines." },
+	[2040] = { npcId = 657, about = "Shoni the Shilent in Stormwind wants the gnomish silent gear taken into the Deadmines." },
+	[214] = { npcId = 820, about = "Scout Riell in Westfall wants red silk bandanas from the Defias. The Brotherhood chain comes first." },
+	[166] = { npcId = 234, about = "Gryan Stoutmantle in Sentinel Hill wants VanCleef stopped. Finish the Defias Brotherhood chain first." },
+	[92753] = { npcId = 253092, about = "Alba Fairmoon in Westfall wants the Deadmines forge broken. Finish her earlier well work first." },
+	[373] = { about = "VanCleef drops the unsent letter. It opens the Stockade chain later in Stormwind." },
+	[95036] = { about = "Lumina Windsinger in the Sepulcher crypt needs Whitestone Oak Lumber from the goblins in the Deadmines for the paladin blade." },
+	[1013] = { npcId = 2934, about = "Keeper Bel'dugur in the Undercity wants the Book of Ur from Shadowfang Keep." },
+	[1098] = { npcId = 1952, about = "High Executor Hadrec at the Sepulcher wants the deathstalkers' work finished inside Shadowfang Keep." },
+	[1014] = { npcId = 1938, about = "Dalar Dawnweaver at the Sepulcher wants Arugal killed in Shadowfang Keep." },
+	[1740] = { npcId = 6247, about = "Doan Karhan in the Barrens wants the Orb of Soran'ruk. Pieces of it sit in Shadowfang Keep and Blackfathom Deeps." },
+	[1654] = { about = "Jordan Stilwell outside Ironforge needs his smithing hammer from the Shadowfang Keep stables. The Tome of Valor chain comes first." },
+	[6563] = { npcId = 12736, about = "Je'neu Sancrea at Zoram Strand wants the essence of Aku'Mai from Blackfathom Deeps." },
+	[6921] = { npcId = 12736, about = "Je'neu Sancrea wants the ruined fathom stone work finished inside Blackfathom Deeps." },
+	[6561] = { npcId = 4787, npc = "Argent Guard Thaelrid", about = "Argent Guard Thaelrid inside Blackfathom Deeps asks Horde adventurers to stop the twilight work." },
+	[6565] = { about = "A damp note from a tide priestess outside the instance starts Allegiance to the Old Gods." },
+	[971] = { npcId = 2786, about = "Gerrig Bonegrip in Ironforge wants Lorgalis manuscript pages from Blackfathom Deeps." },
+	[1275] = { npcId = 8997, about = "Gershala Nightwhisper in Auberdine wants the corrupted brain stems from Blackfathom Deeps." },
+	[1199] = { npcId = 4784, about = "Argent Guard Manados in Darnassus wants the twilight disciples in Blackfathom Deeps stopped." },
+	[1198] = { npcId = 4786, about = "Dawnwatcher Shaedlass in Darnassus asks you to find Argent Guard Thaelrid inside Blackfathom Deeps." },
+	[1200] = { npcId = 4787, npc = "Argent Guard Thaelrid", about = "Argent Guard Thaelrid inside Blackfathom Deeps asks Alliance adventurers to stop the twilight work. In Search of Thaelrid is the outdoor lead-in." },
+	[387] = { npcId = 1719, about = "Warden Thelwater at the Stockade wants the prison uprising put down." },
+	[388] = { npcId = 1721, about = "Nikova Raskol in Stormwind wants the colored bandanas from the Stockade prisoners." },
+	[377] = { npcId = 270, about = "Councilman Millstipe in Darkshire wants the Duskwood criminals held in the Stockade dealt with." },
+	[386] = { npcId = 859, about = "Guard Berton in Lakeshire wants Targorr the Dread brought down in the Stockade." },
+	[378] = { npcId = 1074, about = "Motley Garmason at Dun Modr wants Kam Deepfury killed in the Stockade. Finish The Dark Iron War first." },
+	[391] = { npcId = 1719, about = "Warden Thelwater wants the Stockade riots ended. The Unsent Letter and Bazil Thredd come first." },
+}
+
+-- Public Forever reward facts. Live quest APIs still win when they return items.
+Dungeons.rewards = {
+	[5761] = { money = 800 },
+	[5725] = { choices = { 15449, 15450, 15451 }, rep = { { "Undercity", 150 } } },
+	[5723] = { money = 700, rep = { { "Thunder Bluff", 100 } } },
+	[5722] = {},
+	[5724] = { choices = { 15452, 15453, 270003 }, rep = { { "Thunder Bluff", 150 } } },
+	[5728] = { money = 800, rep = { { "Orgrimmar", 100 } } },
+	[96403] = { money = 700, choices = { 279898, 280096 }, rep = { { "Gadgetzan", 100 } } },
+	[96394] = { money = 700, choices = { 279897, 280095 }, rep = { { "Ironforge", 100 } } },
+	[96393] = { money = 800, choices = { 279894, 279895, 279896 }, rep = { { "Ironforge", 100 }, { "Gnomeregan Exiles", 100 } } },
+	[98423] = { money = 1600, rep = { { "Ironforge", 100 }, { "Gnomeregan Exiles", 100 } } },
+	[96395] = { choices = { 279899, 279900 } },
+	[92422] = { choices = { 251533, 251534 }, rep = { { "Undercity", 150 } } },
+	[92401] = { choices = { 251485, 251486 }, rep = { { "Undercity", 150 } } },
+	[92421] = { money = 4500, choices = { 279874, 279875 }, rep = { { "Undercity", 150 } } },
+	[95216] = { choices = { 279876, 279877 } },
+	[97288] = {},
+	[95204] = { choices = { 280567 } },
+	[95189] = { choices = { 280567 } },
+	[95250] = { choices = { 279864, 279865, 279867 } },
+	[95195] = { money = 4500, choices = { 279868, 279869 } },
+	[92415] = { rep = { { "Undercity", 150 } } },
+	[962] = { money = 2000, choices = { 270008, 270009 }, items = { 10919 }, rep = { { "Undercity", 150 } } },
+	[1491] = { money = 1000, rep = { { "Ratchet", 100 } } },
+	[959] = { money = 1000, rep = { { "Ratchet", 100 } } },
+	[1486] = { money = 1800, items = { 6480 } },
+	[1487] = { money = 2500, choices = { 6476, 8071, 6481 } },
+	[6981] = {},
+	[914] = { choices = { 6505, 6504, 270018 }, rep = { { "Thunder Bluff", 150 } } },
+	[168] = { choices = { 2037, 2036, 270007 }, rep = { { "Ironforge", 100 } } },
+	[167] = { choices = { 1893, 270012, 270013 }, rep = { { "Ironforge", 100 } } },
+	[2040] = { choices = { 7606, 7607, 270015, 270016 }, rep = { { "Stormwind", 100 }, { "Gnomeregan Exiles", 100 } } },
+	[214] = { choices = { 2074, 2089, 6094, 270005 }, rep = { { "Stormwind", 100 } } },
+	[166] = { choices = { 6087, 2041, 2042 }, rep = { { "Stormwind", 200 } } },
+	[92753] = { money = 1000, rep = { { "Stormwind", 100 } } },
+	[373] = { money = 700, rep = { { "Stormwind", 50 } } },
+	[1013] = { choices = { 6335, 4534, 270030 }, rep = { { "Undercity", 100 } } },
+	[1098] = { money = 1800, choices = { 3324, 270023, 270024 }, rep = { { "Undercity", 100 } } },
+	[1014] = { items = { 6414 }, rep = { { "Undercity", 200 } } },
+	[1740] = { choices = { 6898, 15109 } },
+	[6563] = { money = 1400, rep = { { "Darkspear Trolls", 100 }, { "Earthen Ring", 150 } } },
+	[6921] = { money = 4500, rep = { { "Darkspear Trolls", 150 }, { "Earthen Ring", 150 } } },
+	[6561] = { money = 6500, choices = { 7001, 7002, 270031, 270032 }, rep = { { "Thunder Bluff", 200 }, { "Argent Dawn", 200 } } },
+	[6565] = { money = 4000, choices = { 17694, 17695 }, rep = { { "Darkspear Trolls", 150 }, { "Earthen Ring", 150 } } },
+	[971] = { items = { 6743 }, rep = { { "Ironforge", 50 } } },
+	[1275] = { money = 3500, choices = { 7003, 7004, 270021 }, rep = { { "Darnassus", 150 } } },
+	[1199] = { choices = { 6998, 7000 }, items = { 270025 }, rep = { { "Darnassus", 150 }, { "Argent Dawn", 150 } } },
+	[1198] = { rep = { { "Darnassus", 150 }, { "Argent Dawn", 150 } } },
+	[1200] = { money = 6500, choices = { 7001, 7002, 270031, 270032 }, rep = { { "Darnassus", 200 }, { "Argent Dawn", 200 } } },
+	[387] = { money = 4000, rep = { { "Stormwind", 150 } } },
+	[388] = { money = 4000, rep = { { "Stormwind", 150 } } },
+	[377] = { choices = { 2906, 270029 }, rep = { { "Stormwind", 100 } } },
+	[386] = { choices = { 3400, 1317, 270027 }, rep = { { "Stormwind", 100 } } },
+	[378] = { choices = { 3562, 1264, 270036 }, rep = { { "Ironforge", 150 } } },
+	[391] = { money = 2500, rep = { { "Stormwind", 100 } } },
+}
+
+-- Another language: the list says names and places its way.
+function Dungeons:Translate()
+	for i = 1, #self.list do
+		local dungeon = self.list[i]
+		dungeon.name = ns:Say(dungeon.name)
+		dungeon.place = ns:Say(dungeon.place)
+	end
+end
+
+function Dungeons:Note(quest)
+	return quest and self.notes[quest.id] or nil
+end
+
+function Dungeons:RewardFacts(questId)
+	return questId and self.rewards[questId] or nil
+end
+
+function Dungeons:GiverName(quest)
+	if quest and quest.start and quest.start.npc then
+		return quest.start.npc
+	end
+	local note = self:Note(quest)
+	if note and note.npc then
+		return note.npc
+	end
+	if quest and quest.inside then
+		return L["Pick up inside the dungeon"]
+	end
+	if quest and quest.drop then
+		return L["Starts from a drop"]
+	end
+	return L["Quest giver"]
+end
+
+function Dungeons:DungeonForQuest(quest)
+	if not quest then
+		return nil
+	end
+	for i = 1, #self.list do
+		local dungeon = self.list[i]
+		for q = 1, #(dungeon.quests or {}) do
+			if dungeon.quests[q] == quest or dungeon.quests[q].id == quest.id then
+				return dungeon
+			end
+		end
+	end
+	return nil
+end
+
+function Dungeons:QuestPlace(quest, dungeon)
+	if not quest then
+		return nil
+	end
+	dungeon = dungeon or self:DungeonForQuest(quest)
+	local start = quest.start
+	if start and start.mapId then
+		local zone = Compat.MapName and Compat.MapName(start.mapId)
+		if zone and start.x and start.y then
+			return ("%s  %.1f, %.1f"):format(zone, start.x, start.y)
+		end
+		return zone
+	end
+	if quest.drop or quest.inside then
+		if dungeon and dungeon.name and dungeon.place and dungeon.place ~= dungeon.name then
+			return dungeon.name .. "  ·  " .. dungeon.place
+		end
+		return dungeon and (dungeon.place or dungeon.name) or nil
+	end
+	return dungeon and dungeon.place or nil
+end
+
+function Dungeons:GiverLine(quest, dungeon)
+	local name = self:GiverName(quest)
+	local place = self:QuestPlace(quest, dungeon)
+	if place and place ~= "" then
+		return name .. "  ·  " .. place
+	end
+	return name
+end
+
+function Dungeons:QuestIcon(quest)
+	local status = self:QuestStatus(quest)
+	if status == "done" then
+		return "Interface\\Buttons\\UI-CheckBox-Check"
+	end
+	if status == "log" then
+		return "Interface\\GossipFrame\\ActiveQuestIcon"
+	end
+	if quest and quest.drop then
+		return "Interface\\Icons\\INV_Misc_Bag_10"
+	end
+	return "Interface\\GossipFrame\\AvailableQuestIcon"
+end
+
+function Dungeons:DungeonIcon(dungeon)
+	return dungeon and dungeon.icon or "Interface\\Icons\\INV_Misc_Map_01"
+end
+
+local dungeonAlias = {
+	dm = "dme",
+	strat = "stratlive",
+	maraudon = "marawicked",
+}
+
+function Dungeons:ById(id)
+	id = dungeonAlias[id] or id
+	for i = 1, #self.list do
+		if self.list[i].id == id then
+			return self.list[i]
+		end
+	end
+	return nil
+end
+
+function Dungeons:QuestVisible(quest)
+	if not quest then
+		return false
+	end
+	if not matchesSide(quest.side) then
+		return false
+	end
+	if not matchesClass(quest.class) then
+		return false
+	end
+	if not matchesRace(quest.race) then
+		return false
+	end
+	return true
+end
+
+function Dungeons:DungeonVisible(dungeon)
+	return dungeon ~= nil
+end
+
+function Dungeons:VisibleQuests(dungeon)
+	local list = {}
+	if not dungeon then
+		return list
+	end
+	for i = 1, #dungeon.quests do
+		local quest = dungeon.quests[i]
+		if self:QuestVisible(quest) then
+			list[#list + 1] = quest
+		end
+	end
+	return list
+end
+
+-- Quests still to do for a dungeon at this level, and how many of them are held.
+function Dungeons:Count(dungeon)
+	local left, held = 0, 0
+	local level = ns:PlayerLevel()
+	local quests = self:VisibleQuests(dungeon)
+	for i = 1, #quests do
+		local quest = quests[i]
+		if questHeld(quest.id) then
+			left, held = left + 1, held + 1
+		elseif not ns.Quest:IsDone(quest.id) and level >= (quest.minLevel or 1) then
+			left = left + 1
+		end
+	end
+	return left, held
+end
+
+function Dungeons:ChainPending(quest)
+	if not quest or not quest.chain then
+		return false
+	end
+	for i = 1, #quest.chain do
+		if not questDone(quest.chain[i].id) then
+			return true
+		end
+	end
+	return false
+end
+
+function Dungeons:QuestStatus(quest)
+	if not quest then
+		return "unknown"
+	end
+	if questDone(quest.id) then
+		return "done"
+	end
+	if questHeld(quest.id) then
+		return "log"
+	end
+	if self:ChainPending(quest) then
+		return "chain"
+	end
+	if quest.drop or quest.inside then
+		return "inside"
+	end
+	local level = ns:PlayerLevel()
+	if quest.minLevel and level < quest.minLevel then
+		return "level"
+	end
+	return "ready"
+end
+
+function Dungeons:StatusText(quest)
+	local status = self:QuestStatus(quest)
+	if status == "done" then
+		return L["Done"]
+	end
+	if status == "log" then
+		return L["In log"]
+	end
+	if status == "chain" then
+		return L["Needs chain"]
+	end
+	if status == "inside" then
+		return quest.drop and L["Starts inside"] or L["Pick up inside"]
+	end
+	if status == "level" then
+		return L["Level %d"]:format(quest.minLevel)
+	end
+	return L["Ready"]
+end
+
+function Dungeons:QuestTitle(quest)
+	return (ns.Quest:Title(quest.id) or quest.name)
+end
+
+function Dungeons:FormatQuestLine(quest)
+	local title = self:QuestTitle(quest)
+	local status = self:StatusText(quest)
+	local part = ((quest.chain and #quest.chain > 0) or quest.linked) and ("  ·  " .. L["Chain"]) or ""
+	return title .. part .. "  ·  " .. status
+end
+
+local function addLine(lines, text)
+	lines[#lines + 1] = text
+end
+
+local function addStep(lines, step)
+	addLine(lines, "step")
+	if step.only then
+		addLine(lines, "only " .. step.only)
+	end
+	if step.note then
+		addLine(lines, "note " .. step.note)
+	end
+	if step.tip then
+		addLine(lines, "tip " .. step.tip)
+	end
+	if step.action and step.quest then
+		addLine(lines, step.action .. " " .. step.quest)
+	elseif step.confirm then
+		addLine(lines, "confirm")
+	end
+	if step.mapId and step.x and step.y then
+		addLine(lines, ("goto %d %.2f %.2f"):format(step.mapId, step.x, step.y))
+	end
+	addLine(lines, "")
+end
+
+local function addChainSteps(self, lines, quest, only, seen)
+	if not quest.chain then
+		return
+	end
+	for i = 1, #quest.chain do
+		local link = quest.chain[i]
+		if not questDone(link.id) and not (seen and seen[link.id]) then
+			if seen then
+				seen[link.id] = true
+			end
+			local turnin = link.turnin or { mapId = link.mapId, x = link.x, y = link.y, npc = link.npc }
+			if not questHeld(link.id) then
+				if link.drop then
+					addStep(lines, {
+						only = only,
+						note = link.work and link.work.note or L["Find the start for %s."]:format(self:QuestTitle(link)),
+						tip = L["This chain step starts from a drop or item."],
+						confirm = true,
+						mapId = link.mapId,
+						x = link.x,
+						y = link.y,
+					})
+				else
+					addStep(lines, {
+						only = only,
+						note = L["Take %s from %s."]:format(self:QuestTitle(link), link.npc or L["the quest giver"]),
+						tip = L["This is a chain step for %s."]:format(self:QuestTitle(quest)),
+						action = "accept",
+						quest = link.id,
+						mapId = link.mapId,
+						x = link.x,
+						y = link.y,
+					})
+				end
+			end
+			if link.work and not questReady(link.id) then
+				addStep(lines, {
+					only = only,
+					note = link.work.note,
+					tip = L["Finish this chain step before the dungeon quest opens."],
+					action = questHeld(link.id) and "collect" or nil,
+					quest = questHeld(link.id) and link.id or nil,
+					confirm = not questHeld(link.id),
+					mapId = link.work.mapId,
+					x = link.work.x,
+					y = link.work.y,
+				})
+			end
+			addStep(lines, {
+				only = only,
+				note = L["Turn in %s to %s."]:format(self:QuestTitle(link), turnin.npc or L["the quest giver"]),
+				action = "turnin",
+				quest = link.id,
+				mapId = turnin.mapId,
+				x = turnin.x,
+				y = turnin.y,
+			})
+		end
+	end
+end
+
+function Dungeons:BuildJourneyText(dungeon)
+	local lines = {
+		"guide " .. L["%s quests"]:format(dungeon.name),
+		("level %d %d"):format(dungeon.minLevel or 1, dungeon.maxLevel or 60),
+		"",
+	}
+	local quests = self:VisibleQuests(dungeon)
+	local only = nil
+	local seen = {}
+	for i = 1, #quests do
+		local quest = quests[i]
+		if not questDone(quest.id) then
+			addChainSteps(self, lines, quest, only, seen)
+			if quest.start and not questHeld(quest.id) and not self:ChainPending(quest) and not seen[quest.id] then
+				seen[quest.id] = true
+				addStep(lines, {
+					only = only,
+					note = L["Take %s from %s."]:format(self:QuestTitle(quest), quest.start.npc or L["the quest giver"]),
+					tip = quest.chain and L["This dungeon quest sits at the end of a chain."] or L["Pick this up before you enter."],
+					action = "accept",
+					quest = quest.id,
+					mapId = quest.start.mapId,
+					x = quest.start.x,
+					y = quest.start.y,
+				})
+			elseif (quest.drop or quest.inside) and not questHeld(quest.id) then
+				addStep(lines, {
+					only = only,
+					note = L["%s starts inside %s."]:format(self:QuestTitle(quest), dungeon.name),
+					tip = quest.tip or L["Pick this up after you enter."],
+					confirm = true,
+					mapId = dungeon.mapId,
+					x = dungeon.x,
+					y = dungeon.y,
+				})
+			end
+		end
+	end
+
+	addStep(lines, {
+		only = only,
+		note = L["Meet your group at %s."]:format(dungeon.name),
+		tip = L["Outdoor pickups should be done. Inside and drop quests start after you enter."] .. " " .. (dungeon.place or ""),
+		confirm = true,
+		mapId = dungeon.mapId,
+		x = dungeon.x,
+		y = dungeon.y,
+	})
+
+	return table.concat(lines, "\n")
+end
+
+function ns:RegisterRuntimeGuide(guide)
+	assert(type(guide) == "table" and guide.id and guide.text, "Trailstone guide needs id and text")
+	local header = self.Parser:ReadHeader(guide.text)
+	guide.title = guide.title or header.title or guide.id
+	guide.minLevel = guide.minLevel or header.minLevel
+	guide.maxLevel = guide.maxLevel or header.maxLevel
+	guide.only = guide.only or header.only
+	guide.steps = nil
+	self.guidesById[guide.id] = guide
+end
+
+function Dungeons:RegisterJourney(dungeon)
+	local id = "dungeon-" .. dungeon.id
+	ns:RegisterRuntimeGuide({
+		id = id,
+		title = L["%s quests"]:format(dungeon.name),
+		minLevel = dungeon.minLevel,
+		maxLevel = dungeon.maxLevel,
+		dungeon = true,
+		text = self:BuildJourneyText(dungeon),
+	})
+	return id
+end
+
+function Dungeons:RestoreJourney()
+	local id = ns.char and ns.char.currentGuideId
+	local dungeonId = type(id) == "string" and id:match("^dungeon%-(.+)$")
+	if not dungeonId then
+		return false
+	end
+	local dungeon = self:ById(dungeonId)
+	if not dungeon then
+		return false
+	end
+	ns.Quest:Scan()
+	self:RegisterJourney(dungeon)
+	return true
+end
+
+function Dungeons:StartJourney(dungeonId)
+	local dungeon = self:ById(dungeonId)
+	if not dungeon then
+		ns:Print(L["Unknown dungeon."])
+		return
+	end
+	if not self:DungeonVisible(dungeon) then
+		ns:Print(L["That dungeon has no quests for this character."])
+		return
+	end
+	ns.Quest:Scan()
+	local id = self:RegisterJourney(dungeon)
+	if ns.ClearTrainerNav then
+		ns:ClearTrainerNav()
+	end
+	-- With nothing left but skipped steps, asking for it again means starting over.
+	ns:LoadGuide(id, true, ns:RouteState(ns.guidesById[id]).open == 0)
+	ns:Print(L["Dungeon journey started: %s"]:format(dungeon.name))
+end
+
+function Dungeons:VisibleList()
+	local list = {}
+	for i = 1, #self.list do
+		if self:DungeonVisible(self.list[i]) then
+			list[#list + 1] = self.list[i]
+		end
+	end
+	return list
+end
