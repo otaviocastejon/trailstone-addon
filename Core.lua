@@ -2,8 +2,10 @@
 
 local ADDON, ns = ...
 
-ns.VERSION = "0.62.1"
+ns.VERSION = "0.63.0"
 ns.SCHEMA = 8
+-- Where reports go. The game opens no browser, so the player copies it.
+ns.REPORTS = "github.com/otaviocastejon/trailstone-addon/issues"
 ns.guides = {}
 ns.guidesById = {}
 -- One quiet line at the foot of Settings.

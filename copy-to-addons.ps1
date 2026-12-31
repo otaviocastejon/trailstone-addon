@@ -1,8 +1,9 @@
+# Copies the addon into the game folder: only what the game needs.
 $src = Split-Path -Parent $MyInvocation.MyCommand.Path
 $dst = 'C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\Trailstone'
 New-Item -ItemType Directory -Force -Path $dst | Out-Null
-$skip = @('.git', '.github', 'tests', 'docs')
-Get-ChildItem -LiteralPath $src -Force | Where-Object { $skip -notcontains $_.Name } | ForEach-Object {
-	Copy-Item -LiteralPath $_.FullName -Destination $dst -Recurse -Force
+$parts = @('*.lua', '*.toc', '*.xml', 'LICENSE', 'README.md', 'Guides', 'Locales', 'Media')
+foreach ($part in $parts) {
+	Copy-Item -Path (Join-Path $src $part) -Destination $dst -Recurse -Force
 }
 Write-Output "Copied Trailstone to $dst"

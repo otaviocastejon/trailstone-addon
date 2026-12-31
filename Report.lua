@@ -129,20 +129,25 @@ function Report:Create()
 		before = button
 	end
 
-	local box = CreateFrame("EditBox", nil, frame)
+	local function copyBox()
+		local box = CreateFrame("EditBox", nil, frame)
+		box:SetAutoFocus(false)
+		box:SetFontObject(ChatFontNormal)
+		box:SetWidth(WIDTH - 48)
+		local back = frame:CreateTexture(nil, "BORDER")
+		back:SetPoint("TOPLEFT", box, -8, 8)
+		back:SetPoint("BOTTOMRIGHT", box, 8, -8)
+		Skin.Paint(back, Skin.colors.current)
+		Skin.Ink(box, "text")
+		box:SetScript("OnEscapePressed", function()
+			frame:Hide()
+		end)
+		return box
+	end
+
+	local box = copyBox()
 	box:SetMultiLine(true)
-	box:SetAutoFocus(false)
-	box:SetFontObject(ChatFontNormal)
 	box:SetPoint("TOPLEFT", 24, -86)
-	box:SetWidth(WIDTH - 48)
-	local back = frame:CreateTexture(nil, "BORDER")
-	back:SetPoint("TOPLEFT", box, -8, 8)
-	back:SetPoint("BOTTOMRIGHT", box, 8, -8)
-	Skin.Paint(back, Skin.colors.current)
-	Skin.Ink(box, "text")
-	box:SetScript("OnEscapePressed", function()
-		frame:Hide()
-	end)
 	-- It is there to be copied, so typing puts the text back.
 	box:SetScript("OnTextChanged", function(_, typed)
 		if typed then
@@ -152,9 +157,31 @@ function Report:Create()
 	frame.box = box
 
 	frame.hint = Skin.Text(frame, "caption")
-	frame.hint:SetPoint("BOTTOMLEFT", 16, 14)
+	frame.hint:SetPoint("TOPLEFT", box, "BOTTOMLEFT", -8, -16)
 	frame.hint:SetText(L["Press Ctrl+C to copy. No names are included."])
 	Skin.Ink(frame.hint, "muted")
+
+	-- The address is a second thing to copy: a click selects it.
+	local address = copyBox()
+	address:SetMultiLine(false)
+	address:SetHeight(18)
+	address:SetPoint("BOTTOMLEFT", 24, 24)
+	address:SetText(ns.REPORTS)
+	address:SetScript("OnTextChanged", function(_, typed)
+		if typed then
+			address:SetText(ns.REPORTS)
+			address:HighlightText()
+		end
+	end)
+	address:SetScript("OnEditFocusGained", function()
+		address:HighlightText()
+	end)
+	frame.address = address
+
+	frame.where = Skin.Text(frame, "caption")
+	frame.where:SetPoint("BOTTOMLEFT", address, "TOPLEFT", -8, 14)
+	frame.where:SetText(L["Then paste it on this page. Click the address to copy it too."])
+	Skin.Ink(frame.where, "muted")
 	frame:Hide()
 end
 
@@ -166,7 +193,7 @@ function Report:Fill()
 	local text = self:Text(self.kind)
 	frame.box:SetText(text)
 	local _, breaks = text:gsub("\n", "")
-	frame:SetHeight(math.max((breaks + 1) * 15, frame.box:GetHeight() or 0) + 134)
+	frame:SetHeight(math.max((breaks + 1) * 15, frame.box:GetHeight() or 0) + 198)
 	frame.box:SetFocus()
 	frame.box:HighlightText()
 end

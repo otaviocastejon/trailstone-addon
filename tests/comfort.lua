@@ -38,5 +38,10 @@ local name = UnitName and UnitName("player")
 check("it holds no character name", not (name and text:find(name, 1, true)))
 ns.Report:Open()
 check("the window opens", ns.Report.frame:IsShown())
+local address = ns.Report.frame.address
+check("it says where to send it", address:GetText() == ns.REPORTS and ns.REPORTS:find("/issues", 1, true))
+address:SetText("typed over")
+address:GetScript("OnTextChanged")(address, true)
+check("the address cannot be lost by typing", address:GetText() == ns.REPORTS, address:GetText())
 for i = 1, #Client.errors do check("no errors", false, Client.errors[i]) end
 if failed > 0 then os.exit(1) end
