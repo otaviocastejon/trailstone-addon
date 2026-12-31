@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.png" alt="Trailstone" width="300"></p>
+
 # Trailstone
 
 A quiet leveling guide for World of Warcraft: Forever. It shows one step at a

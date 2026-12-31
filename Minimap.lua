@@ -109,7 +109,7 @@ function MinimapButton:Create()
 	button.icon:SetSize(22, 22)
 	button.icon:ClearAllPoints()
 	button.icon:SetPoint("CENTER")
-	button.icon:SetTexture("Interface\\Icons\\INV_Misc_Map_01")
+	button.icon:SetTexture("Interface\\AddOns\\Trailstone\\Media\\logo.tga")
 	if button.GetRegions then
 		local regions = { button:GetRegions() }
 		for i = 1, #regions do
