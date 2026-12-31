@@ -35,6 +35,11 @@ local function run(faction, race, tongue)
 	check("and marked in the list" .. at, V.frame.dungeonRows[1].current)
 	V:Update()
 	check("an update keeps it" .. at, V.dungeonQuestId == first[1].id)
+	local go = V.frame.dungeonStart
+	check("the button fetches quests" .. at, go.label:GetText() == ns.L["Get the quests"], go.label:GetText())
+	for _, quest in ipairs(first) do if quest.start then for _, link in ipairs(quest.chain or {}) do Client.done[link.id] = true end Client:Accept(quest.id) end end
+	V:UpdateDungeons()
+	check("or leads to the entrance" .. at, go.label:GetText() == ns.L["Go to the entrance"], go.label:GetText())
 	panel.close:GetScript("OnClick")(panel.close)
 	V:UpdateDungeons()
 	check("closed stays closed" .. at, not panel:IsShown() and not V.dungeonQuestId)

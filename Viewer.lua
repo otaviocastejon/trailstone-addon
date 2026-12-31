@@ -474,9 +474,9 @@ function Viewer:Create()
 	dungeonBack:Hide()
 	frame.dungeonBack = dungeonBack
 
-	local dungeonStart = Skin.TextButton(frame, L["Start journey"])
+	local dungeonStart = Skin.TextButton(frame, L["Get the quests"])
 	dungeonStart:SetPoint("BOTTOMRIGHT", -INNER, 12)
-	dungeonStart:SetText(L["Start journey"])
+	dungeonStart:SetText(L["Get the quests"])
 	dungeonStart:SetPrimary(true)
 	dungeonStart:SetScript("OnClick", function()
 		if Viewer.dungeonId and ns.Dungeons then
@@ -596,7 +596,7 @@ function Viewer:Toggle()
 end
 
 -- What each page shows. Everything else is hidden first. Buttons that depend on
--- the moment, such as Confirm or Start journey, are shown by the page itself.
+-- the moment, such as Confirm or Get the quests, are shown by the page itself.
 local PAGES = {
 	guide = { "guideName", "changeRoute", "planPos", "status", "progress", "hideDone", "adviceBack", "listBack", "prev", "nextBtn" },
 	guides = { "guidesBack", "guidesHint", "guidesReturn" },
@@ -1156,6 +1156,7 @@ function Viewer:UpdateDungeons()
 	frame.dungeonsBack:SetPoint("BOTTOMRIGHT", -INNER, dungeon and 48 or 14)
 	if dungeon then
 		frame.dungeonBack:Show()
+		frame.dungeonStart:SetText(ns.Dungeons:LeftOutside(dungeon) and L["Get the quests"] or L["Go to the entrance"])
 		frame.dungeonStart:Show()
 		local quests = ns.Dungeons:VisibleQuests(dungeon)
 		if self.dungeonFirst then

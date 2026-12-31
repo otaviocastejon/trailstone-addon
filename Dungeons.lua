@@ -804,6 +804,18 @@ function Dungeons:Count(dungeon)
 	return left, held
 end
 
+-- Is there a quest to fetch before going in?
+function Dungeons:LeftOutside(dungeon)
+	local quests = self:VisibleQuests(dungeon)
+	for i = 1, #quests do
+		local quest = quests[i]
+		if not questDone(quest.id) and not questHeld(quest.id) and (quest.start or self:ChainPending(quest)) then
+			return true
+		end
+	end
+	return false
+end
+
 function Dungeons:ChainPending(quest)
 	if not quest or not quest.chain then
 		return false
