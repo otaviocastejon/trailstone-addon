@@ -13,7 +13,7 @@ C_TaxiMap = { GetTaxiNodesForMap = function(id)
 	if id ~= 1415 then return {} end
 	return {
 		{ nodeID = 1, name = "Home, Elwynn", position = at(50, 50), faction = 2, isUndiscovered = false },
-		{ nodeID = 2, name = "Town, Westfall", position = at(90, 50), faction = 2, isUndiscovered = false },
+		{ nodeID = 12, name = "Town, Westfall", position = at(90, 50), faction = 2, isUndiscovered = false },
 		{ nodeID = 3, name = "Camp, Redridge", position = at(10, 50), faction = 2, isUndiscovered = false },
 		{ nodeID = 4, name = "Fort, Hordeland", position = at(52, 50), faction = 1, isUndiscovered = false },
 	}
@@ -57,6 +57,17 @@ check("the game calling every path found is not believed", Flights:Knows(open.de
 check("nothing is said before a flight master was met", ns:DescribeStep(open).notice == nil)
 check("the way stays as written", way(from) == "50,50" or way(from) == "90,50", way(from))
 check("a flight master of the other side is not listed", #Flights:Nodes() == 4, #Flights:Nodes())
+
+local unknown = Flights:Need(open)
+check("a flight master nobody has asked is worth a line", unknown and unknown.target == 1 and unknown.text:find("Speak with", 1, true), unknown and unknown.text)
+local first = { Human = 2, Dwarf = 6, Gnome = 6, NightElf = 27, Orc = 23, Troll = 23, Scourge = 11, Undead = 11, Tauren = 22 }
+for race, id in pairs(first) do
+	Client.raceFile = race
+	check("the first path of " .. race, Flights:KnowsNode({ id = id }) == true and Flights:KnowsNode({ id = 1, mapId = 1429, x = 50, y = 50 }) == nil)
+end
+Client.raceFile = "Skyborne"
+check("none is made up for another race", Flights:KnowsNode({ id = 2, mapId = 1429, x = 1, y = 1 }) == nil)
+Client.raceFile = "Human"
 
 map = { { "Home, Elwynn", "CURRENT" }, { "Town, Westfall", "DISTANT" } }
 Client:Fire("TAXIMAP_OPENED")

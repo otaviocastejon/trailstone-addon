@@ -89,6 +89,24 @@ check("an unknown home is not guessed", Trips:Home() == nil)
 Client:Fire("HEARTHSTONE_BOUND")
 check("until it is set", Trips:Home() and Trips:Home().mapId == 1454)
 
+-- An addon that came later than the character: the flight master close by is asked, once.
+ready = false
+Client.map, Client.x, Client.y = 1413, 0.4, 0.5
+ns.char.flights = nil
+check("unknown paths: ask the flight master", way() == "Ask the flight master of Camp for a flight to Orgrimmar.", way())
+check("the arrow leads there", ns:GetNavPoint().x == 40 and ns:GetNavPoint().mapId == 1413)
+ns.char.flights = { known = { [1] = false, [2] = true }, seen = {} }
+check("not for a path known to be missing", way() == nil, way())
+ns.char.flights = nil
+Client.x = 5
+check("nor when the flight master is far", way() == nil, way())
+Client.x = 0.4
+Client:Fire("TAXIMAP_OPENED")
+check("nor again after his map was open", way() == nil, way())
+ns.Flights.spoken = nil
+ready, Client.map, Client.x = true, 1454, 0.4
+ns.char.flights = { known = { [1] = true, [2] = true, [3] = false }, seen = { [1] = true } }
+
 -- The same for the steps of a route, with a wider margin.
 ns:ClearTrainerNav()
 ns:RegisterGuide({ id = "test", title = "Test", minLevel = 1, maxLevel = 60, text = [[

@@ -155,6 +155,7 @@ function ns:DescribeStep(step)
 	info.notice = self.Setbacks:Notice(step) or self.Flights:Notice(step)
 
 	info.way = self.Trips:Way(step)
+	info.place = not self.nav and self.Places:Line(step) or nil
 
 	local opens = self:OpensAt(step)
 	if opens then
@@ -181,6 +182,9 @@ function ns:DescribeStep(step)
 	end
 	if info.way then
 		info.lines[#info.lines + 1] = info.way
+	end
+	if info.place then
+		info.lines[#info.lines + 1] = info.place
 	end
 	if info.hint then
 		info.lines[#info.lines + 1] = info.hint

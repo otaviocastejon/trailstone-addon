@@ -107,7 +107,7 @@ function Card:Describe()
 		local info = ns:DescribeTrainerNav()
 		view.text = info.headline
 		view.reward = info.detail
-		view.body = ns.Trips:Say(ns.Trips:Current())
+		view.body = ns.Trips:Say(ns.Trips:Current()) or ns.Places:Line()
 		if ns.nav.kind == "corpse" then
 			view.icon = "Interface\\Icons\\INV_Misc_Bone_HumanSkull_01"
 			view.button, view.action = L["Spirit healer"], "spirit"
@@ -163,7 +163,7 @@ function Card:Describe()
 	view.info, view.step = info, step
 	view.icon, view.text = info.icon, info.text
 	view.quest = info.detail
-	view.body = info.notice and info.way and info.notice .. " " .. info.way or info.notice or info.way or ns:WayOn(step, guide)
+	view.body = info.notice and info.way and info.notice .. " " .. info.way or info.notice or info.way or ns:WayOn(step, guide) or info.place
 	if step.action == "turnin" then
 		view.reward = info.reward
 	else

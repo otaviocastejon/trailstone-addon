@@ -296,6 +296,7 @@ function Arrow:Update()
 
 	local point = ns:GetNavPoint()
 	self:Prepare(point, true)
+	ns.Places:Watch(point, step, tick.dist ~= nil and tick.dist <= ARRIVE_YARDS)
 	if (ns.db and ns.db.showArrow == false) or ns:IsSidelined() then
 		self.frame:Hide()
 		self:SetUpdating(true)
@@ -318,7 +319,7 @@ function Arrow:Update()
 
 	if tick.dist and tick.dist <= ARRIVE_YARDS then
 		setLook(frame, "here")
-		setText(frame.dist, L["Here"])
+		setText(frame.dist, ns.Places:Here(point, step))
 	elseif tick.dist then
 		setLook(frame, "arrow")
 		frame.edge:SetRotation(tick.angle)

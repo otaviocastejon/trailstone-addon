@@ -22,6 +22,8 @@ local ROUTE_FLIGHT = 90
 local ROUTE_HEARTH = 300
 -- A route that uses the hearthstone itself this many steps ahead keeps it.
 local HEARTH_AHEAD = 40
+-- A flight master this close is worth a question when it is not known which paths there are.
+local ASK_NEAR = 300
 local KEEP_SECONDS = 2
 
 -- Cities name the hearthstone after the quarter with the inn.
@@ -54,12 +56,13 @@ local function away(x1, y1, x2, y2)
 	return math.sqrt((x1 - x2) ^ 2 + (y1 - y2) ^ 2)
 end
 
--- The nearest flight master this character has a path to.
-local function station(continent, x, y)
+-- The nearest flight master this character has a path to, or may have one to.
+local function station(continent, x, y, maybe)
 	local best, bestAway
 	local nodes = ns.Flights:Nodes()
 	for i = 1, #nodes do
-		if ns.Flights:KnowsNode(nodes[i]) then
+		local knows = ns.Flights:KnowsNode(nodes[i])
+		if knows or (maybe and knows == nil) then
 			local c, nx, ny = Compat.PlaceWorldPos(nodes[i].mapId, nodes[i].x, nodes[i].y)
 			local yards = c == continent and nx and away(x, y, nx, ny)
 			if yards and (not bestAway or yards < bestAway) then
@@ -68,6 +71,13 @@ local function station(continent, x, y)
 		end
 	end
 	return best, bestAway
+end
+
+-- On foot and in the air between two flight masters.
+local function airSeconds(from, to, onFoot, pace)
+	local _, fx, fy = Compat.PlaceWorldPos(from.mapId, from.x, from.y)
+	local _, gx, gy = Compat.PlaceWorldPos(to.mapId, to.x, to.y)
+	return onFoot / pace + BOARDING + away(fx, fy, gx, gy) / AIR
 end
 
 -- Over land from one place to another on the same continent.
@@ -81,14 +91,30 @@ local function travel(continent, x, y, target, worth)
 	local from, toFrom = station(continent, x, y)
 	local to, toTarget = station(continent, tx, ty)
 	if from and from ~= to then
-		local _, fx, fy = Compat.PlaceWorldPos(from.mapId, from.x, from.y)
-		local _, gx, gy = Compat.PlaceWorldPos(to.mapId, to.x, to.y)
-		local seconds = (toFrom + toTarget) / pace + BOARDING + away(fx, fy, gx, gy) / AIR
+		local seconds = airSeconds(from, to, toFrom + toTarget, pace)
 		if seconds + worth < plan.seconds then
 			plan = { kind = "fly", seconds = seconds, from = from, to = to }
 		end
 	end
 	return plan
+end
+
+-- The way is on foot only because nobody told which paths there are: the flight master close by knows.
+local function ask(plan, continent, x, y, target, worth)
+	local from, toFrom = station(continent, x, y, true)
+	if not from or toFrom > ASK_NEAR or ns.Flights:HasSpoken(from) then
+		return plan
+	end
+	local _, tx, ty = Compat.PlaceWorldPos(target.mapId, target.x, target.y)
+	local to, toTarget = station(continent, tx, ty, true)
+	if not to or to == from then
+		return plan
+	end
+	local pace = ns:PlayerLevel() >= RIDE_LEVEL and RIDE or RUN
+	if airSeconds(from, to, toFrom + toTarget, pace) + worth >= plan.seconds then
+		return plan
+	end
+	return { kind = "ask", seconds = plan.seconds, from = from, to = to }
 end
 
 local function here()
@@ -108,6 +134,9 @@ function Trips:Plan(target, onRoute, keepStone)
 		return nil
 	end
 	local plan = travel(continent, x, y, target, worth)
+	if plan and plan.kind == "walk" and not Compat.OnTaxi() then
+		plan = ask(plan, continent, x, y, target, worth)
+	end
 	if keepStone or Compat.OnTaxi() or not Compat.HearthReady() then
 		return plan
 	end
@@ -192,7 +221,7 @@ end
 -- The flight master to go to first, or nil when the arrow leads to the place itself.
 function Trips:Point()
 	local plan = self:Current()
-	if not plan or plan.kind ~= "fly" or Compat.OnTaxi() then
+	if not plan or (plan.kind ~= "fly" and plan.kind ~= "ask") or Compat.OnTaxi() then
 		return nil
 	end
 	if not plan.point then
@@ -209,6 +238,9 @@ function Trips:Say(plan)
 	local name = function(node) return ns.Flights:Name(node) end
 	if plan.kind == "fly" then
 		return L["Fly from %s to %s."]:format(name(plan.from), name(plan.to))
+	end
+	if plan.kind == "ask" then
+		return L["Ask the flight master of %s for a flight to %s."]:format(name(plan.from), name(plan.to))
 	end
 	if plan.kind == "hearth" then
 		if plan.after.kind == "fly" then

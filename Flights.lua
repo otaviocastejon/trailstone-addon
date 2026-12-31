@@ -19,6 +19,8 @@ local HAVE = { CURRENT = true, REACHABLE = true }
 local KEEP_SECONDS = 2
 local ASK_AGAIN = 30
 local NONE = { byId = {} }
+-- The path each race begins with, by the game's own number. The game never announces that one.
+local FIRST = { human = 2, dwarf = 6, gnome = 6, nightelf = 27, orc = 23, troll = 23, scourge = 11, tauren = 22 }
 
 local function world(point)
 	return Compat.PlaceWorldPos(point.mapId, point.x, point.y)
@@ -98,6 +100,9 @@ function Flights:KnowsNode(node)
 	local saved = record()
 	if saved.known[node.id] ~= nil then
 		return saved.known[node.id]
+	end
+	if node.id == FIRST[Compat.PlayerRace() or ""] then
+		return true
 	end
 	local continent = world(node)
 	if continent and saved.seen[continent] then
@@ -200,18 +205,44 @@ function Flights:Notice(step)
 	return L["You do not have the path to %s yet. Go by road, and speak with the flight master there."]:format(name)
 end
 
+-- A flight master whose map was open since the game started has nothing more to tell.
+function Flights:HasSpoken(node)
+	return self.spoken and self.spoken[node.id] or false
+end
+
+function Flights:NoteSpoken()
+	local here = playerPoint()
+	local nodes = self:Nodes()
+	for i = 1, here and #nodes or 0 do
+		local away = yards(here, nodes[i])
+		if away and away <= SAME then
+			self.spoken = self.spoken or {}
+			self.spoken[nodes[i].id] = true
+		end
+	end
+end
+
 -- The line for a flight master close by who has not been spoken to.
 function Flights:Need(step)
 	if Compat.OnTaxi() then
 		return nil
 	end
 	local node, away = self:Nearest(false)
+	local text = L["The flight master of %s is close by. Learn the path."]
+	if not node or away > CLOSE then
+		-- An addon that came later than the character has not seen which paths there are.
+		node, away = self:Nearest(nil)
+		text = L["Speak with the flight master of %s once, to use the flights you have."]
+		if node and self:HasSpoken(node) then
+			return nil
+		end
+	end
 	if not node or away > CLOSE or (step and self:At(step.destPoint or step.gotoPoint) == node) then
 		return nil
 	end
 	return {
 		id = "flight", card = true, icon = "Interface\\Icons\\Ability_Mount_Wyvern_01",
-		text = L["The flight master of %s is close by. Learn the path."]:format(self:Name(node)),
+		text = text:format(self:Name(node)),
 		action = "flight", target = node.id,
 	}
 end
@@ -314,7 +345,14 @@ function Flights:Print()
 	end
 end
 
-ns.Events:On("TAXIMAP_OPENED", function() Flights:Read() end)
+ns.Events:On("TAXIMAP_OPENED", function()
+	Flights:NoteSpoken()
+	Flights:Read()
+	-- The errand was to speak with this one, whatever the map said.
+	if ns.nav and ns.nav.kind == "flight" and Flights.spoken and Flights.spoken[ns.nav.node] then
+		ns:ClearTrainerNav()
+	end
+end)
 ns.Events:On("UI_INFO_MESSAGE", function(_, _, message)
 	if type(message) == "string" and not Compat.IsSecret(message) and message == ERR_NEWTAXIPATH then
 		Flights:Discovered()

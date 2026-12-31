@@ -1994,6 +1994,7 @@ function Viewer:Update()
 		info.detail or "",
 		info.notice or "",
 		info.way or "",
+		info.place or "",
 		info.objectives and table.concat(info.objectives, "|") or "",
 		info.reward or "",
 		tostring(ns:PlayerLevel()),
