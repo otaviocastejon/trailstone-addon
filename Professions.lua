@@ -342,12 +342,20 @@ function Professions:NoteTrainerWindow()
 	end
 	ns.liveTrainCost = total
 	ns.liveTrainAvailable = available
-	local kind = ns.nav and ns.nav.kind or "class"
+	-- The window says what it teaches: 0 is a class, 2 a profession. The errand only tells which profession.
+	local teaches = Compat.TrainerType()
+	local errand = ns.nav and ns.nav.kind == "profession" and ns.nav.skill
+	local kind = "class"
+	if teaches == 2 or (teaches == nil and errand) then
+		kind = errand and "profession" or "other"
+	elseif teaches and teaches ~= 0 then
+		kind = "other"
+	end
 	ns.liveTrainKind = kind
-	if kind == "profession" and ns.nav and ns.nav.skill then
+	if kind == "profession" then
 		ns.cachedProfessionCost = total
-		ns.cachedProfessionName = ns.nav.skill
-	else
+		ns.cachedProfessionName = errand
+	elseif kind == "class" then
 		ns.cachedClassCost = total
 		ns.cachedClassLevel = ns:PlayerLevel()
 	end

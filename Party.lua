@@ -46,7 +46,7 @@ function Party:Note()
 		return
 	end
 	self.queued = true
-	C_Timer.After(PAUSE, function() Party:Send() end)
+	ns.Events.After(PAUSE, function() Party:Send() end)
 end
 
 function Party:Receive(prefix, text, channel, sender)

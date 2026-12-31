@@ -261,7 +261,7 @@ function Crossroads:Try()
 end
 
 ns.Events:On("PLAYER_ENTERING_WORLD", function()
-	C_Timer.After(SETTLE, function()
+	ns.Events.After(SETTLE, function()
 		if Crossroads.settled or not ns.char then
 			return
 		end

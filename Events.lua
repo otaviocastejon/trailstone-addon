@@ -5,6 +5,23 @@ local ADDON, ns = ...
 ns.Events = { counts = {} }
 local Events = ns.Events
 
+-- Every error is kept for the report, then goes on to the game's own handler.
+local function onError(err)
+	Events.lastError = tostring(err)
+	geterrorhandler()(err)
+end
+
+function Events.Try(work, first, second)
+	if first == nil then
+		return xpcall(work, onError)
+	end
+	return xpcall(function() work(first, second) end, onError)
+end
+
+function Events.After(seconds, work)
+	C_Timer.After(seconds, function() Events.Try(work) end)
+end
+
 local frame = CreateFrame("Frame")
 local listeners = {}
 
@@ -17,8 +34,7 @@ frame:SetScript("OnEvent", function(_, event, ...)
 	for i = 1, #list do
 		local ok, err = pcall(list[i], event, ...)
 		if not ok then
-			Events.lastError = tostring(err)
-			geterrorhandler()(err)
+			onError(err)
 		end
 	end
 end)

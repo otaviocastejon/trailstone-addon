@@ -1057,6 +1057,17 @@ function Dungeons:RestoreJourney()
 	end
 	ns.Quest:Scan()
 	self:RegisterJourney(dungeon)
+	if ns.char.manualHold then
+		local guide, at = ns:EnsureParsed(ns.guidesById[id]), ns.char.journeyAt or {}
+		local byNote, byKey
+		for i = 1, #guide.steps do
+			byNote = byNote or guide.steps[i].notes[1] == at.note and i
+			byKey = byKey or guide.steps[i].key == at.key and i
+		end
+		ns.char.previewOnly = false
+		ns.char.currentStep = 1
+		ns.char.currentStep = byNote or byKey or ns:FindSensibleStep(guide)
+	end
 	return true
 end
 

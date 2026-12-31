@@ -193,6 +193,6 @@ ticker:SetScript("OnUpdate", function(_, elapsed)
 	Nearby.elapsed = Nearby.elapsed + elapsed
 	if Nearby.elapsed >= LOOK_EVERY then
 		Nearby.elapsed = 0
-		Nearby:Look()
+		ns.Events.Try(Nearby.Look, Nearby)
 	end
 end)

@@ -155,12 +155,7 @@ end
 -- Runs only while a quest has a timer.
 local clock = CreateFrame("Frame")
 clock:Hide()
-clock:SetScript("OnUpdate", function(_, elapsed)
-	Setbacks.elapsed = Setbacks.elapsed + elapsed
-	if Setbacks.elapsed < 1 then
-		return
-	end
-	Setbacks.elapsed = 0
+local function tell()
 	local text = Setbacks:TimeText()
 	if text then
 		ns.Card:SetTimeText(text)
@@ -169,5 +164,13 @@ clock:SetScript("OnUpdate", function(_, elapsed)
 		ns.Quest:NoteQuest()
 		ns:RequestRefresh()
 	end
+end
+clock:SetScript("OnUpdate", function(_, elapsed)
+	Setbacks.elapsed = Setbacks.elapsed + elapsed
+	if Setbacks.elapsed < 1 then
+		return
+	end
+	Setbacks.elapsed = 0
+	ns.Events.Try(tell)
 end)
 Setbacks.clock = clock

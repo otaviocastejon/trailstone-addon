@@ -60,7 +60,11 @@ local function forgetSpareGear()
 end
 ns.Events:On("BAG_UPDATE_DELAYED", forgetSpareGear)
 ns.Events:On("PLAYER_EQUIPMENT_CHANGED", forgetSpareGear)
-ns.Events:On("GET_ITEM_INFO_RECEIVED", forgetSpareGear)
+ns.Events:On("GET_ITEM_INFO_RECEIVED", function(_, itemId)
+	if Compat.AskedAboutItem(itemId) then
+		forgetSpareGear()
+	end
+end)
 
 local function nextZoneAdvice(guide, level)
 	if not guide or guide.class then
@@ -358,6 +362,6 @@ local ACTIONS = {
 function ns:RunAction(action, target)
 	local run = ACTIONS[action]
 	if run then
-		run(target)
+		self.Events.Try(run, target)
 	end
 end

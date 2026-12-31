@@ -175,7 +175,7 @@ function MinimapButton:Create()
 
 	place(button)
 	if C_Timer and C_Timer.After then
-		C_Timer.After(0.5, function()
+		ns.Events.After(0.5, function()
 			place(button)
 			applyVisibility(button)
 		end)

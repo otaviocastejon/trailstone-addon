@@ -524,8 +524,10 @@ function Compat.FreeBagSlots()
 	end
 	local free = 0
 	for bag = 0, 4 do
-		local count = Compat.Number(Compat.Call(getter, bag))
-		if count then
+		-- A quiver, or a bag for one kind of thing, has no room for loot.
+		local count, family = Compat.Call(getter, bag)
+		count = Compat.Number(count)
+		if count and (Compat.Number(family) or 0) == 0 then
 			free = free + count
 		end
 	end
@@ -698,6 +700,11 @@ end
 function Compat.AskedAboutQuest(questId)
 	questId = Compat.Number(questId)
 	return not questId or askedQuest[questId] ~= nil
+end
+
+function Compat.AskedAboutItem(itemId)
+	itemId = Compat.Number(itemId)
+	return not itemId or askedItem[itemId] ~= nil
 end
 
 function Compat.RequestQuestData(questId)
@@ -1323,6 +1330,9 @@ function Compat.TrainerType()
 	if C_Trainer and C_Trainer.GetTrainerType then
 		return Compat.Number(Compat.Call(C_Trainer.GetTrainerType))
 	end
+	if IsTradeskillTrainer and Compat.Call(IsTradeskillTrainer) then
+		return 2
+	end
 	return nil
 end
 
@@ -1575,11 +1585,13 @@ function Compat.ItemInfo(item)
 			info = itemInfoFromReturns(a, b, c, d, e, f, g, h, i, j, k) or info
 		end
 	end
-	if info and (not info.name or not info.iLevel) then
-		local itemId = info.itemId or Compat.Number(item)
+	if not info or not info.name or not info.iLevel then
+		local itemId = info and info.itemId or Compat.Number(item) or type(item) == "string" and tonumber(item:match("item:(%d+)") or "")
 		if itemId then
 			requestItemData(itemId)
-			info.pending = true
+			if info then
+				info.pending = true
+			end
 		end
 	end
 	return info

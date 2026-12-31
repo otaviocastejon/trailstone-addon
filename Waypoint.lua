@@ -373,6 +373,7 @@ function Waypoint:Create()
 			local ok, err = pcall(Waypoint.Update, Waypoint)
 			if not ok and err ~= lastError then
 				lastError = err
+				ns.Events.lastError = tostring(err)
 				if ns.Print then
 					ns:Print(tostring(err))
 				end

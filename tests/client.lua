@@ -43,6 +43,16 @@ SlashCmdList = {}
 UISpecialFrames = {}
 STANDARD_TEXT_FONT = "Fonts\\FRIZQT__.TTF"
 function geterrorhandler() return function(e) Client.errors[#Client.errors + 1] = tostring(e) end end
+-- Errors no longer stop a test by themselves, so one nobody looked at fails it here.
+-- A test that causes an error on purpose empties Client.errors after checking it.
+local exit = os.exit
+function os.exit(code, ...)
+	if #Client.errors > 0 and (code == nil or code == 0) then
+		print("FAIL  an error in the addon: " .. Client.errors[1])
+		code = 1
+	end
+	return exit(code or 0, ...)
+end
 function GetTime() Client.clock = (Client.clock or 0) + 0.001 return Client.clock end
 function InCombatLockdown() return Client.combat or false end
 function UnitName() return "Testername" end

@@ -257,7 +257,7 @@ function Arrow:SetUpdating(enabled)
 				return
 			end
 			Arrow.elapsed = 0
-			Arrow:Update()
+			ns.Events.Try(Arrow.Update, Arrow)
 		end)
 	else
 		frame:SetScript("OnUpdate", nil)

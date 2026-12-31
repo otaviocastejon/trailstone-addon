@@ -941,7 +941,7 @@ local function askPortrait(panel, npcId, try)
 	end
 	pcall(panel.model.SetCreature, panel.model, npcId)
 	if not panel.portraitSeen and PORTRAIT_TRIES[try] then
-		C_Timer.After(PORTRAIT_TRIES[try], function()
+		ns.Events.After(PORTRAIT_TRIES[try], function()
 			askPortrait(panel, npcId, try + 1)
 		end)
 	end
@@ -1964,7 +1964,7 @@ function Viewer:Update()
 	local info = ns:DescribeStep(step)
 	local planIndex, plan = ns:GetPlanIndex()
 	plan = plan or {}
-	local browsing = ns.char.manualHold and true or false
+	local browsing = ns.char.manualHold and not guide.dungeon
 	local hideCompleted = ns.db.hideCompleted ~= false
 	local advice = ns:GetNeed()
 	local leftOut, leftMarks = ns:GetLeftOut(guide)
@@ -2086,7 +2086,7 @@ function Viewer:Update()
 		self.scrollKey = scrollKey
 		self:ScrollToCurrent(currentOffset)
 		if C_Timer and C_Timer.After then
-			C_Timer.After(0, function()
+			ns.Events.After(0, function()
 				Viewer:ScrollToCurrent(currentOffset)
 			end)
 		end
@@ -2108,7 +2108,7 @@ function Viewer:Update()
 		self.frame.nextBtn:Enable()
 	end
 
-	if browsing then
+	if browsing or (guide.dungeon and not step.confirm) then
 		self.frame.follow:Show()
 		self.frame.confirm:Hide()
 	elseif step.confirm then

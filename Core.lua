@@ -2,7 +2,7 @@
 
 local ADDON, ns = ...
 
-ns.VERSION = "0.64.1"
+ns.VERSION = "0.64.2"
 ns.SCHEMA = 8
 -- Where reports go. The game opens no browser, so the player copies it.
 ns.REPORTS = "github.com/otaviocastejon/trailstone-addon/issues"
@@ -646,6 +646,22 @@ function ns:GetPlanIndex()
 	return nil, plan
 end
 
+-- A dungeon trip under way. It stays until it is done or called off, whatever the level.
+function ns:OnJourney()
+	local guide = self.char and self.guidesById[self.char.currentGuideId]
+	return guide and guide.dungeon and self.char.manualHold and not self.char.previewOnly or false
+end
+
+-- A finished step makes room for the next one, unless the player went back to read it.
+function ns:AdvanceJourney()
+	if self:GetCurrentStep() ~= self.lookedBack then
+		self:AdvanceIfComplete()
+	end
+	-- The trip is written anew after a login, without what is done, so its place is kept by words.
+	local step = self:GetCurrentStep()
+	self.char.journeyAt = step and { key = step.key, note = step.notes[1] } or nil
+end
+
 function ns:GoToPlanIndex(index)
 	local plan = self:GetPlan()
 	local target = plan and plan[index]
@@ -655,7 +671,8 @@ function ns:GoToPlanIndex(index)
 	self.char.currentGuideId = target.guide.id
 	self.char.currentStep = target.step.index
 	self.char.manualHold = true
-	if not self:GuideFitsNow(target.guide) then
+	self.lookedBack = self:IsStepComplete(target.step, target.guide) and target.step or nil
+	if not target.guide.dungeon and not self:GuideFitsNow(target.guide) then
 		self.char.previewOnly = true
 		if not self.char.followGuideId then
 			local live = self:FindSuggestedGuide()
@@ -674,7 +691,7 @@ function ns:RememberSkip(guide, steps, index)
 	self.undo = { guide = guide, steps = steps, index = index }
 	local undo = self.undo
 	if C_Timer and C_Timer.After then
-		C_Timer.After(UNDO_SECONDS, function()
+		self.Events.After(UNDO_SECONDS, function()
 			if ns.undo == undo then
 				ns.undo = nil
 				ns.Card:Update()
@@ -940,7 +957,14 @@ function ns:LoadGuide(id, hold, fresh)
 	else
 		self.char.currentStep = 1
 	end
-	if hold then
+	if hold and guide.dungeon then
+		-- The route is only set aside: it goes on after the trip.
+		local follow = self.guidesById[self.char.followGuideId]
+		if not follow or follow.dungeon then
+			local previous = self.guidesById[previousId]
+			self.char.followGuideId = previous and not previous.dungeon and previousId or nil
+		end
+	elseif hold then
 		if not self:GuideFitsNow(guide) then
 			self.char.previewOnly = true
 			local follow = self.char.followGuideId and self.guidesById[self.char.followGuideId]
@@ -975,6 +999,11 @@ function ns:ConfirmStep()
 	if not step then
 		return
 	end
+	-- The last word of a dungeon trip leads back to the route.
+	if self:OnJourney() and step.index == #guide.steps then
+		self:ResumeFollow()
+		return
+	end
 	self.char.confirmed[confirmKey(guide, step)] = true
 	self:Refresh()
 end
@@ -987,7 +1016,7 @@ function ns:RequestRefresh()
 	end
 	refreshQueued = true
 	if C_Timer and C_Timer.After then
-		C_Timer.After(0.05, function()
+		self.Events.After(0.05, function()
 			refreshQueued = false
 			ns:Refresh()
 		end)
@@ -1011,7 +1040,7 @@ function ns:NoteArrival()
 	end
 end
 
-function ns:Refresh()
+local function refresh(self)
 	self.liveIndex = nil
 	if not self.char then
 		return
@@ -1021,7 +1050,9 @@ function ns:Refresh()
 		self:UpdateDeathNav()
 	end
 	self:NoteArrival()
-	if self.char.autoSync ~= false and not self.char.manualHold then
+	if self:OnJourney() then
+		self:AdvanceJourney()
+	elseif self.char.autoSync ~= false and not self.char.manualHold then
 		self:SyncProgress("refresh")
 	elseif self.char.manualHold then
 		self:SkipHiddenSteps()
@@ -1044,6 +1075,10 @@ function ns:Refresh()
 	if self.SkillsWindow then
 		self.SkillsWindow:Update()
 	end
+end
+
+function ns:Refresh()
+	self.Events.Try(refresh, self)
 end
 
 function ns:SkipHiddenSteps()
@@ -1488,14 +1523,14 @@ local function onPlayerLogin()
 			onQuestEvent()
 		end
 	end)
-	ns.Events:On("ITEM_DATA_LOAD_RESULT", function()
-		ns.Quest:MarkQuestDataReady()
-		onQuestEvent()
-	end)
-	ns.Events:On("GET_ITEM_INFO_RECEIVED", function()
-		ns.Quest:MarkQuestDataReady()
-		onQuestEvent()
-	end)
+	local function onItemData(_, itemId)
+		if Compat.AskedAboutItem(itemId) then
+			ns.Quest:MarkQuestDataReady()
+			onQuestEvent()
+		end
+	end
+	ns.Events:On("ITEM_DATA_LOAD_RESULT", onItemData)
+	ns.Events:On("GET_ITEM_INFO_RECEIVED", onItemData)
 	ns.Events:On("TOOLTIP_DATA_UPDATE", function()
 		if ns.Viewer and ns.Viewer.dungeonQuestId then
 			ns.Quest:MarkQuestDataReady()
@@ -1582,7 +1617,7 @@ local function onPlayerLogin()
 	ns.Events:On("PLAYER_LEVEL_UP", function(_, level)
 		Compat.NoteLevel(level)
 		if ns.char then
-			ns.char.manualHold = false
+			ns.char.manualHold = ns:OnJourney()
 			if ns:PlayerLevel() >= 60 then
 				ns.char.arrived = "now"
 			end
@@ -1610,7 +1645,7 @@ ns.Events:On("PLAYER_LOGIN", onPlayerLogin)
 SLASH_TRAILSTONE1 = "/trailstone"
 SLASH_TRAILSTONE2 = "/tstone"
 SlashCmdList.TRAILSTONE = function(msg)
-	ns:HandleSlash(msg)
+	ns.Events.Try(ns.HandleSlash, ns, msg)
 end
 
 _G.Trailstone_Toggle = function()

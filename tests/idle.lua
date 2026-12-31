@@ -41,6 +41,20 @@ check("an answer to another addon is not news", refreshes == 0, refreshes)
 Client:Fire("QUEST_LOG_UPDATE")
 rounds(5)
 check("a real quest event still refreshes", refreshes == 1, refreshes)
+refreshes = 0
+for i = 1, 10 do
+	Client:Fire("GET_ITEM_INFO_RECEIVED", 900000 + i, true)
+	Client:Fire("ITEM_DATA_LOAD_RESULT", 900000 + i, true)
+	rounds(5)
+end
+check("an item another addon asked about is not news", refreshes == 0, refreshes)
+ns.Compat.ItemInfo(900001)
+ns.Compat.ItemInfo("|Hitem:900002:0|h[x]|h")
+Client:Fire("GET_ITEM_INFO_RECEIVED", 900001, true)
+rounds(5)
+Client:Fire("GET_ITEM_INFO_RECEIVED", 900002, true)
+rounds(5)
+check("an item asked about here is", refreshes == 2, refreshes)
 
 asked = 0
 ns.Compat.RequestQuestData(424242)

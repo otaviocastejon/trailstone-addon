@@ -79,7 +79,7 @@ function Combat:Stop()
 	self.fighting = false
 	self:Refresh()
 	if self.reopen and C_Timer and C_Timer.After then
-		C_Timer.After(RETURN_AFTER, function()
+		ns.Events.After(RETURN_AFTER, function()
 			if Combat.reopen and not Combat.fighting then
 				Combat.reopen = false
 				ns.Viewer:Open()

@@ -558,6 +558,10 @@ function ns:SyncProgress(reason)
 		return
 	end
 
+	if reason == "level" and self:OnJourney() then
+		return
+	end
+
 	self.Quest:Scan()
 
 	local previousId = self.char.currentGuideId

@@ -302,7 +302,7 @@ local function onEnter()
 	local token = {}
 	Card.hover = token
 	if C_Timer and C_Timer.After then
-		C_Timer.After(TOOLTIP_DELAY, function()
+		ns.Events.After(TOOLTIP_DELAY, function()
 			if Card.hover == token and Card.frame:IsShown() then
 				Card:ShowTooltip()
 			end
