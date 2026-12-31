@@ -44,5 +44,7 @@ it into [a new report](../../issues/new/choose). It holds no names.
 - [Routes](docs/routes.md): where each race goes, by level
 - [Development](docs/development.md): how the code is laid out, tests, new languages
 
-Copyright (C) 2026 mad.buda. Free software under the [GNU GPL, version 3](LICENSE):
-use it, change it, and share it, as long as your version stays open too.
+Trailstone is free software under the [GNU GPL, version 3](LICENSE): use it, change
+it, and share it, as long as your version stays open too.
+
+Copyright (C) 2026 otaviocastejon. Discord: mad.buda
