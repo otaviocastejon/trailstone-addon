@@ -45,6 +45,7 @@ it into [a new report](../../issues/new/choose). It holds no names.
 
 - [Routes](docs/routes.md): where each race goes, by level
 - [Development](docs/development.md): how the code is laid out, tests, new languages
+- [Helping](CONTRIBUTING.md): send a correction, a translation, a route, or code
 
 Trailstone is free software under the [GNU GPL, version 3](LICENSE): use it, change
 it, and share it, as long as your version stays open too.

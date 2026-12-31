@@ -1,5 +1,6 @@
 name: Something is wrong
-description: A wrong step, a wrong arrow, an error, or a window that looks off
+description: A wrong step, a wrong arrow, an error, a bad translation, or a window that looks off
+labels: ["bug"]
 body:
   - type: textarea
     id: what
@@ -9,12 +10,21 @@ body:
     validations:
       required: true
   - type: textarea
+    id: right
+    attributes:
+      label: What would be right?
+      description: >-
+        Optional. For a wrong place, stand on the right one, type /trailstone report again,
+        and paste the line that starts with "Standing". For a translation, write the better text.
+      placeholder: "Standing: 1426 29.93 71.20"
+  - type: textarea
     id: report
     attributes:
       label: Text from /trailstone report
-      description: Type it at the wrong step, then copy and paste. It holds no names.
+      description: Type it at the wrong step, then copy and paste. It holds no names. If you cannot, write your race, class, level, and the step.
+      render: text
   - type: textarea
     id: picture
     attributes:
       label: Screenshot
-      description: Optional. Drag a picture here.
+      description: Optional. Drag a picture here. This page is public, so cut out character names first.

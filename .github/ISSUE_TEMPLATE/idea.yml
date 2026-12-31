@@ -1,9 +1,11 @@
 name: Idea
-description: Something you miss
+description: Something you miss, or a route or language you want to write
+labels: ["enhancement"]
 body:
   - type: textarea
     id: idea
     attributes:
       label: What would help you, and when?
+      description: If you want to make it yourself, say so. For a route, add the race, the map, and the levels.
     validations:
       required: true
