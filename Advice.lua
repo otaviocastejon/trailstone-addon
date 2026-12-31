@@ -73,7 +73,7 @@ local function nextZoneAdvice(guide, level)
 	local complete = ns:IsGuideComplete(guide)
 	local wait = complete and ns:Waiting()
 	if wait and wait.guide then
-		return L["Nothing is left here. %s opens at level %d."]:format(ns:GuideTitle(wait.guide), wait.level)
+		return ns.Experience:With(L["Nothing is left here. %s opens at level %d."]:format(ns:GuideTitle(wait.guide), wait.level), wait.level)
 	end
 	local nextGuide = ns.guidesById[ns:GuideNextId(guide)]
 	if complete then
@@ -111,6 +111,8 @@ local LEVELS_BEHIND = 3
 local RISKY = 5
 local RISKY_ONE_LIFE = 2
 local LEVELS_AHEAD = 4
+-- How many stops ahead count as close.
+local SOON = 8
 
 function ns:ExpectedLevel()
 	local guide = self:GetLiveGuide()
@@ -140,10 +142,28 @@ function ns:RiskyNeed(level)
 	if not hardest or hardest < level + (once and RISKY_ONE_LIFE or RISKY) then
 		return nil
 	end
+	local fair = hardest - (once and RISKY_ONE_LIFE or RISKY) + 1
+	local short = self.Experience:Line(fair)
 	return {
 		id = "risky", about = once and quest or self.char.currentGuideId, card = true, quiet = not once, icon = ICON .. "INV_Misc_Bone_HumanSkull_01",
-		text = L["Level %d quest, and you are %d. Come back stronger, or bring help."]:format(hardest, level),
+		text = short and L["Level %d quest, and you are %d. Fair from level %d."]:format(hardest, level, fair) .. " " .. short
+			or L["Level %d quest, and you are %d. Come back stronger, or bring help."]:format(hardest, level),
 	}
+end
+
+-- Red fights are close on the route, so the number is worth the card before the player stands in them.
+function ns:HardAhead(level)
+	local index, plan = self:GetPlanIndex()
+	for i = index or 1, index and math.min(#plan, index + SOON) or 0 do
+		local entries = self:StepQuestEntries(plan[i].step)
+		for e = 1, #entries do
+			local entry = entries[e]
+			if (entry.action == "kill" or entry.action == "collect") and (Compat.QuestLevel(entry.quest) or 0) >= level + RISKY then
+				return true
+			end
+		end
+	end
+	return false
 end
 
 -- The step hands out a quest and the log has no room. A quest no route needs is the one to let go.
@@ -281,6 +301,10 @@ function ns:GetNeeds()
 	if weapon then
 		add(weapon)
 	end
+	local ride = calm and self.Riding:Need()
+	if ride then
+		add(ride)
+	end
 	local recipe = calm and self.Recipes:Need()
 	if recipe then
 		add(recipe)
@@ -317,7 +341,13 @@ function ns:GetNeeds()
 
 	local expected = self:ExpectedLevel()
 	if expected and level <= expected - LEVELS_BEHIND then
-		add({ id = "behind", about = self.char.currentGuideId, text = L["This part of the route expects level %d. Some fights will be hard."]:format(expected) })
+		local fair = expected - LEVELS_BEHIND + 1
+		local short = self.Experience:Line(fair)
+		add({
+			id = "behind", about = self.char.currentGuideId, card = short and self:HardAhead(level) or nil, quiet = true, icon = ICON .. "INV_Misc_PocketWatch_01",
+			text = short and L["The next fights are hard below level %d."]:format(fair) .. " " .. short .. " " .. L["Fight what you meet on the way."]
+				or L["This part of the route expects level %d. Some fights will be hard."]:format(expected),
+		})
 	elseif expected and level >= expected + LEVELS_AHEAD and self:RouteFits(self:ChooseRoute(self:GetLiveGuide())) then
 		add({ id = "ahead", about = self.char.currentGuideId, text = L["This part of the route expects level %d. You can move on."]:format(expected), action = "routes", button = L["Change route"] })
 	end
@@ -359,6 +389,7 @@ local ACTIONS = {
 	flight = function(id) ns.Flights:Go(id) end,
 	recipe = function(seller) ns.Recipes:Go(seller) end,
 	weapon = function(master) ns.Weapons:Go(master) end,
+	ride = function() ns.Riding:Go() end,
 	routes = function() ns.Crossroads:Open() end,
 	classQuest = function(id) ns.ClassQuests:Go(id) end,
 	professions = function() ns.Viewer:Open("professions") end,

@@ -152,6 +152,7 @@ function Card:Describe()
 		view.need = ns:GetNeed(true)
 		if wait.guide then
 			view.text = L["Nothing is left here until level %d."]:format(wait.level)
+			view.reward = ns.Experience:Line(wait.level)
 			view.body = L["Then the route goes on in %s. Until then, fight what is near, or try a dungeon."]:format(ns:GuideTitle(wait.guide))
 		else
 			view.text = L["You reached the end of the written routes."]

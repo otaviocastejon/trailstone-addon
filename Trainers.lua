@@ -1240,6 +1240,12 @@ function ns:DescribeTrainerNav()
 			detail = self.Weapons:Lesson(self.nav.master) or self.nav.town,
 		}
 	end
+	if self.nav.kind == "ride" then
+		return {
+			headline = L["Learn from %s"]:format(self.nav.name),
+			detail = L["Riding"],
+		}
+	end
 	if self.nav.kind == "flight" then
 		return {
 			headline = L["Speak with the flight master of %s"]:format(self.nav.name),

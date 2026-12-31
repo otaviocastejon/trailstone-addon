@@ -347,7 +347,7 @@ function Professions:NoteTrainerWindow()
 	local kind = "class"
 	if teaches == 2 or (teaches == nil and errand) then
 		kind = errand and "profession" or "other"
-	elseif (teaches and teaches ~= 0) or (ns.nav and ns.nav.kind == "weapon") then
+	elseif (teaches and teaches ~= 0) or (ns.nav and (ns.nav.kind == "weapon" or ns.nav.kind == "ride")) then
 		kind = "other"
 	end
 	ns.liveTrainKind = kind

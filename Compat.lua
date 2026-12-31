@@ -296,6 +296,21 @@ function Compat.PlayerLevel()
 	return level
 end
 
+-- The experience in this level, and what the level takes. Nil when the game does not say.
+function Compat.LevelXP()
+	local have = UnitXP and Compat.Number(Compat.Call(UnitXP, "player"))
+	local need = UnitXPMax and Compat.Number(Compat.Call(UnitXPMax, "player"))
+	if have and need and need > 0 then
+		return have, need
+	end
+	return nil
+end
+
+function Compat.IsMounted()
+	local mounted = Compat.Call(IsMounted)
+	return not Compat.IsSecret(mounted) and (mounted == true or mounted == 1)
+end
+
 -- How much of the current level is done, from 0 to 1.
 function Compat.LevelShare()
 	local have = UnitXP and Compat.Number(Compat.Call(UnitXP, "player"))

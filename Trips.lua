@@ -10,7 +10,6 @@ local L = ns.L
 -- Yards per second on foot and in the air, and the seconds lost around a flight and a hearthstone.
 local RUN = 7
 local RIDE = 10
-local RIDE_LEVEL = 40
 local AIR = 28
 local BOARDING = 15
 local HEARTH = 25
@@ -82,7 +81,7 @@ end
 
 -- Over land from one place to another on the same continent.
 local function travel(continent, x, y, target, worth)
-	local pace = ns:PlayerLevel() >= RIDE_LEVEL and RIDE or RUN
+	local pace = ns.Riding:Known() and RIDE or RUN
 	local c, tx, ty = Compat.PlaceWorldPos(target.mapId, target.x, target.y)
 	if not tx or c ~= continent then
 		return nil
@@ -110,7 +109,7 @@ local function ask(plan, continent, x, y, target, worth)
 	if not to or to == from then
 		return plan
 	end
-	local pace = ns:PlayerLevel() >= RIDE_LEVEL and RIDE or RUN
+	local pace = ns.Riding:Known() and RIDE or RUN
 	if airSeconds(from, to, toFrom + toTarget, pace) + worth >= plan.seconds then
 		return plan
 	end

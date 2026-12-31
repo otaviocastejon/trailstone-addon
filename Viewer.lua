@@ -1648,7 +1648,7 @@ end
 local SERVICE_ICONS = {
 	class = "INV_Misc_Book_09", repair = "INV_Hammer_20", poison = "INV_Misc_Powder_Purple", ammo = "INV_Ammo_Arrow_02",
 	reagent = "INV_Misc_Dust_02", food = "INV_Misc_Food_15", inn = "INV_Misc_Rune_01", corpse = "INV_Misc_Bone_HumanSkull_01",
-	spirit = "Spell_Holy_Resurrection", weapon = "INV_Sword_04",
+	spirit = "Spell_Holy_Resurrection", weapon = "INV_Sword_04", ride = "Ability_Mount_RidingHorse",
 }
 
 local function serviceIcon(kind)
@@ -1729,6 +1729,18 @@ function Viewer:Services()
 		end
 	end
 	add({ kind = "class", title = L["Class trainer"], need = pending > 0, note = note, skills = pending > 0 })
+	local ride = ns.Riding:Listed()
+	if ride then
+		local open = ns:PlayerLevel() >= ride.level
+		local note = (open and L["Costs %s"] or L["At level %d for %s"]):format(unpack(open and { ns:FormatMoney(ride.cost) } or { ride.level, ns:FormatMoney(ride.cost) }))
+		if ride.short > 0 then
+			note = note .. ", " .. L["%s missing"]:format(ns:FormatMoney(ride.short))
+		end
+		list[#list + 1] = {
+			kind = "ride", title = ride.fast and L["Faster riding"] or L["Riding"], need = open and ride.short == 0, note = note, at = ride.teacher, target = ride.teacher,
+			yards = Trainers:Distance(ride.teacher), going = ns.nav ~= nil and ns.nav.kind == "ride",
+		}
+	end
 	local missing, count = ns.Weapons:Missing()
 	if missing and count == 0 then
 		list[#list + 1] = { kind = "weapon", title = L["Weapon master"], note = L["You know every weapon you can use."] }

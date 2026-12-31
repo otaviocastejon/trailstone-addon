@@ -159,7 +159,7 @@ function ns:DescribeStep(step)
 
 	local opens = self:OpensAt(step)
 	if opens then
-		info.hint = L["Opens at level %d."]:format(opens)
+		info.hint = self.Experience:With(L["Opens at level %d."]:format(opens), opens)
 	elseif step.maybe and not step.after and step.action == "accept" then
 		info.hint = L["Only if it is offered."]
 	end
