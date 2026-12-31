@@ -783,6 +783,18 @@ function Trainers:Suits(entry)
 	return factionOk(entry, playerFaction())
 end
 
+-- Calls for every inn of this side, until one call answers.
+function Trainers:Inns(call)
+	local faction = playerFaction()
+	for i = 1, #SERVICES do
+		local answer = SERVICES[i].kinds.inn and factionOk(SERVICES[i], faction) and call(SERVICES[i])
+		if answer then
+			return answer
+		end
+	end
+	return nil
+end
+
 function Trainers:Inn(accept)
 	local faction = playerFaction()
 	for i = 1, #SERVICES do

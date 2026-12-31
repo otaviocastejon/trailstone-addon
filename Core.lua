@@ -2,7 +2,7 @@
 
 local ADDON, ns = ...
 
-ns.VERSION = "0.73.0"
+ns.VERSION = "0.74.0"
 ns.SCHEMA = 8
 -- Where reports go. The game opens no browser, so the player copies it.
 ns.REPORTS = "github.com/otaviocastejon/trailstone-addon/issues"
@@ -1169,6 +1169,9 @@ function ns:IsStepComplete(step, guide)
 		return true
 	end
 	if step.path and self.Flights:Knows(step.gotoPoint) then
+		return true
+	end
+	if step.confirm and self.Homes:IsSet(step) then
 		return true
 	end
 	if step.confirm and not self:IsStepConfirmed(step, guide) then

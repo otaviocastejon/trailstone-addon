@@ -1758,7 +1758,20 @@ function Viewer:Services()
 		add({ kind = supply, supply = true, title = title or "", note = item })
 	end
 	add({ kind = "food", supply = true, title = L["Food and drink"] })
-	add({ kind = "inn", supply = true, title = L["Inn and hearth"] })
+	local best, homes = ns.Homes:Best()
+	if best then
+		list[#list + 1] = {
+			kind = "inn", title = L["Best home for this route"], at = best, target = best, yards = Trainers:Distance(best),
+			note = L["Saves about %d min"]:format(ns.Homes:Gain(best, homes)), going = ns.nav ~= nil and ns.nav.kind == "inn" and ns.nav.name == best.name,
+		}
+	end
+	add({ kind = "inn", supply = true, title = L["Inn and hearth"], note = Compat.HearthTown() and L["Home: %s"]:format(Compat.HearthTown()) })
+	local nearest = list[#list]
+	if best and nearest.at == best then
+		list[#list] = nil
+	else
+		nearest.going = nearest.going and nearest.at ~= nil and ns.nav.name == nearest.at.name
+	end
 	if not ns:OneLife() then
 		add({ kind = "spirit", title = L["Spirit healer"], at = Trainers:FindNearestSpirit() })
 	end

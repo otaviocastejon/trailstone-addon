@@ -98,6 +98,13 @@ local function travel(continent, x, y, target, worth)
 	return plan
 end
 
+-- Seconds from one place to another, on foot or by a flight this character has. Nil over the sea.
+function Trips:Seconds(from, to)
+	local continent, x, y = Compat.PlaceWorldPos(from.mapId, from.x, from.y)
+	local plan = x and travel(continent, x, y, to, ROUTE_FLIGHT)
+	return plan and plan.seconds
+end
+
 -- The way is on foot only because nobody told which paths there are: the flight master close by knows.
 local function ask(plan, continent, x, y, target, worth)
 	local from, toFrom = station(continent, x, y, true)
@@ -256,5 +263,9 @@ ns.Events:On("HEARTHSTONE_BOUND", function()
 	local town = Compat.HearthTown()
 	if x and town and ns.char then
 		ns.char.home = { town = town, mapId = mapId, x = x * 100, y = y * 100 }
+		if ns.nav and ns.nav.kind == "inn" then
+			ns:ClearTrainerNav()
+		end
+		ns:RequestRefresh()
 	end
 end)

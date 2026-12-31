@@ -301,6 +301,10 @@ function ns:GetNeeds()
 	if weapon then
 		add(weapon)
 	end
+	local home = calm and self.Homes:Need()
+	if home then
+		add(home)
+	end
 	local ride = calm and self.Riding:Need()
 	if ride then
 		add(ride)
@@ -390,6 +394,7 @@ local ACTIONS = {
 	recipe = function(seller) ns.Recipes:Go(seller) end,
 	weapon = function(master) ns.Weapons:Go(master) end,
 	ride = function() ns.Riding:Go() end,
+	inn = function(inn) ns.Homes:Go(inn) end,
 	routes = function() ns.Crossroads:Open() end,
 	classQuest = function(id) ns.ClassQuests:Go(id) end,
 	professions = function() ns.Viewer:Open("professions") end,
