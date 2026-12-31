@@ -21,7 +21,7 @@ next tanaris-alliance
 step
 only Alliance
 note Fly to Aerie Peak. The gryphon master stands beside the roost cave.
-tip Bind at Innkeeper Thulfram. Truk Wildbeard repairs in town.
+tip Bind at Innkeeper Thulfram. Harggan repairs in town.
 fly 1425 11.10 46.10
 goto 1425 14.40 48.00
 

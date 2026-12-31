@@ -672,7 +672,7 @@ only Horde
 note Kill the crab Trapclaw on the sea floor under the Powderfuse docks and loot his pincer.
 tip Pull him away from the guards.
 collect 95254
-goto 2548 87.00 50.00
+goto 2548 84.40 51.20
 
 step
 only Horde

@@ -404,7 +404,7 @@ step
 only Horde
 note Kill Hezrul Bloodmark at Lushwater Oasis.
 collect 852
-goto 1413 46.10 38.90
+goto 1413 46.00 41.10
 
 step
 only Horde
@@ -574,7 +574,7 @@ step
 only Horde
 note Collect intact raptor horns from Sunscale Scytheclaws.
 collect 865
-goto 1413 54.20 45.80
+goto 1413 57.40 53.80
 
 step
 only Horde
@@ -839,7 +839,7 @@ step
 only Horde
 note Gather the Trogg Brew ingredients.
 collect 822
-goto 1413 47.80 85.60 Lightning Gland
+goto 1413 48.70 76.50 Lightning Gland
 also 1413 46.87 76.19 Thunderhawk Saliva Gland, Lightning Gland
 also 1413 46.91 67.13 Kodo Liver, Lightning Gland
 also 1413 47.41 51.29 Kodo Liver

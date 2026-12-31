@@ -378,10 +378,10 @@ goto 1421 44.20 39.80
 
 step
 only Horde
-note Take Rot Hide Ichor from Apothecary Renferrel if Fenris is open.
+note Take Rot Hide Ichor from High Executor Hadrec.
 after 439
 accept 443
-goto 1421 42.80 40.90
+goto 1421 43.42 40.86
 
 step
 only Horde

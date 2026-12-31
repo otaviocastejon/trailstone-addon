@@ -244,7 +244,7 @@ step
 only Orc Troll
 note Gather Prickly Pear Fruit around Durotar.
 collect 96825
-goto 1411 52.80 48.60
+goto 1411 47.60 49.20
 
 step
 only Orc Troll
@@ -379,7 +379,7 @@ step
 only Orc Troll
 note Search Southfury crocolisks for Kron's Amulet.
 collect 816
-goto 1411 38.40 28.60
+goto 1411 35.70 25.30
 also 1411 34.14 46.04
 also 1411 34.83 54.32
 

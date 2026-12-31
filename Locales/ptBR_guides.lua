@@ -1583,8 +1583,8 @@ Return the Divined Scroll to Velene.
 Entregue o pergaminho adivinhado a Velene.
 Take Slowing the Orc Advance from Shandrina at Silverwind Refuge.
 Aceite {q86757|Slowing the Orc Advance} com Shandrina no {a420|Silverwind Refuge}.
-Kill Warsong grunts and scouts east of Fallen Sky Lake for jagged swords and curved daggers.
-Mate grunhidos e batedores Brado Guerreiro a leste do {a422|Fallen Sky Lake} para obter espadas serrilhadas e adagas curvas.
+Kill Horde grunts and scouts east of Fallen Sky Lake for jagged swords and curved daggers.
+Mate grunhidos e batedores da Horda a leste do {a422|Fallen Sky Lake} para obter espadas serrilhadas e adagas curvas.
 Return the orc weapons to Shandrina.
 Entregue as armas dos orcs a Shandrina.
 Take Mage Summoner from Velene.
@@ -2094,8 +2094,8 @@ Voe para {a976|Gadgetzan} e pegue a estrada do oeste por {a440|Tanaris} até a c
 ns:RegisterWords("azshara-horde", [[
 Fly to Valormok. The flight master stands in the Horde camp.
 Voe para {a1237|Valormok}. O mestre de voo fica no acampamento da Horda.
-Bind at Kurll. Gruul Darkblade repairs in camp.
-Defina o regresso com Kurll. Gruul Darkblade conserta no acampamento.
+Gruul Darkblade repairs in camp and Kurll sells food. There is no inn here.
+Gruul Darkblade conserta no acampamento e Kurll vende comida. Não há estalagem aqui.
 Kurll wants mosshoof hides for the damaged tent.
 Kurll quer couros de cascomusgo para a tenda danificada.
 Loh'atu near the Ashenvale border wants the spirits and satyrs hunted.
@@ -4453,8 +4453,8 @@ The keepsake sits near Rath'mael inside the ruins. Loot it, then turn the quest 
 A lembrança está perto de Rath'mael, dentro das ruínas. Saqueie-a e depois entregue a missão.
 Apothecary Zamah in Thunder Bluff wants serpentbloom from the Wailing Caverns.
 Apothecary Zamah, no {a1638|Thunder Bluff}, quer ofídeas da {a718|Wailing Caverns}.
-Mebok Mizzyrix at the Crossroads wants deviate hides brewed after the Raptor Horns work.
-Mebok Mizzyrix, em {a380|The Crossroads}, quer couros anômalos para um preparado depois da missão Raptor Horns.
+Mebok Mizzyrix in Ratchet wants six Wailing Essences from the ectoplasms. Raptor Horns comes first.
+Mebok Mizzyrix, em {a392|Ratchet}, quer seis essências dos ectoplasmas. A missão Raptor Horns vem antes.
 Crane Operator Bigglefuzz at Ratchet wants the Venture Co. trouble in the Wailing Caverns stopped.
 Crane Operator Bigglefuzz, em {a392|Ratchet}, quer acabar com os problemas da Empreendimentos S.A. na {a718|Wailing Caverns}.
 Nalpak at the cavern mouth wants deviate hides from the mutated beasts inside.
@@ -4563,8 +4563,6 @@ Kernobee waits in the room to the right of the Clean Room.
 Kernobee espera na sala à direita da Sala Limpa.
 The grime-encrusted ring drops inside Gnomeregan and starts Return of the Ring.
 O anel incrustado de sujeira cai dentro de {a133|Gnomeregan} e inicia Return of the Ring.
-This Horde library trade starts inside the Scarlet Monastery. The Lost Magic of the Runemasters sits with Doan.
-Esta troca da Horda na biblioteca começa dentro do {a796|Scarlet Monastery}. The Lost Magic of the Runemasters está com Doan.
 Willix the Importer waits in a tent near the last boss.
 Willix the Importer espera em uma tenda perto do último chefe.
 Heralath Fallowbrook lies near Charlga Razorflank.
@@ -4737,8 +4735,6 @@ Librarian Mae Paledust in Ironforge wants Mythology of the Titans from the Libra
 Librarian Mae Paledust, em {a1537|Ironforge}, quer o livro Mitologia dos Titãs, da Biblioteca.
 Magus Olvek in Dalaran wants a borrowed tome returned from the Scarlet Library.
 Magus Olvek, em {a279|Dalaran}, quer que você devolva um tomo emprestado da Biblioteca Escarlate.
-A Horde library trade inside the monastery wants The Lost Magic of the Runemasters from Doan.
-Uma troca da Horda na biblioteca, dentro do monastério, pede The Lost Magic of the Runemasters, que está com Doan.
 Magus Tirth in Thousand Needles wants Rituals of Power from the Library. This is mage work.
 Magus Tirth, em {a400|Thousand Needles}, quer o livro Rituais de Poder, da Biblioteca. É uma missão de mago.
 Mebok Mizzyrix in Ratchet wants blueleaf tubers from Razorfen Kraul. Take the snufflenose kit beside him.
@@ -6593,8 +6589,8 @@ Voe para {a1637|Orgrimmar}, pegue o zepelim para Grom'gol e depois voe para {a34
 ns:RegisterWords("feralas-alliance", [[
 Fly to Feathermoon Stronghold. The flight master stands on the east side of the isle.
 Voe para o {a1116|Feathermoon Stronghold}. O mestre de voo fica no lado leste da ilha.
-Bind at Innkeeper Shyria. Harklane repairs on the south dock.
-Defina o regresso com Innkeeper Shyria. Harklane conserta no cais do sul.
+Bind at Innkeeper Shyria. Dulciea Frostmoon repairs near the inn.
+Defina o regresso com Innkeeper Shyria. Dulciea Frostmoon conserta perto da estalagem.
 Take The Mark of Quality from Pratt McGrubben.
 Aceite {q2821|The Mark of Quality} com Pratt McGrubben.
 Take The Ruins of Solarsal from Shandris Feathermoon.
@@ -6892,8 +6888,8 @@ Take A Threat in Feralas from Belgrom Rockmaul in Orgrimmar.
 Aceite {q2981|A Threat in Feralas} com Belgrom Rockmaul em {a1637|Orgrimmar}.
 Fly to Camp Mojache. The flight master stands on the north side of camp.
 Voe para a {a1099|Camp Mojache}. O mestre de voo fica no lado norte do acampamento.
-Bind at Innkeeper Greul. Bronk repairs in the camp.
-Defina o regresso com Innkeeper Greul. Bronk conserta no acampamento.
+Bind at Innkeeper Greul. Cawind Trueaim repairs in the camp.
+Defina o regresso com Innkeeper Greul. Cawind Trueaim conserta no acampamento.
 Take The Mark of Quality from Jangdor Swiftstrider.
 Aceite {q2822|The Mark of Quality} com Jangdor Swiftstrider.
 Take War on the Woodpaw from Hadoken Swiftstrider.
@@ -7551,8 +7547,8 @@ Fale com Gol'dir quando ele estiver livre.
 ns:RegisterWords("hinterlands-alliance", [[
 Fly to Aerie Peak. The gryphon master stands beside the roost cave.
 Voe para o {a348|Aerie Peak}. O mestre dos grifos fica ao lado da caverna do poleiro.
-Bind at Innkeeper Thulfram. Truk Wildbeard repairs in town.
-Defina o regresso com Innkeeper Thulfram. Truk Wildbeard conserta na cidade.
+Bind at Innkeeper Thulfram. Harggan repairs in town.
+Defina o regresso com Innkeeper Thulfram. Harggan conserta na cidade.
 Take Treaty Obligations from Tove Redstone in Wildhammer Keep.
 Aceite {q86615|Treaty Obligations} com Tove Redstone na {a349|Wildhammer Keep}.
 Pick up the satchel in the keep inn, in the steam-tank room between the two tanks.
@@ -8814,8 +8810,8 @@ Accept Gathering Idols from Magmar Fellhew.
 Aceite {q297|Gathering Idols} com Magmar Fellhew.
 Recover the excavation tools from the scaffolding.
 Recupere as ferramentas de escavação nos andaimes.
-Return Excavation Tools to Magmar Fellhew.
-Entregue {q86613|Excavation Tools} a Magmar Fellhew.
+Return Excavation Tools to Prospector Ironband.
+Entregue {q86613|Excavation Tools} a Prospector Ironband.
 Gather carved stone idols around the excavation dig.
 Junte ídolos de pedra entalhada ao redor da escavação.
 Return Gathering Idols to Magmar Fellhew.
@@ -11507,8 +11503,8 @@ Find Valdred near the Greymane Wall and collect his hands.
 Encontre Valdred perto da {a230|The Greymane Wall} e pegue as mãos.
 Return Valdred's hands to Raleigh Andrean.
 Entregue as mãos de Valdred a Raleigh Andrean.
-Take Rot Hide Ichor from Apothecary Renferrel if Fenris is open.
-Aceite {q443|Rot Hide Ichor} com Apothecary Renferrel se Fenris estiver disponível.
+Take Rot Hide Ichor from High Executor Hadrec.
+Aceite {q443|Rot Hide Ichor} com High Executor Hadrec.
 Collect Rot Hide ichor from Fenris Isle's gnolls.
 Colete icor Putricouro dos gnolls da {a172|Fenris Isle}.
 Return Rot Hide Ichor to Apothecary Renferrel.
@@ -12590,8 +12586,8 @@ Take the Cursed Eye to Archbishop Benedictus in Stormwind Cathedral if you still
 Leve o Olho Amaldiçoado a Archbishop Benedictus na catedral de {a1519|Stormwind City} se você ainda estiver com ele.
 Take the south road from Darkshire into Stranglethorn. Rebel Camp is the first Alliance stop.
 Pegue a estrada do sul de {a42|Darkshire} para a {a33|Stranglethorn Vale}. O {a99|Rebel Camp} é a primeira parada da Aliança.
-Repair at Corporal Bluth and take the Rebel Camp flight path if it is still locked.
-Conserte com Corporal Bluth e pegue a rota de voo do {a99|Rebel Camp} se ainda estiver bloqueada.
+Restock at Corporal Bluth and take the Rebel Camp flight path if it is still locked.
+Reabasteça com Corporal Bluth e pegue a rota de voo do {a99|Rebel Camp} se ainda estiver bloqueada.
 Sergeant Yohwa wants Kurzen's jungle fighters thinned.
 Sergeant Yohwa quer que você reduza o número de lutadores da selva de Kurzen.
 Yohwa also wants Jungle Remedies and Venom Fern Extract.
@@ -12612,10 +12608,10 @@ Take Bookie Herod's Records from Lieutenant Doren.
 Aceite a missão dos registros de Bookie Herod com Lieutenant Doren.
 Inspect Bookie Herod's Records on the top floor of the two-story house.
 Examine os registros de Bookie Herod no último andar da casa de dois andares.
-Return Herod's records to Lieutenant Doren and take The Hidden Key.
-Entregue os registros de Herod a Lieutenant Doren e aceite {q328|The Hidden Key}.
-Take The Hidden Key from Lieutenant Doren.
-Aceite {q328|The Hidden Key} com Lieutenant Doren.
+Hand in Bookie Herod's Records at the book itself.
+Entregue a missão dos registros de Bookie Herod no próprio livro.
+Take The Hidden Key from Bookie Herod's Records.
+Aceite {q328|The Hidden Key} nos registros de Bookie Herod.
 Find the brass key named in Herod's records.
 Encontre a chave de latão mencionada nos registros de Herod.
 Open the Stockpile strongbox with the brass key and take Bookie Herod's Records follow-up.
@@ -12644,12 +12640,12 @@ Take Panther Mastery from Sir S. J. Erlgadin.
 Aceite {q190|Panther Mastery} com Sir S. J. Erlgadin.
 Take Raptor Mastery from Hemet Nesingwary Jr.
 Aceite {q194|Raptor Mastery} com Hemet Nesingwary Jr.
-Young Stranglethorn Tigers hunt the jungle west of the camp.
-Os tigres do Espinhaço jovens caçam na selva a oeste do acampamento.
-Young Panthers share the same western paths.
-As panteras jovens dividem os mesmos caminhos do oeste.
-Stranglethorn Raptors hunt the clearings around the camp.
-Os raptores do Espinhaço caçam nas clareiras ao redor do acampamento.
+Young Stranglethorn Tigers hunt the jungle just west of the camp.
+Os tigres do Espinhaço jovens caçam na selva logo a oeste do acampamento.
+Young Panthers hunt the jungle east of the camp.
+As panteras jovens caçam na selva a leste do acampamento.
+Stranglethorn Raptors hunt the clearings well west of the camp.
+Os raptores do Espinhaço caçam nas clareiras mais a oeste do acampamento.
 Return Tiger Mastery and take the second tiger hunt.
 Entregue {q185|Tiger Mastery} e aceite a segunda caçada aos tigres.
 Take the second tiger hunt from Ajeck Rouack.
@@ -12729,12 +12725,12 @@ Take Panther Mastery from Sir S. J. Erlgadin.
 Aceite {q190|Panther Mastery} com Sir S. J. Erlgadin.
 Take Raptor Mastery from Hemet Nesingwary Jr.
 Aceite {q194|Raptor Mastery} com Hemet Nesingwary Jr.
-Young Stranglethorn Tigers hunt the jungle west of the camp.
-Os tigres do Espinhaço jovens caçam na selva a oeste do acampamento.
-Young Panthers share the same western paths.
-As panteras jovens dividem os mesmos caminhos do oeste.
-Stranglethorn Raptors hunt the clearings around the camp.
-Os raptores do Espinhaço caçam nas clareiras ao redor do acampamento.
+Young Stranglethorn Tigers hunt the jungle just west of the camp.
+Os tigres do Espinhaço jovens caçam na selva logo a oeste do acampamento.
+Young Panthers hunt the jungle east of the camp.
+As panteras jovens caçam na selva a leste do acampamento.
+Stranglethorn Raptors hunt the clearings well west of the camp.
+Os raptores do Espinhaço caçam nas clareiras mais a oeste do acampamento.
 Return Tiger Mastery and take the second tiger hunt.
 Entregue {q185|Tiger Mastery} e aceite a segunda caçada aos tigres.
 Take the second tiger hunt from Ajeck Rouack.
@@ -14291,7 +14287,7 @@ Mate Ursal the Mauler no reduto dos Masca-pinho a oeste.
 Return to Athridas Bearmantle after Ursal falls.
 Volte a falar com Athridas Bearmantle depois que Ursal cair.
 Take the next Crown of the Earth from Corithras Moonrage if he offers the Amethyst Phial.
-Aceite a próxima {q934|Crown of the Earth} com Corithras Moonrage se ele oferecer o frasco de ametista.
+Aceite a próxima {q7383|Crown of the Earth} com Corithras Moonrage se ele oferecer o frasco de ametista.
 Fill the Amethyst Phial at the Temple of the Moon fountain in Darnassus.
 Encha o frasco de ametista na fonte do Templo da Lua em {a1657|Darnassus}.
 Return the Amethyst Phial to Corithras Moonrage.
@@ -14304,8 +14300,18 @@ Collect Bloodfeather Belts from the harpies at Oracle Glade.
 Colete cintos Plumassangue com as harpias na {a264|The Oracle Glade}.
 Return The Enchanted Glade to Sentinel Arynia Cloudsbreak.
 Entregue {q937|The Enchanted Glade} a Sentinel Arynia Cloudsbreak.
-Take Teldrassil from Sentinel Arynia Cloudsbreak.
-Aceite {q940|Teldrassil} com Sentinel Arynia Cloudsbreak.
+Take Darkness in the Glade from Sentinel Arynia Cloudsbreak.
+Aceite {q98392|Darkness in the Glade} com Sentinel Arynia Cloudsbreak.
+Kill the three harpy leaders Hatescreech, Gaedress, and Arysa west of the glade, and loot their amulets.
+Mate as três líderes harpias, Hatescreech, Gaedress e Arysa, a oeste da clareira, e saqueie os amuletos.
+Return the amulets to Sentinel Arynia Cloudsbreak.
+Entregue os amuletos a Sentinel Arynia Cloudsbreak.
+Take The Oracle Tree from Sentinel Arynia Cloudsbreak.
+Aceite {q98398|The Oracle Tree} com Sentinel Arynia Cloudsbreak.
+Read the bark at the foot of the Oracle Tree.
+Leia a casca ao pé da árvore do oráculo.
+Take Teldrassil from the Oracle Tree bark.
+Aceite {q940|Teldrassil} na casca da árvore do oráculo.
 Deliver the inscribed bark to Fandral Staghelm in Darnassus.
 Entregue a casca de árvore com inscrições a Fandral Staghelm em {a1657|Darnassus}.
 Deliver Corithras's filled vessel to Fandral.
@@ -17373,8 +17379,8 @@ Use the symbol on Deathguard Falgan at Venomweb Vale in the east, then speak wit
 Use o símbolo em Deathguard Falgan, em Venomweb Vale, no leste, e fale com ele.
 Take the next part from Deathguard Falgan.
 Aceite a próxima parte com Deathguard Falgan.
-Take the attack plans from the Scarlet Crusaders around the vale.
-Pegue os planos de ataque dos cruzados escarlates em volta do vale.
+Take the attack plans from the Scarlet zealots around the vale.
+Pegue os planos de ataque dos fanáticos escarlates em volta do vale.
 Bring the plans to Deathguard Billmuth at Bandarion Keep.
 Leve os planos a Deathguard Billmuth em Bandarion Keep.
 Take the last part from Deathguard Billmuth.

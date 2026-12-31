@@ -38,7 +38,7 @@ goto 1434 38.00 3.30
 
 step
 only Alliance
-note Repair at Corporal Bluth and take the Rebel Camp flight path if it is still locked.
+note Restock at Corporal Bluth and take the Rebel Camp flight path if it is still locked.
 goto 1434 38.00 3.00
 
 step
@@ -106,13 +106,13 @@ goto 1434 47.80 8.80
 
 step
 only Alliance
-note Return Herod's records to Lieutenant Doren and take The Hidden Key.
+note Hand in Bookie Herod's Records at the book itself.
 turnin 200
 goto 1434 43.67 9.37
 
 step
 only Alliance
-note Take The Hidden Key from Lieutenant Doren.
+note Take The Hidden Key from Bookie Herod's Records.
 after 200
 optional
 accept 328
@@ -214,21 +214,21 @@ goto 1434 35.70 10.80
 
 step
 only Alliance
-note Young Stranglethorn Tigers hunt the jungle west of the camp.
+note Young Stranglethorn Tigers hunt the jungle just west of the camp.
 kill 185
-goto 1434 32.40 15.20
+goto 1434 33.60 11.00
 
 step
 only Alliance
-note Young Panthers share the same western paths.
+note Young Panthers hunt the jungle east of the camp.
 kill 190
-goto 1434 32.40 15.20
+goto 1434 42.30 13.20
 
 step
 only Alliance
-note Stranglethorn Raptors hunt the clearings around the camp.
+note Stranglethorn Raptors hunt the clearings well west of the camp.
 kill 194
-goto 1434 32.40 15.20
+goto 1434 26.60 16.00
 
 step
 only Alliance
@@ -273,7 +273,7 @@ step
 only Alliance
 note Ordinary Stranglethorn Tigers hunt east of the camp.
 kill 186
-goto 1434 38.80 18.40
+goto 1434 46.60 16.00
 
 step
 only Alliance

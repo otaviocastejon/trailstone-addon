@@ -458,9 +458,9 @@ goto 1432 66.10 66.40
 
 step
 only Alliance
-note Return Excavation Tools to Magmar Fellhew.
+note Return Excavation Tools to Prospector Ironband.
 turnin 86613
-goto 1432 64.90 66.70
+goto 1432 65.93 65.62
 
 step
 only Alliance

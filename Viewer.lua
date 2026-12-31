@@ -1648,7 +1648,7 @@ end
 local SERVICE_ICONS = {
 	class = "INV_Misc_Book_09", repair = "INV_Hammer_20", poison = "INV_Misc_Powder_Purple", ammo = "INV_Ammo_Arrow_02",
 	reagent = "INV_Misc_Dust_02", food = "INV_Misc_Food_15", inn = "INV_Misc_Rune_01", corpse = "INV_Misc_Bone_HumanSkull_01",
-	spirit = "Spell_Holy_Resurrection",
+	spirit = "Spell_Holy_Resurrection", weapon = "INV_Sword_04",
 }
 
 local function serviceIcon(kind)
@@ -1685,7 +1685,7 @@ function Viewer:CreateTrainCard(index)
 		elseif service.supply then
 			ns:GuideToService(service.kind)
 		else
-			ns:RunAction(service.kind)
+			ns:RunAction(service.kind, service.target)
 		end
 		Viewer:UpdateTrainers()
 	end)
@@ -1729,6 +1729,18 @@ function Viewer:Services()
 		end
 	end
 	add({ kind = "class", title = L["Class trainer"], need = pending > 0, note = note, skills = pending > 0 })
+	local missing, count = ns.Weapons:Missing()
+	if missing and count == 0 then
+		list[#list + 1] = { kind = "weapon", title = L["Weapon master"], note = L["You know every weapon you can use."] }
+	end
+	for _, offer in ipairs(ns.Weapons:Masters()) do
+		local master = offer.master
+		list[#list + 1] = {
+			kind = "weapon", weapon = true, target = master, at = master, yards = offer.yards, title = offer.lesson,
+			note = L["About %s"]:format(ns:FormatMoney(offer.cost)),
+			going = ns.nav ~= nil and ns.nav.kind == "weapon" and ns.nav.name == master.name,
+		}
+	end
 	local supply, item, title = Trainers:ClassSupply()
 	if supply then
 		add({ kind = supply, supply = true, title = title or "", note = item })
@@ -1766,13 +1778,13 @@ function Viewer:UpdateTrainers()
 		local any = false
 		for i = 1, #services do
 			local service = services[i]
-			if (service.need and true or false) == wanted then
+			if (service.weapon and "weapon" or (service.need and true or false)) == wanted then
 				if not any then
 					any = true
 					head:ClearAllPoints()
 					head:SetPoint("TOPLEFT", 10, -y - 8)
 					head:SetText(text)
-					Skin.Ink(head, wanted and "warn" or "muted")
+					Skin.Ink(head, wanted == true and "warn" or "muted")
 					y = y + Skin.Line("caption") + 14
 				end
 				shown = shown + 1
@@ -1813,6 +1825,7 @@ function Viewer:UpdateTrainers()
 		head:SetShown(any)
 	end
 	section(1, L["You need"], true)
+	section(3, L["Weapons you can still learn"], "weapon")
 	section(2, L["Nearby"], false)
 	for i = shown + 1, #self.trainCards do
 		self.trainCards[i]:Hide()

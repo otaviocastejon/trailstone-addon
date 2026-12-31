@@ -38,6 +38,7 @@ and look for errors. `/trailstone report` keeps the first three.
 | `Skin.lua` | Colors, fonts, and every shared control |
 | `Advice.lua`, `Reminders.lua` | The one line of advice, and how to turn it off |
 | `Trainers.lua`, `Skills.lua`, `ClassSpells.lua`, `Professions.lua` | Trainers, what to learn, and the price. `Trainers.lua` also decides where the arrow points |
+| `Weapons.lua` | Weapon masters, and what this character can still learn to wield |
 | `RecipeList.lua`, `Recipes.lua` | Recipes for sale, who sells them, and what is new for this character |
 | `Dungeons.lua`, `DungeonCatalog.lua`, `Inside.lua` | Dungeon quests, trips to fetch them, and the card inside |
 | `ClassQuests.lua` | Trips for class quests |

@@ -21,7 +21,7 @@ next searing-alliance
 step
 only Alliance
 note Fly to Feathermoon Stronghold. The flight master stands on the east side of the isle.
-tip Bind at Innkeeper Shyria. Harklane repairs on the south dock.
+tip Bind at Innkeeper Shyria. Dulciea Frostmoon repairs near the inn.
 fly 1444 30.30 43.30
 goto 1444 30.30 43.30
 
@@ -238,7 +238,10 @@ step
 only Alliance
 note Collect the essences from the flames of Imbel, Lahassa, Byltan, and Samha in Ravenwind.
 collect 2879
-goto 1444 40.00 9.00
+goto 1444 39.92 9.44
+also 1444 40.54 12.66
+also 1444 37.75 12.18
+also 1444 38.50 15.79
 
 step
 only Alliance

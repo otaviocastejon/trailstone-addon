@@ -464,7 +464,7 @@ step
 only Undead
 note Collect Duskbat Pelts. Buy Coarse Thread from a vendor if needed.
 collect 375
-goto 1420 58.40 48.20
+goto 1420 58.00 55.20
 
 step
 only Undead

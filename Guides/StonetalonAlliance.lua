@@ -176,7 +176,7 @@ step
 only Alliance
 note Take the Venture Co. Engineering Plans from the lumber mill in Windshear Crag.
 collect 1079
-goto 1442 64.80 46.20
+goto 1442 66.09 51.33
 
 step
 only Alliance

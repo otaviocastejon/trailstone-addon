@@ -164,7 +164,7 @@ Dungeons.list = {
 		quests = {
 			{
 				id = 92422, name = "The Wrath of Rath'mael", minLevel = 15, side = "Horde",
-				start = { mapId = 1420, x = 65.50, y = 60.30, npc = "Deathguard Kristof" },
+				start = { mapId = 1420, x = 65.25, y = 60.20, npc = "Deathguard Kristof" },
 				chain = {
 					{ id = 356, name = "Rear Guard Patrol", mapId = 1420, x = 65.50, y = 60.20, npc = "Deathguard Linnea", work = { mapId = 1420, x = 76.00, y = 61.40, note = "Clear the Scourge around Balnir Farmstead, then report back to Deathguard Linnea." } },
 					{ id = 99156, name = "Rear Guard Patrol", mapId = 1420, x = 65.50, y = 60.20, npc = "Deathguard Linnea", work = { mapId = 1420, x = 86.00, y = 51.00, note = "Find Riptear near Venomweb Vale with a group, then bring the heart back to Deathguard Linnea." } },
@@ -193,12 +193,12 @@ Dungeons.list = {
 				tip = "This starts from a drop off The Baron in King's Alley.",
 			},
 			{
-				id = 95204, name = "Crest of Lordaeron", minLevel = 14, side = "Horde",
+				id = 95204, name = "Crest of Lordaeron", minLevel = 15, side = "Horde",
 				drop = true,
 				tip = "The crest is an item pickup inside the ruins.",
 			},
 			{
-				id = 95189, name = "Crest of Lordaeron", minLevel = 14, side = "Alliance",
+				id = 95189, name = "Crest of Lordaeron", minLevel = 15, side = "Alliance",
 				drop = true,
 				tip = "The crest is an item pickup inside the ruins.",
 			},
@@ -236,22 +236,22 @@ Dungeons.list = {
 			},
 			{
 				id = 1491, name = "Smart Drinks", minLevel = 13,
-				start = { mapId = 1413, x = 62.50, y = 37.50, npc = "Mebok Mizzyrix" },
+				start = { mapId = 1413, x = 62.37, y = 37.62, npc = "Mebok Mizzyrix" },
 				chain = {
-					{ id = 865, name = "Raptor Horns", mapId = 1413, x = 62.50, y = 37.50, npc = "Mebok Mizzyrix", work = { mapId = 1413, x = 57.40, y = 52.00, note = "Collect raptor horns around the Raptor Grounds, then return to Mebok Mizzyrix." } },
+					{ id = 865, name = "Raptor Horns", mapId = 1413, x = 62.37, y = 37.62, npc = "Mebok Mizzyrix", work = { mapId = 1413, x = 57.40, y = 52.00, note = "Collect raptor horns around the Raptor Grounds, then return to Mebok Mizzyrix." } },
 				},
 			},
 			{
 				id = 959, name = "Trouble at the Docks", minLevel = 14,
-				start = { mapId = 1413, x = 63.00, y = 37.20, npc = "Crane Operator Bigglefuzz" },
+				start = { mapId = 1413, x = 63.09, y = 37.61, npc = "Crane Operator Bigglefuzz" },
 			},
 			{
 				id = 1486, name = "Deviate Hides", minLevel = 13,
-				start = { mapId = 1413, x = 46.00, y = 35.00, npc = "Nalpak" },
+				start = { mapId = 1413, x = 45.99, y = 35.66, npc = "Nalpak" },
 			},
 			{
 				id = 1487, name = "Deviate Eradication", minLevel = 15,
-				start = { mapId = 1413, x = 46.00, y = 35.00, npc = "Ebru" },
+				start = { mapId = 1413, x = 46.01, y = 35.74, npc = "Ebru" },
 			},
 			{
 				id = 6981, name = "The Glowing Shard", minLevel = 15,
@@ -259,15 +259,15 @@ Dungeons.list = {
 				tip = "The shard drops from Mutanus after the Naralex event.",
 			},
 			{
-				id = 914, name = "Leaders of the Fang", minLevel = 10, side = "Horde",
+				id = 914, name = "Leaders of the Fang", minLevel = 11, side = "Horde",
 				start = { mapId = 1456, x = 75.65, y = 31.61, npc = "Nara Wildmane" },
 				chain = {
-					{ id = 886, name = "The Barrens Oases", mapId = 1456, x = 78.50, y = 28.60, npc = "Hamuul Runetotem", turnin = { mapId = 1413, x = 52.20, y = 31.00, npc = "Tonga Runetotem" } },
-					{ id = 870, name = "The Forgotten Pools", mapId = 1413, x = 52.20, y = 31.00, npc = "Tonga Runetotem", work = { mapId = 1413, x = 45.00, y = 22.40, note = "Search the Forgotten Pools northwest of the Crossroads, then return to Tonga." } },
-					{ id = 877, name = "The Stagnant Oasis", mapId = 1413, x = 52.20, y = 31.00, npc = "Tonga Runetotem", work = { mapId = 1413, x = 55.60, y = 42.70, note = "Finish the Stagnant Oasis work, then return to Tonga." } },
-					{ id = 880, name = "Altered Beings", mapId = 1413, x = 52.20, y = 31.00, npc = "Tonga Runetotem", work = { mapId = 1413, x = 55.60, y = 42.70, note = "Collect the altered shells at the Stagnant Oasis, then return to Tonga." } },
-					{ id = 1489, name = "Hamuul Runetotem", mapId = 1413, x = 52.20, y = 31.00, npc = "Tonga Runetotem", turnin = { mapId = 1456, x = 78.50, y = 28.60, npc = "Hamuul Runetotem" } },
-					{ id = 1490, name = "Nara Wildmane", mapId = 1456, x = 78.50, y = 28.60, npc = "Hamuul Runetotem", turnin = { mapId = 1456, x = 75.65, y = 31.61, npc = "Nara Wildmane" } },
+					{ id = 886, name = "The Barrens Oases", mapId = 1456, x = 78.50, y = 28.60, npc = "Arch Druid Hamuul Runetotem", turnin = { mapId = 1413, x = 52.26, y = 31.93, npc = "Tonga Runetotem" } },
+					{ id = 870, name = "The Forgotten Pools", mapId = 1413, x = 52.26, y = 31.93, npc = "Tonga Runetotem", work = { mapId = 1413, x = 45.00, y = 22.40, note = "Search the Forgotten Pools northwest of the Crossroads, then return to Tonga." } },
+					{ id = 877, name = "The Stagnant Oasis", mapId = 1413, x = 52.26, y = 31.93, npc = "Tonga Runetotem", work = { mapId = 1413, x = 55.60, y = 42.70, note = "Finish the Stagnant Oasis work, then return to Tonga." } },
+					{ id = 880, name = "Altered Beings", mapId = 1413, x = 52.26, y = 31.93, npc = "Tonga Runetotem", work = { mapId = 1413, x = 55.60, y = 42.70, note = "Collect the altered shells at the Stagnant Oasis, then return to Tonga." } },
+					{ id = 1489, name = "Hamuul Runetotem", mapId = 1413, x = 52.26, y = 31.93, npc = "Tonga Runetotem", turnin = { mapId = 1456, x = 78.50, y = 28.60, npc = "Arch Druid Hamuul Runetotem" } },
+					{ id = 1490, name = "Nara Wildmane", mapId = 1456, x = 78.50, y = 28.60, npc = "Arch Druid Hamuul Runetotem", turnin = { mapId = 1456, x = 75.65, y = 31.61, npc = "Nara Wildmane" } },
 				},
 			},
 		},
@@ -298,14 +298,14 @@ Dungeons.list = {
 			},
 			{
 				id = 214, name = "Red Silk Bandanas", minLevel = 14, side = "Alliance",
-				start = { mapId = 1436, x = 56.33, y = 47.52, npc = "Scout Riell" },
+				start = { mapId = 1436, x = 56.67, y = 47.35, npc = "Scout Riell" },
 				chain = {
 					{ id = 65, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1433, x = 21.39, y = 45.35, npc = "Wiley the Black" } },
 					{ id = 132, name = "The Defias Brotherhood", mapId = 1433, x = 21.39, y = 45.35, npc = "Wiley the Black", turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
-					{ id = 135, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1453, x = 78.31, y = 70.74, npc = "Mathias Shaw" } },
-					{ id = 141, name = "The Defias Brotherhood", mapId = 1453, x = 78.31, y = 70.74, npc = "Mathias Shaw", turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
-					{ id = 142, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1436, x = 55.60, y = 47.40, npc = "Defias Traitor" } },
-					{ id = 155, name = "The Defias Brotherhood", mapId = 1436, x = 55.60, y = 47.40, npc = "Defias Traitor", work = { mapId = 1436, x = 43.00, y = 69.30, note = "Escort the Defias traitor through Moonbrook, then report to Gryan Stoutmantle." }, turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
+					{ id = 135, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1453, x = 78.31, y = 70.74, npc = "Master Mathias Shaw" } },
+					{ id = 141, name = "The Defias Brotherhood", mapId = 1453, x = 78.31, y = 70.74, npc = "Master Mathias Shaw", turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
+					{ id = 142, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
+					{ id = 155, name = "The Defias Brotherhood", mapId = 1436, x = 55.60, y = 47.40, npc = "The Defias Traitor", work = { mapId = 1436, x = 43.00, y = 69.30, note = "Escort the Defias traitor through Moonbrook, then report to Gryan Stoutmantle." }, turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
 				},
 			},
 			{
@@ -314,10 +314,10 @@ Dungeons.list = {
 				chain = {
 					{ id = 65, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1433, x = 21.39, y = 45.35, npc = "Wiley the Black" } },
 					{ id = 132, name = "The Defias Brotherhood", mapId = 1433, x = 21.39, y = 45.35, npc = "Wiley the Black", turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
-					{ id = 135, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1453, x = 78.31, y = 70.74, npc = "Mathias Shaw" } },
-					{ id = 141, name = "The Defias Brotherhood", mapId = 1453, x = 78.31, y = 70.74, npc = "Mathias Shaw", turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
-					{ id = 142, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1436, x = 55.60, y = 47.40, npc = "Defias Traitor" } },
-					{ id = 155, name = "The Defias Brotherhood", mapId = 1436, x = 55.60, y = 47.40, npc = "Defias Traitor", work = { mapId = 1436, x = 43.00, y = 69.30, note = "Escort the Defias traitor through Moonbrook, then report to Gryan Stoutmantle." }, turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
+					{ id = 135, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1453, x = 78.31, y = 70.74, npc = "Master Mathias Shaw" } },
+					{ id = 141, name = "The Defias Brotherhood", mapId = 1453, x = 78.31, y = 70.74, npc = "Master Mathias Shaw", turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
+					{ id = 142, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
+					{ id = 155, name = "The Defias Brotherhood", mapId = 1436, x = 55.60, y = 47.40, npc = "The Defias Traitor", work = { mapId = 1436, x = 43.00, y = 69.30, note = "Escort the Defias traitor through Moonbrook, then report to Gryan Stoutmantle." }, turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
 				},
 			},
 			{
@@ -364,7 +364,7 @@ Dungeons.list = {
 			},
 			{
 				id = 1740, name = "The Orb of Soran'ruk", minLevel = 20, class = "warlock",
-				start = { mapId = 1413, x = 49.00, y = 57.00, npc = "Doan Karhan" },
+				start = { mapId = 1413, x = 49.31, y = 57.21, npc = "Doan Karhan" },
 			},
 			{
 				id = 1654, name = "The Test of Righteousness", minLevel = 20, side = "Alliance", class = "paladin",
@@ -430,7 +430,7 @@ Dungeons.list = {
 			},
 			{
 				id = 1740, name = "The Orb of Soran'ruk", minLevel = 20, class = "warlock",
-				start = { mapId = 1413, x = 49.00, y = 57.00, npc = "Doan Karhan" },
+				start = { mapId = 1413, x = 49.31, y = 57.21, npc = "Doan Karhan" },
 			},
 		},
 	},
@@ -541,7 +541,7 @@ Dungeons.notes = {
 	[95195] = { about = "The bloodied insignia drops from undead inside the Ruins of Lordaeron." },
 	[92415] = { about = "The keepsake sits near Rath'mael inside the ruins. Loot it, then turn the quest in." },
 	[962] = { about = "Apothecary Zamah in Thunder Bluff wants serpentbloom from the Wailing Caverns." },
-	[1491] = { about = "Mebok Mizzyrix at the Crossroads wants deviate hides brewed after the Raptor Horns work." },
+	[1491] = { about = "Mebok Mizzyrix in Ratchet wants six Wailing Essences from the ectoplasms. Raptor Horns comes first." },
 	[959] = { about = "Crane Operator Bigglefuzz at Ratchet wants the Venture Co. trouble in the Wailing Caverns stopped." },
 	[1486] = { about = "Nalpak at the cavern mouth wants deviate hides from the mutated beasts inside." },
 	[1487] = { about = "Ebru at the cavern mouth wants the deviate leaders inside Wailing Caverns killed." },

@@ -29,7 +29,7 @@ goto 1454 75.00 34.20
 step
 only Horde
 note Fly to Camp Mojache. The flight master stands on the north side of camp.
-tip Bind at Innkeeper Greul. Bronk repairs in the camp.
+tip Bind at Innkeeper Greul. Cawind Trueaim repairs in the camp.
 fly 1444 75.40 44.30
 goto 1444 74.80 45.10
 
@@ -98,7 +98,7 @@ step
 only Horde
 note Kill Woodpaw gnolls in the hills southwest of Mojache for ten manes.
 kill 2862
-goto 1444 72.20 49.90
+goto 1444 72.40 56.80
 
 step
 only Horde

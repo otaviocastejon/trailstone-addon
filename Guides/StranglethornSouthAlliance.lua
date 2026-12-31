@@ -402,7 +402,7 @@ step
 only Alliance
 note Mine Lesser Bloodstone Ore in Drywhisker Gorge in Arathi, or buy it from a miner.
 collect 627
-goto 1417 77.00 36.40
+goto 1417 84.60 31.30
 
 step
 only Alliance
@@ -482,13 +482,13 @@ only Alliance
 note Kill Elder Mistvale Gorillas north of Booty Bay for the gorilla fangs Unbagwa wants.
 collect 348
 carry 2799 10
-goto 1434 32.00 67.00
+goto 1434 34.60 65.40
 
 step
 only Alliance
 note Kill Elder Mistvale Gorillas and loot 5 Mistvale Giblets.
 collect 606
-goto 1434 32.00 67.00
+goto 1434 34.60 65.40
 
 step
 only Alliance

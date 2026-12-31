@@ -277,6 +277,10 @@ function ns:GetNeeds()
 	if class then
 		add(class)
 	end
+	local weapon = calm and self.Weapons:Need()
+	if weapon then
+		add(weapon)
+	end
 	local recipe = calm and self.Recipes:Need()
 	if recipe then
 		add(recipe)
@@ -354,6 +358,7 @@ local ACTIONS = {
 	nearby = function(step) ns.Nearby:Go(step) end,
 	flight = function(id) ns.Flights:Go(id) end,
 	recipe = function(seller) ns.Recipes:Go(seller) end,
+	weapon = function(master) ns.Weapons:Go(master) end,
 	routes = function() ns.Crossroads:Open() end,
 	classQuest = function(id) ns.ClassQuests:Go(id) end,
 	professions = function() ns.Viewer:Open("professions") end,

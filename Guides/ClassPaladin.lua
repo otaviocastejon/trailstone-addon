@@ -352,7 +352,7 @@ goto 1420 86.73 47.72
 
 step
 only Undead Horde Paladin
-note Take the attack plans from the Scarlet Crusaders around the vale.
+note Take the attack plans from the Scarlet zealots around the vale.
 collect 94440
 goto 1420 86.73 47.72
 

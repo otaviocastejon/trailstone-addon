@@ -21,7 +21,7 @@ next ungoro
 step
 only Horde
 note Fly to Valormok. The flight master stands in the Horde camp.
-tip Bind at Kurll. Gruul Darkblade repairs in camp.
+tip Gruul Darkblade repairs in camp and Kurll sells food. There is no inn here.
 fly 1447 22.00 49.70
 goto 1447 22.50 51.50
 

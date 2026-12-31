@@ -293,13 +293,13 @@ step
 only NightElf
 note Kill Ferocitas the Dream Eater and recover the necklace and Tallonkai's jewel.
 kill 2459
-goto 1438 67.20 46.80
+goto 1438 69.37 53.41
 
 step
 only NightElf
 note Hunt Gnarlpine Mystics if Ferocitas's work still asks for them.
 collect 2459
-goto 1438 67.20 46.80
+goto 1438 68.60 52.20
 
 step
 only NightElf
@@ -354,8 +354,8 @@ goto 1438 55.57 56.95
 step
 only NightElf
 note Take the next Crown of the Earth from Corithras Moonrage if he offers the Amethyst Phial.
-optional
-accept 934
+after 933
+accept 7383
 goto 1438 56.14 61.71
 
 step
@@ -404,11 +404,48 @@ goto 1438 38.30 34.50
 
 step
 only NightElf
-note Take Teldrassil from Sentinel Arynia Cloudsbreak.
-optional
+note Take Darkness in the Glade from Sentinel Arynia Cloudsbreak.
 opens 6
-accept 940
+after 937
+accept 98392
 goto 1438 38.30 34.50
+
+step
+only NightElf
+note Kill the three harpy leaders Hatescreech, Gaedress, and Arysa west of the glade, and loot their amulets.
+collect 98392
+goto 1438 35.05 39.29 Hatescreech's Amulet
+also 1438 33.18 36.13 Windmistress Gaedress' Amulet
+also 1438 34.22 27.94 Witchmother Arysa's Amulet
+each
+
+step
+only NightElf
+note Return the amulets to Sentinel Arynia Cloudsbreak.
+turnin 98392
+goto 1438 38.30 34.50
+
+step
+only NightElf
+note Take The Oracle Tree from Sentinel Arynia Cloudsbreak.
+opens 6
+after 98392
+accept 98398
+goto 1438 38.30 34.50
+
+step
+only NightElf
+note Read the bark at the foot of the Oracle Tree.
+turnin 98398
+goto 1438 36.97 34.04
+
+step
+only NightElf
+note Take Teldrassil from the Oracle Tree bark.
+opens 6
+after 98398
+accept 940
+goto 1438 36.97 34.04
 
 step
 only NightElf
@@ -439,19 +476,19 @@ goto 1457 34.80 9.30
 step
 only NightElf
 note Fill the Amethyst Phial at the Temple of the Moon fountain in Darnassus.
-collect 934
+collect 7383
 goto 1457 39.20 85.60
 
 step
 only NightElf
 note Return the Amethyst Phial to Corithras Moonrage.
-turnin 934
+turnin 7383
 goto 1438 56.14 61.71
 
 step
 only NightElf
 note Take the Filled Vessel from Corithras Moonrage if he offers the last Crown of the Earth.
-optional
+after 7383
 accept 935
 goto 1438 56.14 61.71
 

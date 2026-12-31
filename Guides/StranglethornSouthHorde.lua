@@ -156,13 +156,13 @@ only Horde
 note Kill Elder Mistvale Gorillas north of Booty Bay for the gorilla fangs Unbagwa wants.
 collect 348
 carry 2799 10
-goto 1434 32.00 67.00
+goto 1434 34.60 65.40
 
 step
 only Horde
 note Kill Elder Mistvale Gorillas and loot 5 Mistvale Giblets.
 collect 606
-goto 1434 32.00 67.00
+goto 1434 34.60 65.40
 
 step
 only Horde

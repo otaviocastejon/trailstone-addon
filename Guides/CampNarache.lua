@@ -201,7 +201,7 @@ step
 only Tauren
 note Kill Chief Sharptusk Thornmantle in the large hut and take his head.
 collect 3376
-goto 1412 58.20 81.40
+goto 1412 61.00 78.00
 
 step
 only Tauren

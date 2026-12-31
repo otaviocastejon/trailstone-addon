@@ -84,21 +84,21 @@ goto 1434 35.70 10.80
 
 step
 only Horde
-note Young Stranglethorn Tigers hunt the jungle west of the camp.
+note Young Stranglethorn Tigers hunt the jungle just west of the camp.
 kill 185
-goto 1434 32.40 15.20
+goto 1434 33.60 11.00
 
 step
 only Horde
-note Young Panthers share the same western paths.
+note Young Panthers hunt the jungle east of the camp.
 kill 190
-goto 1434 32.40 15.20
+goto 1434 42.30 13.20
 
 step
 only Horde
-note Stranglethorn Raptors hunt the clearings around the camp.
+note Stranglethorn Raptors hunt the clearings well west of the camp.
 kill 194
-goto 1434 32.40 15.20
+goto 1434 26.60 16.00
 
 step
 only Horde
@@ -143,7 +143,7 @@ step
 only Horde
 note Ordinary Stranglethorn Tigers hunt east of the camp.
 kill 186
-goto 1434 38.80 18.40
+goto 1434 46.60 16.00
 
 step
 only Horde

@@ -457,7 +457,7 @@ goto 1440 49.50 67.10
 
 step
 only NightElf
-note Kill Warsong grunts and scouts east of Fallen Sky Lake for jagged swords and curved daggers.
+note Kill Horde grunts and scouts east of Fallen Sky Lake for jagged swords and curved daggers.
 collect 86757
 goto 1440 87.60 59.70
 

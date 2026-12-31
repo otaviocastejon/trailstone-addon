@@ -73,7 +73,7 @@ local GATHER_GUIDE = {
 		{ min = 250, max = 300, nodes = "Golden Sansam, Dreamfoil, Mountain Silversage, Plaguebloom, Icecap", alliance = "Un'Goro Crater, Winterspring, Eastern Plaguelands, Silithus", horde = "Un'Goro Crater, Winterspring, Eastern Plaguelands, Silithus", note = "Icecap is a Winterspring herb. Finish the last points on the high maps." },
 	},
 	Mining = {
-		{ min = 1, max = 65, nodes = "Copper Vein", alliance = "Elwynn Forest, Dun Morogh, Teldrassil", horde = "Tirisfal Glades, Durotar, Mulgore", note = "Copper is enough until Tin opens at 65. A mining pick is required." },
+		{ min = 1, max = 65, nodes = "Copper Vein", alliance = "Elwynn Forest, Dun Morogh, Loch Modan", horde = "Tirisfal Glades, Durotar, Mulgore", note = "Copper is enough until Tin opens at 65. A mining pick is required." },
 		{ min = 65, max = 125, nodes = "Tin Vein, Silver Vein", alliance = "Westfall, Loch Modan, Darkshore, Redridge Mountains", horde = "Silverpine Forest, The Barrens, Stonetalon Mountains", note = "Silver needs 75. Keep circling the mid starter maps until Iron opens." },
 		{ min = 125, max = 175, nodes = "Iron Deposit, Gold Vein", alliance = "Wetlands, Arathi Highlands, Stranglethorn Vale", horde = "Thousand Needles, Desolace, Stranglethorn Vale, Arathi Highlands", note = "Tin stops helping around 165. Chase Iron and Gold from here." },
 		{ min = 175, max = 245, nodes = "Mithril Deposit, Truesilver Deposit, Dark Iron Deposit", alliance = "Tanaris, The Hinterlands, Badlands, Searing Gorge", horde = "Tanaris, Azshara, The Hinterlands, Badlands", note = "Mithril starts at 175. Dark Iron opens at 230 if you can reach those deposits." },
@@ -294,6 +294,20 @@ function Professions:RankNeed(skill, level)
 	return nil
 end
 
+local RANKS = { Journeyman = 2, Expert = 3, Artisan = 4 }
+
+-- The rank to look a trainer up for: the one that opens next, or the one in hand for its recipes.
+function Professions:NextRank(name)
+	local list = self:List()
+	for i = 1, #list do
+		if list[i].name == name then
+			local due = self:RankNeed(list[i])
+			return due and RANKS[due] or math.max(1, math.min(4, math.ceil((list[i].maxRank or 75) / 75)))
+		end
+	end
+	return 1
+end
+
 -- "Tailoring is ready for Journeyman", with the price when a trainer teaches it.
 function Professions:ReadyText(skill, level)
 	local rankName, cost = self:RankNeed(skill, level)
@@ -333,7 +347,7 @@ function Professions:NoteTrainerWindow()
 	local kind = "class"
 	if teaches == 2 or (teaches == nil and errand) then
 		kind = errand and "profession" or "other"
-	elseif teaches and teaches ~= 0 then
+	elseif (teaches and teaches ~= 0) or (ns.nav and ns.nav.kind == "weapon") then
 		kind = "other"
 	end
 	ns.liveTrainKind = kind

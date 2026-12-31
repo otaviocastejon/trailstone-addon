@@ -21,6 +21,19 @@ check("a trainer teaches Journeyman Cooking", select(2, P:RankNeed(skill("Cookin
 check("no price for a rank from a book", P:ReadyText(skill("Cooking", 130, 150)) == "Cooking is ready for Expert.", P:ReadyText(skill("Cooking", 130, 150)))
 check("nor for one from a quest", P:ReadyText(skill("First Aid", 210, 225)) == "First Aid is ready for Artisan.")
 check("nothing to say in between", P:ReadyText(skill("Tailoring", 90, 150)) == nil)
+local Trainers = ns.Trainers
+local function reach(rank, max, wanted)
+	P.List = function() return { skill("Tailoring", rank, max) } end
+	local who = Trainers:FindNearest("profession", "Tailoring")
+	return who and wanted <= (who.teaches or 4) and wanted >= (who.from or 1), who and who.name
+end
+check("a beginner is sent to anybody", reach(20, 75, 1))
+check("for Journeyman, to one who teaches it", reach(60, 75, 2))
+check("for Expert, higher still", reach(130, 150, 3))
+check("for Artisan, to a master", reach(210, 225, 4))
+P.List = function() return {} end
+check("nobody learned yet: the first rank", P:NextRank("Tailoring") == 1)
+check("nobody teaches Artisan Cooking, still a name", Trainers:FindNearest("profession", "Cooking") ~= nil)
 P.List = function() return { skill("Tailoring", 60, 75), skill("Cooking", 130, 150) } end
 P.Scan, P.SortedList = P.List, P.List
 P.PrimaryCount = function() return 1 end

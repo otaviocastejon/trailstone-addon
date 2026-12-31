@@ -306,13 +306,13 @@ goto 2482 48.30 85.70
 step
 note Find Felflick, the demon held in the ash camp.
 turnin 95320
-goto 2482 48.60 73.50
+goto 2482 49.27 77.13
 
 step
 note Take Taste of Ash from Felflick.
 accept 95318
 after 95320
-goto 2482 48.60 73.50
+goto 2482 49.27 77.13
 
 step
 note Thin out the Ashen Acolytes around the camp.
@@ -327,13 +327,13 @@ goto 2482 46.70 71.20
 step
 note Report to Felflick.
 turnin 95318
-goto 2482 48.60 73.50
+goto 2482 49.27 77.13
 
 step
 note Take Crystalline Collection from Felflick.
 accept 95319
 after 95318
-goto 2482 48.60 73.50
+goto 2482 49.27 77.13
 
 step
 note Bring the notes to the crow.
@@ -394,19 +394,19 @@ goto 2482 46.70 71.20
 step
 note Bring the crystals to Felflick.
 turnin 95319
-goto 2482 48.60 73.50
+goto 2482 49.27 77.13
 
 step
 note Take The Hydra's Head from Felflick.
 accept 95378
 after 95319
-goto 2482 48.60 73.50
+goto 2482 49.27 77.13
 
 step
 note Take A Revenge So Sweet from Felflick.
 accept 95379
 after 95319
-goto 2482 48.60 73.50
+goto 2482 49.27 77.13
 
 step
 note Kill Brashann Grimdark and take his soulstone.
@@ -424,18 +424,18 @@ also 2482 41.20 73.90 Bones of Frezzlie Popwhiz
 step
 note Tell Felflick that Brashann is dead.
 turnin 95379
-goto 2482 48.60 73.50
+goto 2482 49.27 77.13
 
 step
 note Show Felflick the bones.
 turnin 95378
-goto 2482 48.60 73.50
+goto 2482 49.27 77.13
 
 step
 note Take A Fitting End from Felflick.
 accept 96435
 after 95378
-goto 2482 48.60 73.50
+goto 2482 49.27 77.13
 
 step
 note Throw the bones on the pile by the slime pools.
@@ -467,18 +467,18 @@ goto 2482 36.70 78.30
 step
 note Report the slime to Felflick.
 turnin 96255
-goto 2482 48.60 73.50
+goto 2482 49.27 77.13
 
 step
 note Take A Revenge Now Bitter from Felflick.
 accept 96322
 after 96255 95379
-goto 2482 48.60 73.50
+goto 2482 49.27 77.13
 
 step
 note Speak with Felflick and hear what he has to say.
 quest 96322
-goto 2482 48.60 73.50
+goto 2482 49.27 77.13
 
 step
 note Tell the crow how it ended.
@@ -1266,7 +1266,7 @@ step
 note Take Windswept Wards from Thobon Sapclaw.
 after 91697
 accept 93827
-goto 2482 18.52 78.60
+goto 2482 20.52 78.81
 
 step
 note Gather moonveil moss in the woods to the east.
@@ -1382,7 +1382,7 @@ goto 2482 21.77 78.98
 step
 note Bring the amulets to Thobon.
 turnin 93827
-goto 2482 18.52 78.60
+goto 2482 20.52 78.81
 
 step
 only Alliance
@@ -1832,12 +1832,6 @@ accept 93407
 goto 2482 68.80 50.60
 
 step
-note Take Blackthorne Blackout from Rhylin Stonethorn.
-group
-accept 93422
-goto 2482 70.70 51.30
-
-step
 note Take Twisted Tools from Toron Rockhoof.
 opens 56
 accept 92533
@@ -1877,11 +1871,6 @@ goto 2482 72.90 30.80 Kris
 also 2482 72.70 29.70 Staff
 
 step
-note Stop the elite courier and take her message.
-collect 93422
-goto 2482 77.60 32.20
-
-step
 only Alliance
 note Look for the Blackthorne reinforcements at the entrance to the summit, east of the tree.
 quest 96494
@@ -1915,11 +1904,6 @@ opens 57
 accept 93547
 after 93407
 goto 2482 68.80 50.60
-
-step
-note Give Rhylin the courier's message.
-turnin 93422
-goto 2482 70.70 51.30
 
 step
 note Plant thorns by the inn, the storage tower, and the trees in camp.
@@ -1981,6 +1965,13 @@ step
 note Tell Tiala the stones are awake.
 turnin 93127
 goto 2482 68.80 50.60
+
+step
+note Take Blackthorne Blackout from Rhylin Stonethorn.
+group
+after 92533 93127
+accept 93422
+goto 2482 70.70 51.30
 
 step
 note Return to Thisalee.
@@ -2110,6 +2101,11 @@ kill 92169
 goto 2482 72.90 30.80
 
 step
+note Stop the elite courier and take her message.
+collect 93422
+goto 2482 77.60 32.20
+
+step
 note Kill a Nightsaber Guardian, then bait Ghansurok on the northern ridge.
 kill 93444
 goto 2482 74.60 32.60 Guardian
@@ -2119,6 +2115,11 @@ step
 note Return the heart to Fayran.
 turnin 93444
 goto 2482 68.60 44.10
+
+step
+note Give Rhylin the courier's message.
+turnin 93422
+goto 2482 70.70 51.30
 
 step
 note Take Power Wash from Marn.

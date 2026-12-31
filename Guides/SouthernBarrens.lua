@@ -261,7 +261,10 @@ step
 only Horde
 note Collect Nak's, Kuz's, and Lok's skulls from the southern Bristleback leaders.
 collect 879
-goto 1413 43.80 80.40
+goto 1413 45.10 80.10 Kuz's Skull
+also 1413 43.80 83.30 Nak's Skull
+also 1413 40.10 80.50 Lok's Skull
+each
 
 step
 only Horde
@@ -313,7 +316,7 @@ step
 only Horde
 note Take the Tear of the Moons from General Twinbraid's strongbox in Bael Modan.
 collect 857
-goto 1413 48.90 86.30
+goto 1413 49.13 84.25
 
 step
 only Horde

@@ -260,7 +260,7 @@ step
 only Horde
 note Kill Ice Thistle yetis southeast of Everlook for ten Thick Yeti Furs.
 collect 3783
-goto 1452 60.30 36.80
+goto 1452 67.00 44.20
 
 step
 only Horde
@@ -500,7 +500,7 @@ step
 only Horde
 note Kill Winterspring owls and screechers for five Winterspring Owl Feathers.
 collect 92859
-goto 1452 63.00 59.40 Winterspring Owl Feather
+goto 1452 60.40 61.10 Winterspring Owl Feather
 
 step
 only Horde

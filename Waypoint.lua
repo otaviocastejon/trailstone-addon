@@ -33,7 +33,7 @@ local ACTION_SIGN = {
 }
 local SERVICE_SIGN = {
 	repair = "repair", corpse = "corpse", spirit = "spirit", vendor = "vendor", inn = "hearth", flight = "fly",
-	food = "food", ammo = "ammo", class = "trainer", profession = "trainer", recipe = "vendor",
+	food = "food", ammo = "ammo", class = "trainer", weapon = "trainer", profession = "trainer", recipe = "vendor",
 }
 
 local outdoorRadius = {

@@ -19,7 +19,7 @@ local extra = {
 		place = "Teldrassil, west of Dolanaar",
 		quests = {
 			{
-				id = 483, name = "The Relics of Wakening", minLevel = 9, side = "Alliance",
+				id = 483, name = "The Relics of Wakening", minLevel = 4, side = "Alliance",
 				start = { mapId = 1438, x = 55.90, y = 57.30, npc = "Athridas Bearmantle" },
 				chain = {
 					{ id = 475, name = "A Troubling Breeze", mapId = 1438, x = 55.90, y = 57.30, npc = "Athridas Bearmantle", turnin = { mapId = 1438, x = 66.30, y = 58.50, npc = "Gaerolas Talvethren" } },
@@ -27,17 +27,17 @@ local extra = {
 				},
 			},
 			{
-				id = 2541, name = "The Sleeping Druid", minLevel = 8, side = "Alliance",
+				id = 2541, name = "The Sleeping Druid", minLevel = 3, side = "Alliance",
 				inside = true,
 				tip = "Oben Rageclaw waits inside Ban'ethil Barrow Den.",
 			},
 			{
-				id = 2561, name = "Druid of the Claw", minLevel = 10, side = "Alliance",
+				id = 2561, name = "Druid of the Claw", minLevel = 3, side = "Alliance",
 				inside = true,
 				tip = "This opens after The Sleeping Druid, still inside the den.",
 			},
 			{
-				id = 99053, name = "Escaping Ban'ethil", minLevel = 10, side = "Alliance",
+				id = 99053, name = "Escaping Ban'ethil", minLevel = 4, side = "Alliance",
 				inside = true,
 				tip = "Sentinel Lynessa Duskblossom waits on the lower floor of the den.",
 			},
@@ -94,7 +94,7 @@ local extra = {
 				id = 95682, name = "Open the Maw", minLevel = 24, side = "Horde",
 				start = { mapId = 1437, x = 51.40, y = 59.20, npc = "Deathstalker Agent" },
 				chain = {
-					{ id = 95663, name = "Dragonmaw Rumors", mapId = 1417, x = 74.00, y = 36.00, npc = "Zaruk", turnin = { mapId = 1437, x = 51.40, y = 59.20, npc = "Deathstalker Agent" } },
+					{ id = 95663, name = "Dragonmaw Rumors", mapId = 1417, x = 74.54, y = 35.64, npc = "Zaruk", turnin = { mapId = 1437, x = 51.40, y = 59.20, npc = "Deathstalker Agent" } },
 				},
 			},
 			{
@@ -132,8 +132,8 @@ local extra = {
 				id = 96984, name = "Heart of Disruption", minLevel = 24, side = "Horde",
 				start = { mapId = 1421, x = 68.50, y = 45.20, npc = "Image of Archmage Modera" },
 				chain = {
-					{ id = 544, name = "Prison Break In", mapId = 1424, x = 62.00, y = 21.00, npc = "Magus Wordeen Voidglare", work = { mapId = 1416, x = 20.00, y = 85.00, note = "Recover the bloodstone pieces at Lordamere Internment Camp, then return to Tarren Mill." } },
-					{ id = 92434, name = "Blood in the Streets", mapId = 1424, x = 62.00, y = 21.00, npc = "Magus Wordeen Voidglare", turnin = { mapId = 1421, x = 68.50, y = 45.20, npc = "Image of Archmage Modera" } },
+					{ id = 544, name = "Prison Break In", mapId = 1424, x = 61.60, y = 20.85, npc = "Magus Wordeen Voidglare", work = { mapId = 1416, x = 20.00, y = 85.00, note = "Recover the bloodstone pieces at Lordamere Internment Camp, then return to Tarren Mill." } },
+					{ id = 92434, name = "Blood in the Streets", mapId = 1424, x = 61.60, y = 20.85, npc = "Magus Wordeen Voidglare", turnin = { mapId = 1421, x = 68.50, y = 45.20, npc = "Image of Archmage Modera" } },
 				},
 			},
 			{
@@ -189,7 +189,7 @@ local extra = {
 			},
 			{
 				id = 1053, name = "In the Name of the Light", minLevel = 34, side = "Alliance",
-				start = { mapId = 1424, x = 51.00, y = 58.00, npc = "Raleigh the Devout" },
+				start = { mapId = 1424, x = 51.47, y = 58.35, npc = "Raleigh the Devout" },
 			},
 		},
 	},
@@ -226,13 +226,13 @@ local extra = {
 			},
 			{
 				id = 2926, name = "Gnogaine", minLevel = 20, side = "Alliance",
-				start = { mapId = 1426, x = 45.00, y = 49.00, npc = "Ozzie Togglevolt" },
+				start = { mapId = 1426, x = 45.89, y = 49.39, npc = "Ozzie Togglevolt" },
 			},
 			{
 				id = 2962, name = "The Only Cure is More Green Glow", minLevel = 20, side = "Alliance",
-				start = { mapId = 1426, x = 45.00, y = 49.00, npc = "Ozzie Togglevolt" },
+				start = { mapId = 1426, x = 45.89, y = 49.39, npc = "Ozzie Togglevolt" },
 				chain = {
-					{ id = 2926, name = "Gnogaine", mapId = 1426, x = 45.00, y = 49.00, npc = "Ozzie Togglevolt" },
+					{ id = 2926, name = "Gnogaine", mapId = 1426, x = 45.89, y = 49.39, npc = "Ozzie Togglevolt" },
 				},
 			},
 			{
@@ -241,10 +241,10 @@ local extra = {
 			},
 			{
 				id = 2843, name = "Gnomer-gooooone!", minLevel = 20, side = "Horde",
-				start = { mapId = 1434, x = 27.00, y = 77.00, npc = "Scooty" },
+				start = { mapId = 1434, x = 27.60, y = 77.48, npc = "Scooty" },
 				chain = {
 					{ id = 2841, name = "Rig Wars", mapId = 1454, x = 76.00, y = 25.00, npc = "Nogg" },
-					{ id = 2842, name = "Chief Engineer Scooty", mapId = 1454, x = 76.00, y = 25.00, npc = "Sovik", turnin = { mapId = 1434, x = 27.00, y = 77.00, npc = "Scooty" } },
+					{ id = 2842, name = "Chief Engineer Scooty", mapId = 1454, x = 76.00, y = 25.00, npc = "Sovik", turnin = { mapId = 1434, x = 27.60, y = 77.48, npc = "Scooty" } },
 				},
 			},
 			{
@@ -253,7 +253,7 @@ local extra = {
 				tip = "The Sparklematic 5200 inside Gnomeregan takes a grime-encrusted object.",
 			},
 			{
-				id = 2904, name = "A Fine Mess", minLevel = 20,
+				id = 2904, name = "A Fine Mess", minLevel = 24,
 				inside = true,
 				tip = "Kernobee waits in the room to the right of the Clean Room.",
 			},
@@ -280,7 +280,7 @@ local extra = {
 				start = { mapId = 1456, x = 34.40, y = 46.87, npc = "Sage Truthseeker" },
 			},
 			{
-				id = 1160, name = "Test of Lore", minLevel = 26, side = "Horde",
+				id = 1160, name = "Test of Lore", minLevel = 25, side = "Horde",
 				start = { mapId = 1458, x = 57.80, y = 65.40, npc = "Parqual Fintallas" },
 			},
 			{
@@ -292,13 +292,8 @@ local extra = {
 				start = { mapId = 1416, x = 9.70, y = 62.20, npc = "Magus Olvek" },
 			},
 			{
-				id = 96257, name = "A Good Trade", minLevel = 30, side = "Horde",
-				inside = true,
-				tip = "This Horde library trade starts inside the Scarlet Monastery. The Lost Magic of the Runemasters sits with Doan.",
-			},
-			{
 				id = 1951, name = "Rituals of Power", minLevel = 30, class = "mage",
-				start = { mapId = 1441, x = 78.00, y = 75.00, npc = "Magus Tirth" },
+				start = { mapId = 1441, x = 78.29, y = 75.70, npc = "Magus Tirth" },
 			},
 			{
 				id = 1048, name = "Into The Scarlet Monastery", minLevel = 33, side = "Horde",
@@ -306,7 +301,7 @@ local extra = {
 			},
 			{
 				id = 1053, name = "In the Name of the Light", minLevel = 34, side = "Alliance",
-				start = { mapId = 1424, x = 51.00, y = 58.00, npc = "Raleigh the Devout" },
+				start = { mapId = 1424, x = 51.47, y = 58.35, npc = "Raleigh the Devout" },
 			},
 		},
 	},
@@ -323,10 +318,10 @@ local extra = {
 		quests = {
 			{
 				id = 1221, name = "Blueleaf Tubers", minLevel = 20,
-				start = { mapId = 1413, x = 62.00, y = 37.00, npc = "Mebok Mizzyrix" },
+				start = { mapId = 1413, x = 62.37, y = 37.62, npc = "Mebok Mizzyrix" },
 			},
 			{
-				id = 1144, name = "Willix the Importer", minLevel = 22,
+				id = 1144, name = "Willix the Importer", minLevel = 23,
 				inside = true,
 				tip = "Willix the Importer waits in a tent near the last boss.",
 			},
@@ -378,7 +373,7 @@ local extra = {
 			},
 			{
 				id = 1053, name = "In the Name of the Light", minLevel = 34, side = "Alliance",
-				start = { mapId = 1424, x = 51.00, y = 58.00, npc = "Raleigh the Devout" },
+				start = { mapId = 1424, x = 51.47, y = 58.35, npc = "Raleigh the Devout" },
 			},
 		},
 	},
@@ -448,7 +443,7 @@ local extra = {
 			},
 			{
 				id = 1053, name = "In the Name of the Light", minLevel = 34, side = "Alliance",
-				start = { mapId = 1424, x = 51.00, y = 58.00, npc = "Raleigh the Devout" },
+				start = { mapId = 1424, x = 51.47, y = 58.35, npc = "Raleigh the Devout" },
 			},
 		},
 	},
@@ -540,7 +535,7 @@ local extra = {
 			},
 			{
 				id = 3636, name = "Bring the Light", minLevel = 39, side = "Alliance",
-				start = { mapId = 1453, x = 51.00, y = 46.00, npc = "Archbishop Benedictus" },
+				start = { mapId = 1453, x = 50.31, y = 45.47, npc = "Archbishop Benedictus" },
 			},
 			{
 				id = 96773, name = "The Coldbringer's Eye", minLevel = 34, side = "Alliance",
@@ -580,7 +575,7 @@ local extra = {
 			},
 			{
 				id = 709, name = "Solution to Doom", minLevel = 30,
-				start = { mapId = 1418, x = 51.00, y = 76.00, npc = "Theldurin the Lost" },
+				start = { mapId = 1418, x = 51.22, y = 76.78, npc = "Theldurin the Lost" },
 			},
 			{
 				id = 2398, name = "The Lost Dwarves", minLevel = 35, side = "Alliance",
@@ -600,7 +595,7 @@ local extra = {
 				start = { mapId = 1455, x = 74.00, y = 9.00, npc = "Krom Stoutarm" },
 			},
 			{
-				id = 1139, name = "The Lost Tablets of Will", minLevel = 30, side = "Alliance",
+				id = 1139, name = "The Lost Tablets of Will", minLevel = 35, side = "Alliance",
 				start = { mapId = 1455, x = 77.00, y = 9.00, npc = "Advisor Belgrum" },
 				chain = {
 					{ id = 720, name = "A Sign of Hope", mapId = 1418, x = 53.00, y = 34.00, npc = "Crumpled Map", drop = true, turnin = { mapId = 1418, x = 53.40, y = 43.40, npc = "Prospector Ryedol" }, work = { mapId = 1418, x = 53.00, y = 34.00, note = "Loot the crumpled map in the Badlands, then take it to Prospector Ryedol." } },
@@ -614,7 +609,7 @@ local extra = {
 				start = { mapId = 1432, x = 65.93, y = 65.62, npc = "Prospector Ironband" },
 			},
 			{
-				id = 17, name = "Uldaman Reagent Run", minLevel = 36, side = "Alliance",
+				id = 17, name = "Uldaman Reagent Run", minLevel = 38, side = "Alliance",
 				start = { mapId = 1432, x = 37.00, y = 49.00, npc = "Ghak Healtouch" },
 			},
 			{
@@ -623,7 +618,7 @@ local extra = {
 			},
 			{
 				id = 2202, name = "Uldaman Reagent Run", minLevel = 36, side = "Horde",
-				start = { mapId = 1418, x = 3.00, y = 46.00, npc = "Jarkal Mossmeld" },
+				start = { mapId = 1418, x = 2.42, y = 46.06, npc = "Jarkal Mossmeld" },
 			},
 			{
 				id = 2283, name = "Necklace Recovery", minLevel = 37, side = "Horde",
@@ -655,15 +650,15 @@ local extra = {
 		quests = {
 			{
 				id = 2768, name = "Divino-matic Rod", minLevel = 40,
-				start = { mapId = 1446, x = 52.00, y = 28.00, npc = "Chief Engineer Bilgewhizzle" },
+				start = { mapId = 1446, x = 52.46, y = 28.51, npc = "Chief Engineer Bilgewhizzle" },
 			},
 			{
 				id = 2865, name = "Scarab Shells", minLevel = 40,
-				start = { mapId = 1446, x = 51.00, y = 26.00, npc = "Tran'rek" },
+				start = { mapId = 1446, x = 51.57, y = 26.76, npc = "Tran'rek" },
 			},
 			{
 				id = 3042, name = "Troll Temper", minLevel = 40,
-				start = { mapId = 1446, x = 51.00, y = 28.00, npc = "Trenton Lighthammer" },
+				start = { mapId = 1446, x = 51.41, y = 28.75, npc = "Trenton Lighthammer" },
 			},
 			{
 				id = 2846, name = "Tiara of the Deep", minLevel = 40,
@@ -675,11 +670,11 @@ local extra = {
 			},
 			{
 				id = 3527, name = "The Prophecy of Mosh'aru", minLevel = 40,
-				start = { mapId = 1446, x = 67.00, y = 22.00, npc = "Yeh'kinya" },
+				start = { mapId = 1446, x = 66.99, y = 22.36, npc = "Yeh'kinya" },
 			},
 			{
 				id = 2936, name = "The Spider God", minLevel = 40, side = "Horde",
-				start = { mapId = 1411, x = 56.00, y = 74.00, npc = "Master Gadrin" },
+				start = { mapId = 1411, x = 55.95, y = 74.72, npc = "Master Gadrin" },
 			},
 			{
 				id = 96775, name = "Zum'rah's Head", minLevel = 42, side = "Horde",
@@ -708,7 +703,7 @@ local extra = {
 		quests = {
 			{
 				id = 7028, name = "Twisted Evils", minLevel = 41,
-				start = { mapId = 1443, x = 62.00, y = 39.00, npc = "Willow" },
+				start = { mapId = 1443, x = 62.20, y = 39.63, npc = "Willow" },
 			},
 			{
 				id = 7067, name = "The Pariah's Instructions", minLevel = 39,
@@ -729,7 +724,7 @@ local extra = {
 			},
 			{
 				id = 7029, name = "Vyletongue Corruption", minLevel = 41, side = "Horde",
-				start = { mapId = 1443, x = 23.00, y = 70.00, npc = "Vark Battlescar" },
+				start = { mapId = 1443, x = 23.22, y = 70.33, npc = "Vark Battlescar" },
 			},
 			{
 				id = 7064, name = "Corruption of Earth and Seed", minLevel = 45, side = "Horde",
@@ -741,7 +736,7 @@ local extra = {
 			},
 			{
 				id = 7070, name = "Shadowshard Fragments", minLevel = 39, side = "Alliance",
-				start = { mapId = 1445, x = 66.00, y = 49.00, npc = "Archmage Tervosh" },
+				start = { mapId = 1445, x = 66.42, y = 49.26, npc = "Archmage Tervosh" },
 			},
 			{
 				id = 7041, name = "Vyletongue Corruption", minLevel = 41, side = "Alliance",
@@ -766,7 +761,7 @@ local extra = {
 		quests = {
 			{
 				id = 7028, name = "Twisted Evils", minLevel = 41,
-				start = { mapId = 1443, x = 62.00, y = 39.00, npc = "Willow" },
+				start = { mapId = 1443, x = 62.20, y = 39.63, npc = "Willow" },
 			},
 			{
 				id = 7067, name = "The Pariah's Instructions", minLevel = 39,
@@ -795,7 +790,7 @@ local extra = {
 			},
 			{
 				id = 7070, name = "Shadowshard Fragments", minLevel = 39, side = "Alliance",
-				start = { mapId = 1445, x = 66.00, y = 49.00, npc = "Archmage Tervosh" },
+				start = { mapId = 1445, x = 66.42, y = 49.26, npc = "Archmage Tervosh" },
 			},
 			{
 				id = 7065, name = "Corruption of Earth and Seed", minLevel = 45, side = "Alliance",
@@ -816,7 +811,7 @@ local extra = {
 		quests = {
 			{
 				id = 7028, name = "Twisted Evils", minLevel = 41,
-				start = { mapId = 1443, x = 62.00, y = 39.00, npc = "Willow" },
+				start = { mapId = 1443, x = 62.20, y = 39.63, npc = "Willow" },
 			},
 			{
 				id = 7044, name = "Legends of Maraudon", minLevel = 41,
@@ -829,7 +824,7 @@ local extra = {
 				tip = "Celebras the Redeemed offers this after Legends of Maraudon.",
 			},
 			{
-				id = 7066, name = "Seed of Life", minLevel = 39,
+				id = 7066, name = "Seed of Life", minLevel = 45,
 				inside = true,
 				tip = "Zaetar's spirit appears after Princess Theradras falls.",
 			},
@@ -902,11 +897,11 @@ local extra = {
 		quests = {
 			{
 				id = 1446, name = "Jammal'an the Prophet", minLevel = 38,
-				start = { mapId = 1425, x = 33.00, y = 75.00, npc = "Atal'ai Exile" },
+				start = { mapId = 1425, x = 33.75, y = 75.21, npc = "Atal'ai Exile" },
 			},
 			{
 				id = 3528, name = "The God Hakkar", minLevel = 40,
-				start = { mapId = 1446, x = 67.00, y = 22.00, npc = "Yeh'kinya" },
+				start = { mapId = 1446, x = 66.99, y = 22.36, npc = "Yeh'kinya" },
 			},
 			{
 				id = 3446, name = "Into the Depths", minLevel = 46, side = "Horde",
@@ -950,7 +945,7 @@ local extra = {
 				start = { mapId = 1435, x = 47.93, y = 54.78, npc = "Fel'zerul" },
 			},
 			{
-				id = 1475, name = "Into The Temple of Atal'Hakkar", minLevel = 38, side = "Alliance",
+				id = 1475, name = "Into The Temple of Atal'Hakkar", minLevel = 41, side = "Alliance",
 				start = { mapId = 1453, x = 69.45, y = 40.40, npc = "Brohann Caskbelly" },
 			},
 		},
@@ -968,11 +963,11 @@ local extra = {
 		quests = {
 			{
 				id = 4136, name = "Ribbly Screwspigot", minLevel = 48,
-				start = { mapId = 1428, x = 66.00, y = 21.00, npc = "Yuka Screwspigot" },
+				start = { mapId = 1428, x = 66.06, y = 21.95, npc = "Yuka Screwspigot" },
 			},
 			{
 				id = 4123, name = "The Heart of the Mountain", minLevel = 50,
-				start = { mapId = 1428, x = 65.00, y = 23.00, npc = "Maxwort Uberglint" },
+				start = { mapId = 1428, x = 65.15, y = 23.91, npc = "Maxwort Uberglint" },
 			},
 			{
 				id = 3801, name = "Dark Iron Legacy", minLevel = 48,
@@ -985,7 +980,7 @@ local extra = {
 			},
 			{
 				id = 4024, name = "A Taste of Flame", minLevel = 52,
-				start = { mapId = 1428, x = 95.00, y = 31.00, npc = "Cyrus Therepentous" },
+				start = { mapId = 1428, x = 95.09, y = 31.56, npc = "Cyrus Therepentous" },
 			},
 			{
 				id = 4081, name = "KILL ON SIGHT: Dark Iron Dwarves", minLevel = 48, side = "Horde",
@@ -1001,7 +996,7 @@ local extra = {
 			},
 			{
 				id = 3981, name = "Commander Gor'shak", minLevel = 48, side = "Horde",
-				start = { mapId = 1418, x = 6.00, y = 47.00, npc = "Galamav the Marksman" },
+				start = { mapId = 1418, x = 5.96, y = 47.73, npc = "Galamav the Marksman" },
 			},
 			{
 				id = 4132, name = "Operation: Death to Angerforge", minLevel = 52, side = "Horde",
@@ -1013,15 +1008,15 @@ local extra = {
 			},
 			{
 				id = 4263, name = "Incendius!", minLevel = 48, side = "Alliance",
-				start = { mapId = 1428, x = 85.00, y = 70.00, npc = "Jalinda Sprig" },
+				start = { mapId = 1428, x = 85.41, y = 70.06, npc = "Jalinda Sprig" },
 			},
 			{
 				id = 4286, name = "The Good Stuff", minLevel = 50, side = "Alliance",
-				start = { mapId = 1428, x = 84.00, y = 68.00, npc = "Oralius" },
+				start = { mapId = 1428, x = 84.56, y = 68.68, npc = "Oralius" },
 			},
 			{
 				id = 4126, name = "Hurley Blackbreath", minLevel = 50, side = "Alliance",
-				start = { mapId = 1426, x = 46.00, y = 52.00, npc = "Ragnar Thunderbrew" },
+				start = { mapId = 1426, x = 46.83, y = 52.36, npc = "Ragnar Thunderbrew" },
 			},
 			{
 				id = 4341, name = "Kharan Mighthammer", minLevel = 50, side = "Alliance",
@@ -1114,7 +1109,7 @@ local extra = {
 			},
 			{
 				id = 4866, name = "Mother's Milk", minLevel = 55,
-				start = { mapId = 1428, x = 65.00, y = 23.00, npc = "Ragged John" },
+				start = { mapId = 1428, x = 65.01, y = 23.76, npc = "Ragged John" },
 			},
 			{
 				id = 4867, name = "Urok Doomhowl", minLevel = 55,
@@ -1128,11 +1123,11 @@ local extra = {
 			},
 			{
 				id = 4788, name = "The Final Tablets", minLevel = 40,
-				start = { mapId = 1446, x = 66.00, y = 24.00, npc = "Prospector Ironboot" },
+				start = { mapId = 1446, x = 66.89, y = 24.03, npc = "Prospector Ironboot" },
 			},
 			{
 				id = 4724, name = "The Pack Mistress", minLevel = 55, side = "Horde",
-				start = { mapId = 1418, x = 6.00, y = 47.00, npc = "Galamav the Marksman" },
+				start = { mapId = 1418, x = 5.96, y = 47.73, npc = "Galamav the Marksman" },
 			},
 			{
 				id = 4981, name = "Operative Bijou", minLevel = 55, side = "Horde",
@@ -1140,11 +1135,11 @@ local extra = {
 			},
 			{
 				id = 4903, name = "Warlord's Command", minLevel = 55, side = "Horde",
-				start = { mapId = 1418, x = 5.00, y = 47.00, npc = "Warlord Goretooth" },
+				start = { mapId = 1418, x = 5.81, y = 47.52, npc = "Warlord Goretooth" },
 			},
 			{
 				id = 4701, name = "Put Her Down", minLevel = 55, side = "Alliance",
-				start = { mapId = 1428, x = 85.00, y = 69.00, npc = "Helendis Riverhorn" },
+				start = { mapId = 1428, x = 85.82, y = 68.95, npc = "Helendis Riverhorn" },
 			},
 			{
 				id = 5081, name = "Maxwell's Mission", minLevel = 55, side = "Alliance",
@@ -1231,12 +1226,12 @@ local extra = {
 				id = 4974, name = "For The Horde!", minLevel = 55, side = "Horde",
 				start = { mapId = 1454, x = 31.80, y = 37.80, npc = "Thrall" },
 				chain = {
-					{ id = 4903, name = "Warlord's Command", mapId = 1418, x = 5.00, y = 47.00, npc = "Warlord Goretooth" },
+					{ id = 4903, name = "Warlord's Command", mapId = 1418, x = 5.81, y = 47.52, npc = "Warlord Goretooth" },
 				},
 			},
 			{
 				id = 4764, name = "Doomrigger's Clasp", minLevel = 57, side = "Alliance",
-				start = { mapId = 1428, x = 84.00, y = 69.00, npc = "Mayara Brightwing" },
+				start = { mapId = 1428, x = 84.84, y = 69.12, npc = "Mayara Brightwing" },
 			},
 			{
 				id = 5102, name = "General Drakkisath's Demise", minLevel = 55, side = "Alliance",
@@ -1257,7 +1252,7 @@ local extra = {
 		quests = {
 			{
 				id = 7441, name = "Pusillin and the Elder Azj'Tordin", minLevel = 54,
-				start = { mapId = 1444, x = 76.00, y = 37.00, npc = "Azj'Tordin" },
+				start = { mapId = 1444, x = 76.91, y = 37.35, npc = "Azj'Tordin" },
 			},
 			{
 				id = 5526, name = "Shards of the Felvine", minLevel = 56,
@@ -1273,11 +1268,11 @@ local extra = {
 			},
 			{
 				id = 7489, name = "Lethtendris's Web", minLevel = 54, side = "Horde",
-				start = { mapId = 1444, x = 76.00, y = 43.00, npc = "Talo Thornhoof" },
+				start = { mapId = 1444, x = 76.18, y = 43.83, npc = "Talo Thornhoof" },
 			},
 			{
 				id = 7488, name = "Lethtendris's Web", minLevel = 54, side = "Alliance",
-				start = { mapId = 1444, x = 30.00, y = 46.00, npc = "Latronicus Moonspear" },
+				start = { mapId = 1444, x = 30.38, y = 46.17, npc = "Latronicus Moonspear" },
 			},
 		},
 	},
@@ -1316,7 +1311,7 @@ local extra = {
 		place = "Feralas, Gordok Commons. Crescent Key from East",
 		quests = {
 			{
-				id = 5525, name = "Free Knot!", minLevel = 56,
+				id = 5525, name = "Free Knot!", minLevel = 57,
 				inside = true,
 				tip = "Knot Thimblejack waits in Dire Maul North.",
 			},
@@ -1326,7 +1321,7 @@ local extra = {
 				tip = "Knot Thimblejack also wants the cloth, leather, threads, and ogre tannin for the suit.",
 			},
 			{
-				id = 5528, name = "The Gordok Taste Test", minLevel = 56,
+				id = 5528, name = "The Gordok Taste Test", minLevel = 57,
 				inside = true,
 				tip = "Stomper Kreeg offers this after a tribute run that leaves him alive.",
 			},
@@ -1341,7 +1336,7 @@ local extra = {
 			},
 			{
 				id = 7482, name = "Elven Legends", minLevel = 54, side = "Alliance",
-				start = { mapId = 1444, x = 31.00, y = 43.00, npc = "Scholar Runethorn" },
+				start = { mapId = 1444, x = 31.65, y = 43.45, npc = "Scholar Runethorn" },
 			},
 		},
 	},
@@ -1358,20 +1353,20 @@ local extra = {
 		quests = {
 			{
 				id = 5382, name = "Doctor Theolen Krastinov, the Butcher", minLevel = 55,
-				start = { mapId = 1422, x = 70.00, y = 73.00, npc = "Eva Sarkhoff" },
+				start = { mapId = 1422, x = 70.22, y = 73.71, npc = "Eva Sarkhoff" },
 			},
 			{
-				id = 5383, name = "Krastinov's Bag of Horrors", minLevel = 55,
-				start = { mapId = 1422, x = 70.00, y = 73.00, npc = "Eva Sarkhoff" },
+				id = 5515, name = "Krastinov's Bag of Horrors", minLevel = 55,
+				start = { mapId = 1422, x = 70.22, y = 73.71, npc = "Eva Sarkhoff" },
 				chain = {
-					{ id = 5382, name = "Doctor Theolen Krastinov, the Butcher", mapId = 1422, x = 70.00, y = 73.00, npc = "Eva Sarkhoff" },
+					{ id = 5382, name = "Doctor Theolen Krastinov, the Butcher", mapId = 1422, x = 70.22, y = 73.71, npc = "Eva Sarkhoff" },
 				},
 			},
 			{
 				id = 5384, name = "Kirtonos the Herald", minLevel = 55,
-				start = { mapId = 1422, x = 70.00, y = 73.00, npc = "Eva Sarkhoff" },
+				start = { mapId = 1422, x = 70.22, y = 73.71, npc = "Eva Sarkhoff" },
 				chain = {
-					{ id = 5383, name = "Krastinov's Bag of Horrors", mapId = 1422, x = 70.00, y = 73.00, npc = "Eva Sarkhoff" },
+					{ id = 5515, name = "Krastinov's Bag of Horrors", mapId = 1422, x = 70.22, y = 73.71, npc = "Eva Sarkhoff" },
 				},
 			},
 			{
@@ -1384,15 +1379,15 @@ local extra = {
 			},
 			{
 				id = 5466, name = "The Lich, Ras Frostwhisper", minLevel = 57,
-				start = { mapId = 1422, x = 70.00, y = 74.00, npc = "Magistrate Marduke" },
+				start = { mapId = 1422, x = 70.57, y = 74.11, npc = "Magistrate Marduke" },
 			},
 			{
 				id = 5341, name = "Barov Family Fortune", minLevel = 52, side = "Horde",
-				start = { mapId = 1420, x = 83.00, y = 71.00, npc = "Alexi Barov" },
+				start = { mapId = 1420, x = 83.06, y = 71.60, npc = "Alexi Barov" },
 			},
 			{
 				id = 5343, name = "Barov Family Fortune", minLevel = 52, side = "Alliance",
-				start = { mapId = 1422, x = 43.00, y = 83.00, npc = "Weldon Barov" },
+				start = { mapId = 1422, x = 43.45, y = 83.73, npc = "Weldon Barov" },
 			},
 		},
 	},
@@ -1426,7 +1421,7 @@ local extra = {
 			},
 			{
 				id = 5848, name = "Of Love and Family", minLevel = 52,
-				start = { mapId = 1422, x = 65.00, y = 75.00, npc = "Artist Renfray" },
+				start = { mapId = 1422, x = 65.77, y = 75.37, npc = "Artist Renfray" },
 			},
 		},
 	},
@@ -1478,7 +1473,7 @@ local extra = {
 				id = 5463, name = "Menethil's Gift", minLevel = 57,
 				start = { mapId = 1423, x = 71.89, y = 48.29, npc = "Leonid Barthalomew the Revered" },
 				chain = {
-					{ id = 5462, name = "The Dying, Ras Frostwhisper", mapId = 1422, x = 70.00, y = 74.00, npc = "Magistrate Marduke", turnin = { mapId = 1423, x = 71.89, y = 48.29, npc = "Leonid Barthalomew the Revered" } },
+					{ id = 5462, name = "The Dying, Ras Frostwhisper", mapId = 1422, x = 70.57, y = 74.11, npc = "Magistrate Marduke", turnin = { mapId = 1423, x = 71.89, y = 48.29, npc = "Leonid Barthalomew the Revered" } },
 				},
 			},
 			{
@@ -1487,7 +1482,7 @@ local extra = {
 			},
 			{
 				id = 8945, name = "Dead Man's Plea", minLevel = 58,
-				start = { mapId = 1423, x = 26.11, y = 11.30, npc = "Anthion Harmon" },
+				start = { mapId = 1423, x = 26.11, y = 11.66, npc = "Anthion Harmon" },
 			},
 		},
 	},
@@ -1535,7 +1530,6 @@ local notes = {
 	[1160] = { about = "Parqual Fintallas in the Undercity wants the undead threat book from the Library. The Test of Faith chain comes first." },
 	[1050] = { about = "Librarian Mae Paledust in Ironforge wants Mythology of the Titans from the Library." },
 	[96800] = { about = "Magus Olvek in Dalaran wants a borrowed tome returned from the Scarlet Library." },
-	[96257] = { about = "A Horde library trade inside the monastery wants The Lost Magic of the Runemasters from Doan." },
 	[1951] = { about = "Magus Tirth in Thousand Needles wants Rituals of Power from the Library. This is mage work." },
 	[1221] = { about = "Mebok Mizzyrix in Ratchet wants blueleaf tubers from Razorfen Kraul. Take the snufflenose kit beside him." },
 	[1144] = { about = "Willix the Importer needs an escort out of Razorfen Kraul." },
@@ -1689,7 +1683,7 @@ local notes = {
 	[7488] = { about = "Latronicus Moonspear at Feathermoon wants Lethtendris's web from Dire Maul East." },
 	[7482] = { about = "Scholar Runethorn at Feathermoon wants the Elven Legends book from Dire Maul North." },
 	[5382] = { about = "Eva Sarkhoff at Caer Darrow wants the Butcher killed in Scholomance." },
-	[5383] = { about = "Eva Sarkhoff wants Krastinov's bag after the Butcher falls." },
+	[5515] = { about = "Eva Sarkhoff wants Krastinov's bag after the Butcher falls." },
 	[5384] = { about = "Eva later sends you to summon Kirtonos with the spectral essence." },
 	[4771] = { about = "Betina Bigglezink at Light's Hope wants Dawn's Gambit finished in Scholomance." },
 	[5529] = { about = "Betina Bigglezink at Light's Hope wants the plagued hatchlings in Scholomance killed." },
