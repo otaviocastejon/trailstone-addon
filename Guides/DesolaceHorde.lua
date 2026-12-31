@@ -19,29 +19,10 @@ next stranglethorn-horde
 
 step
 only Horde
-note Ride into Desolace with the Family Tree report. Nataka waits at Ghost Walker Post.
-tip Ride through Stonetalon's Charred Vale, or fly to Sun Rock and head south.
-goto 1443 55.50 55.90
-
-step
-only Horde
 note Take Regthar Deathgate from Nazgrel when you pass through Orgrimmar.
 accept 1361
 unless 1362
 goto 1454 32.30 35.75
-
-step
-only Horde
-note Deliver the referral to Regthar Deathgate.
-turnin 1361
-goto 1413 45.30 28.40
-
-step
-only Horde
-note Take The Kolkar of Desolace from Regthar Deathgate.
-accept 1362
-unless 1365
-goto 1413 45.30 28.40
 
 step
 only Horde
@@ -61,6 +42,25 @@ note Take Alliance Relations from Keldran.
 after 1431
 accept 1432
 goto 1454 22.60 52.60
+
+step
+only Horde
+note Deliver the referral to Regthar Deathgate.
+turnin 1361
+goto 1413 45.30 28.40
+
+step
+only Horde
+note Take The Kolkar of Desolace from Regthar Deathgate.
+accept 1362
+unless 1365
+goto 1413 45.30 28.40
+
+step
+only Horde
+note Ride into Desolace with the Family Tree report. Nataka waits at Ghost Walker Post.
+tip Ride through Stonetalon's Charred Vale, or fly to Sun Rock and head south.
+goto 1443 55.50 55.90
 
 step
 only Horde

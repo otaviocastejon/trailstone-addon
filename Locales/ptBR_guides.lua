@@ -8866,8 +8866,8 @@ Take the last word of the hunt from Daryl the Youngling.
 Aceite a última parte da caçada com Daryl the Youngling.
 Return the last Vyrin work at the lodge.
 Entregue a última missão de Vyrin no pavilhão.
-Gnoarn in Ironforge's Tinker Town lost touch with Bingles. Take that lead if you pass through. Skip if you are not going to the city.
-Gnoarn, em Tinker Town, {a1537|Ironforge}, perdeu contato com Bingles. Aceite essa pista se passar por lá. Pule se não for à cidade.
+Take Find Bingles from Gnoarn in Ironforge's Tinker Town, near the tram.
+Aceite {q2039|Find Bingles} com Gnoarn em {a1537|Ironforge}, perto do metrô.
 Speak with Bingles Blastenheimer on the island.
 Fale com Bingles Blastenheimer na ilha.
 Take Bingles' Missing Supplies from Bingles Blastenheimer.

@@ -187,5 +187,31 @@ check("then it is closed", ns:IsOfferPassed(guide.steps[1], guide, 1) == "closed
 check("the window does not offer it back", told() == "", told())
 ns:BringBack({ step = guide.steps[1], guide = guide, reason = "past" })
 check("an old wish does not bring it back", ns:GetCurrentStep().index == 3, ns:GetCurrentStep().index)
+-- A quest brought from another map, which this route only hands in, does not close its first offers.
+ns:RegisterGuide({ id = "brought", title = "Brought", minLevel = 1, maxLevel = 10, text = [[
+step
+note Take the first.
+optional
+accept 7001
+goto 1429 10.00 50.00
+step
+note Take the second.
+accept 7002
+goto 1429 20.00 50.00
+step
+note Hand in the letter.
+turnin 7003
+goto 1429 30.00 50.00
+step
+note End.
+confirm]] })
+Client.done, Client.log = {}, { { id = 7003 } }
+Client:Fire("QUEST_LOG_UPDATE")
+ns:LoadGuide("brought")
+check("a letter from elsewhere closes no offer", ns:GetCurrentStep().index == 1, ns:GetCurrentStep().index)
+Client.done, Client.log = { [7003] = true }, {}
+Client:Fire("QUEST_LOG_UPDATE")
+ns:LoadGuide("brought")
+check("handed in, it does", ns:GetCurrentStep().index == 2, ns:GetCurrentStep().index)
 for i = 1, #Client.errors do check("no errors", false, Client.errors[i]) end
 if failed > 0 then os.exit(1) end

@@ -711,6 +711,25 @@ goto 1454 76.20 24.60
 
 step
 only Horde
+note If Margoz sent you with a collar, take it to Neeru Fireblade.
+turnin 829
+goto 1454 49.50 50.60
+
+step
+only Horde
+note Take Ak'Zeloth from Neeru Fireblade if the collar chain is open.
+optional
+accept 809
+goto 1454 49.50 50.60
+
+step
+only Horde
+note Speak with Ak'Zeloth at Far Watch Post.
+turnin 809
+goto 1413 62.40 20.00
+
+step
+only Horde
 note Return the Samophlange to Sputtervalve.
 turnin 902
 goto 1413 63.00 37.20
@@ -831,25 +850,6 @@ only Horde
 note Return Trogg Brew to Drohn.
 turnin 822
 goto 1413 62.30 38.40
-
-step
-only Horde
-note If Margoz sent you with a collar, take it to Neeru Fireblade.
-turnin 829
-goto 1454 49.50 50.60
-
-step
-only Horde
-note Take Ak'Zeloth from Neeru Fireblade if the collar chain is open.
-optional
-accept 809
-goto 1454 49.50 50.60
-
-step
-only Horde
-note Speak with Ak'Zeloth at Far Watch Post.
-turnin 809
-goto 1413 62.40 20.00
 
 step
 only Horde

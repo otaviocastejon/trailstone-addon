@@ -161,6 +161,7 @@ end
 -- How far this character has moved through a route.
 -- A quest counts where the route first mentions it. The turn-in of a quest already
 -- in the log sits later in the list, but it says nothing about the steps in between.
+-- Nor does a quest brought from another map, which this route only hands in, until that is done.
 local MOVED_ON = 3
 
 function ns:RouteProgress(guide)
@@ -178,7 +179,7 @@ function ns:RouteProgress(guide)
 				local questId = entries[e].quest
 				if questId and not seen[questId] and not loose[questId] then
 					seen[questId] = true
-					first[#first + 1] = { quest = questId, index = i }
+					first[#first + 1] = { quest = questId, index = i, brought = entries[e].action == "turnin" }
 					seen[questId] = first[#first]
 				end
 			end
@@ -211,10 +212,11 @@ function ns:RouteProgress(guide)
 		if done then
 			doneAt[mention.index] = (doneAt[mention.index] or 0) + 1
 		end
-		if (done or quest:IsOnQuest(mention.quest)) and mention.index > progress.last then
+		local counts = done or not mention.brought and quest:IsOnQuest(mention.quest)
+		if counts and mention.index > progress.last then
 			progress.last = mention.index
 		end
-		if (done or quest:IsOnQuest(mention.quest)) and mention.from > progress.from then
+		if counts and mention.from > progress.from then
 			progress.from = mention.from
 		end
 	end

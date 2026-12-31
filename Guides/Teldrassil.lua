@@ -353,6 +353,13 @@ goto 1438 55.57 56.95
 
 step
 only NightElf
+note Take the next Crown of the Earth from Corithras Moonrage if he offers the Amethyst Phial.
+optional
+accept 934
+goto 1438 56.14 61.71
+
+step
+only NightElf
 note Speak with Rellian Greenspyre in the Darnassus Cenarion Enclave.
 turnin 922
 goto 1457 38.19 21.63
@@ -372,171 +379,9 @@ goto 1438 43.90 27.00
 
 step
 only NightElf
-note Return the tumors to Rellian Greenspyre in Darnassus.
-turnin 923
-goto 1457 38.19 21.63
-
-step
-only NightElf
-note Take Rellian's word back to Denalan.
-after 923
-accept 2498
-goto 1457 38.19 21.63
-
-step
-only NightElf
-note Return to Denalan at Lake Al'Ameth.
-turnin 2498
-goto 1438 60.90 68.49
-
-step
-only NightElf
-note Take Oakenscowl from Denalan.
-after 2498
-accept 2499
-goto 1438 60.90 68.49
-
-step
-only NightElf
-note Kill Oakenscowl in the cave on the lake's southern bank.
-collect 2499
-goto 1438 53.20 73.60
-
-step
-only NightElf
-note Return Oakenscowl to Denalan.
-turnin 2499
-goto 1438 60.90 68.49
-
-step
-only NightElf
 note If Blackmoss the Fetid drops the Moss-twined Heart, start that plant work. Skip if the heart did not drop.
 accept 927
 goto 1438 44.00 29.60
-
-step
-only NightElf
-note Take the Moss-twined Heart to Denalan.
-turnin 927
-goto 1438 60.90 68.49
-
-step
-only NightElf
-note Take The Moss-twined Heart follow-up from Denalan.
-after 927
-optional
-opens 9
-accept 941
-goto 1438 60.90 68.49
-
-step
-only NightElf
-note Plant the tainted heart in Denalan's Planter.
-quest 941
-goto 1438 60.90 68.49
-
-step
-only NightElf
-note Return the planter work to Denalan.
-turnin 941
-goto 1438 60.90 68.49
-
-step
-only NightElf
-note A strange plant south of Dolanaar carries glowing fruit. Pick it to start the errand. Skip if the plant is bare.
-after 918
-accept 930
-goto 1438 42.61 76.19
-
-step
-only NightElf
-note A fronded plant in the northwest grows a shimmering frond. Pick it to start the errand. Skip if the plant is bare.
-after 918
-accept 931
-goto 1438 34.61 28.76
-
-step
-only NightElf
-note Collect the glowing fruit near Wellspring.
-collect 930
-goto 1438 42.60 75.90
-
-step
-only NightElf
-note Collect the shimmering frond near Wellspring.
-collect 931
-goto 1438 42.60 75.90
-
-step
-only NightElf
-note Return the glowing fruit to Denalan.
-turnin 930
-goto 1438 60.90 68.49
-
-step
-only NightElf
-note Return the shimmering frond to Denalan.
-turnin 931
-goto 1438 60.90 68.49
-
-step
-only NightElf
-note Check the sprouted frond beside Denalan's planter after the frond return.
-after 931
-optional
-accept 2399
-goto 1438 60.80 68.60
-
-step
-only NightElf
-note Return the sprouted frond to Denalan.
-turnin 2399
-goto 1438 60.90 68.49
-
-step
-only NightElf
-note Accept Ursal the Mauler from Athridas Bearmantle.
-after 483
-accept 486
-goto 1438 55.70 57.28
-
-step
-only NightElf
-note Kill Ursal the Mauler in the western Gnarlpine hold.
-kill 486
-goto 1438 38.80 79.40
-
-step
-only NightElf
-note Return to Athridas Bearmantle after Ursal falls.
-turnin 486
-goto 1438 55.70 57.28
-
-step
-only NightElf
-note Take the next Crown of the Earth from Corithras Moonrage if he offers the Amethyst Phial.
-optional
-accept 934
-goto 1438 56.14 61.71
-
-step
-only NightElf
-note Fill the Amethyst Phial at the Temple of the Moon fountain in Darnassus.
-collect 934
-goto 1457 39.20 85.60
-
-step
-only NightElf
-note Return the Amethyst Phial to Corithras Moonrage.
-turnin 934
-goto 1438 56.14 61.71
-
-step
-only NightElf
-note Take the Filled Vessel from Corithras Moonrage if he offers the last Crown of the Earth.
-optional
-accept 935
-goto 1438 56.14 61.71
 
 step
 only NightElf
@@ -567,9 +412,164 @@ goto 1438 38.30 34.50
 
 step
 only NightElf
+note A fronded plant in the northwest grows a shimmering frond. Pick it to start the errand. Skip if the plant is bare.
+after 918
+accept 931
+goto 1438 34.61 28.76
+
+step
+only NightElf
+note Return the tumors to Rellian Greenspyre in Darnassus.
+turnin 923
+goto 1457 38.19 21.63
+
+step
+only NightElf
+note Take Rellian's word back to Denalan.
+after 923
+accept 2498
+goto 1457 38.19 21.63
+
+step
+only NightElf
 note Deliver the inscribed bark to Fandral Staghelm in Darnassus.
 turnin 940
 goto 1457 34.80 9.30
+
+step
+only NightElf
+note Fill the Amethyst Phial at the Temple of the Moon fountain in Darnassus.
+collect 934
+goto 1457 39.20 85.60
+
+step
+only NightElf
+note Return the Amethyst Phial to Corithras Moonrage.
+turnin 934
+goto 1438 56.14 61.71
+
+step
+only NightElf
+note Take the Filled Vessel from Corithras Moonrage if he offers the last Crown of the Earth.
+optional
+accept 935
+goto 1438 56.14 61.71
+
+step
+only NightElf
+note Accept Ursal the Mauler from Athridas Bearmantle.
+after 483
+accept 486
+goto 1438 55.70 57.28
+
+step
+only NightElf
+note Kill Ursal the Mauler in the western Gnarlpine hold.
+kill 486
+goto 1438 38.80 79.40
+
+step
+only NightElf
+note A strange plant south of Dolanaar carries glowing fruit. Pick it to start the errand. Skip if the plant is bare.
+after 918
+accept 930
+goto 1438 42.61 76.19
+
+step
+only NightElf
+note Collect the glowing fruit near Wellspring.
+collect 930
+goto 1438 42.60 75.90
+
+step
+only NightElf
+note Collect the shimmering frond near Wellspring.
+collect 931
+goto 1438 42.60 75.90
+
+step
+only NightElf
+note Return to Athridas Bearmantle after Ursal falls.
+turnin 486
+goto 1438 55.70 57.28
+
+step
+only NightElf
+note Return to Denalan at Lake Al'Ameth.
+turnin 2498
+goto 1438 60.90 68.49
+
+step
+only NightElf
+note Take Oakenscowl from Denalan.
+after 2498
+accept 2499
+goto 1438 60.90 68.49
+
+step
+only NightElf
+note Kill Oakenscowl in the cave on the lake's southern bank.
+collect 2499
+goto 1438 53.20 73.60
+
+step
+only NightElf
+note Return Oakenscowl to Denalan.
+turnin 2499
+goto 1438 60.90 68.49
+
+step
+only NightElf
+note Take the Moss-twined Heart to Denalan.
+turnin 927
+goto 1438 60.90 68.49
+
+step
+only NightElf
+note Take The Moss-twined Heart follow-up from Denalan.
+after 927
+optional
+opens 9
+accept 941
+goto 1438 60.90 68.49
+
+step
+only NightElf
+note Plant the tainted heart in Denalan's Planter.
+quest 941
+goto 1438 60.90 68.49
+
+step
+only NightElf
+note Return the planter work to Denalan.
+turnin 941
+goto 1438 60.90 68.49
+
+step
+only NightElf
+note Return the glowing fruit to Denalan.
+turnin 930
+goto 1438 60.90 68.49
+
+step
+only NightElf
+note Return the shimmering frond to Denalan.
+turnin 931
+goto 1438 60.90 68.49
+
+step
+only NightElf
+note Check the sprouted frond beside Denalan's planter after the frond return.
+after 931
+optional
+accept 2399
+goto 1438 60.80 68.60
+
+step
+only NightElf
+note Return the sprouted frond to Denalan.
+turnin 2399
+goto 1438 60.90 68.49
 
 step
 only NightElf

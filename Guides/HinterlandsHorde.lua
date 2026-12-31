@@ -144,12 +144,6 @@ goto 1425 26.60 48.50
 
 step
 only Horde
-note Deliver the packed barrel to Dran Droffers in Orgrimmar.
-turnin 81
-goto 1454 59.40 36.80
-
-step
-only Horde
 note Take Venom Bottles from a bottle on a table in the Witherbark camps.
 tip Zun'watha is the closest village.
 accept 2933
@@ -199,6 +193,12 @@ note Take The Spider God from Master Gadrin.
 after 2935
 accept 2936
 goto 1411 55.90 74.20
+
+step
+only Horde
+note Deliver the packed barrel to Dran Droffers in Orgrimmar.
+turnin 81
+goto 1454 59.40 36.80
 
 step
 only Horde

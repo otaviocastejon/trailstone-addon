@@ -211,12 +211,6 @@ goto 1444 75.00 42.50
 
 step
 only Horde
-note Deliver Hadoken's Zukk'ash Report to Zilzibin Drumlore in Orgrimmar.
-turnin 7732
-goto 1454 56.40 46.40
-
-step
-only Horde
 note Kill Gordunni ogres, ogre-magi, and brutes at the outpost north of Mojache.
 tip Look for the Gordunni Scroll on the ground here: it starts a quest.
 kill 2975
@@ -289,12 +283,6 @@ after 2979
 optional
 accept 3002
 goto 1444 75.80 43.58
-
-step
-only Horde
-note Carry Rok's supplied Gordunni Orb to Uthel'nay in Orgrimmar's Darkbriar Lodge.
-turnin 3002
-goto 1454 39.00 86.00
 
 step
 only Horde
@@ -376,12 +364,6 @@ goto 1444 76.00 42.70
 
 step
 only Horde
-note Deliver Krueg's crate of Grimtotem horns to Belgrom Rockmaul in Orgrimmar.
-turnin 2976
-goto 1454 75.00 34.20
-
-step
-only Horde
 note Kill Feral Scar yetis for ten thick hides.
 collect 2822
 goto 1444 55.90 56.50
@@ -391,6 +373,24 @@ only Horde
 note Return the hides to Jangdor.
 turnin 2822
 goto 1444 74.40 43.00
+
+step
+only Horde
+note Deliver Hadoken's Zukk'ash Report to Zilzibin Drumlore in Orgrimmar.
+turnin 7732
+goto 1454 56.40 46.40
+
+step
+only Horde
+note Carry Rok's supplied Gordunni Orb to Uthel'nay in Orgrimmar's Darkbriar Lodge.
+turnin 3002
+goto 1454 39.00 86.00
+
+step
+only Horde
+note Deliver Krueg's crate of Grimtotem horns to Belgrom Rockmaul in Orgrimmar.
+turnin 2976
+goto 1454 75.00 34.20
 
 step
 only Horde

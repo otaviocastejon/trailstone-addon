@@ -509,12 +509,6 @@ goto 1452 52.00 30.40
 
 step
 only Alliance
-note Deliver the Crystal of Zin-Malor to Arch Druid Fandral Staghelm in Darnassus.
-turnin 5253
-goto 1457 34.80 9.00
-
-step
-only Alliance
 note Take Moontouched Wildkin from Erelas Ambersky in Rut'theran Village.
 optional
 accept 978
@@ -577,6 +571,12 @@ step
 only Alliance
 note Deliver Erelas's findings to Arch Druid Fandral Staghelm in Darnassus.
 turnin 4902
+goto 1457 34.80 9.00
+
+step
+only Alliance
+note Deliver the Crystal of Zin-Malor to Arch Druid Fandral Staghelm in Darnassus.
+turnin 5253
 goto 1457 34.80 9.00
 
 step

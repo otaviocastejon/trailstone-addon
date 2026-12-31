@@ -276,6 +276,20 @@ goto 1418 53.80 43.30
 
 step
 only Alliance
+note Return Hammertoe's amulet to Prospector Ryedol.
+turnin 723
+goto 1418 53.40 43.20
+
+step
+only Alliance
+note Take the next part of Prospect of Faith from Prospector Ryedol.
+after 723
+optional
+accept 724
+goto 1418 53.40 43.20
+
+step
+only Alliance
 note Take Scrounging from Sigrun Ironhew.
 after 718
 accept 733
@@ -379,6 +393,12 @@ goto 1418 50.00 66.00
 
 step
 only Alliance
+note Use the Corroded Black Box to start The Black Box.
+accept 708
+goto 1418 42.20 53.00
+
+step
+only Alliance
 note Report Murdaloc to Prospector Ironband in Loch Modan.
 turnin 739
 goto 1432 65.90 65.60
@@ -400,6 +420,58 @@ only Alliance
 note Take Theldurin the Lost from Gerrig Bonegrip.
 accept 687
 goto 1455 50.83 5.62
+
+step
+only Alliance
+note Carry the black box to Pilot Longbeard in Ironforge's Military Ward.
+turnin 708
+goto 1455 72.73 94.01
+
+step
+only Alliance
+note Carry Hammertoe's amulet to Historian Karnik in Ironforge.
+turnin 724
+goto 1455 77.20 11.80
+
+step
+only Alliance
+note Take Passing Word of a Threat from Historian Karnik.
+after 724
+accept 725
+goto 1455 77.20 11.80
+
+step
+only Alliance
+note Deliver Karnik's sealed note to Advisor Belgrum.
+turnin 725
+goto 1455 77.20 10.00
+
+step
+only Alliance
+note Take the next part of Passing Word of a Threat from Advisor Belgrum.
+after 725
+accept 726
+goto 1455 77.34 9.71
+
+step
+only Alliance
+note Return Belgrum's reply to Historian Karnik.
+turnin 726
+goto 1455 77.20 11.80
+
+step
+only Alliance
+note Take An Ambassador of Evil from Historian Karnik.
+group
+after 726
+accept 762
+goto 1455 77.20 11.80
+
+step
+only Alliance
+note Kill Ambassador Infernus in Angor Fortress and loot his bracer.
+collect 762
+goto 1418 42.10 28.90
 
 step
 only Alliance
@@ -455,6 +527,18 @@ goto 1418 51.40 76.90
 
 step
 only Alliance
+note Take Pearl Diving from Rigglefuzz.
+accept 705
+goto 1418 42.20 53.00
+
+step
+only Alliance
+note Return Ambassador Infernus's bracer to Advisor Belgrum in Ironforge.
+turnin 762
+goto 1455 77.20 10.00
+
+step
+only Alliance
 note Show the sigil to Gerrig Bonegrip in Ironforge.
 turnin 727
 goto 1455 50.80 5.60
@@ -479,6 +563,12 @@ note Kill Mogh the Undying in Stranglethorn and loot the Legacy Heart. He is an 
 group
 collect 735
 goto 1434 47.74 44.25 Legacy Heart
+
+step
+only Alliance
+note Open the clams at Stranglethorn's Vile Reef and take nine blue pearls.
+collect 705
+goto 1434 26.80 30.80
 
 step
 only Alliance
@@ -508,99 +598,9 @@ goto 1418 51.40 76.80
 
 step
 only Alliance
-note Take Pearl Diving from Rigglefuzz.
-accept 705
-goto 1418 42.20 53.00
-
-step
-only Alliance
-note Open the clams at Stranglethorn's Vile Reef and take nine blue pearls.
-collect 705
-goto 1434 26.80 30.80
-
-step
-only Alliance
 note Return the pearls to Rigglefuzz.
 turnin 705
 goto 1418 42.20 53.00
-
-step
-only Alliance
-note Use the Corroded Black Box to start The Black Box.
-accept 708
-goto 1418 42.20 53.00
-
-step
-only Alliance
-note Carry the black box to Pilot Longbeard in Ironforge's Military Ward.
-turnin 708
-goto 1455 72.73 94.01
-
-step
-only Alliance
-note Return Hammertoe's amulet to Prospector Ryedol.
-turnin 723
-goto 1418 53.40 43.20
-
-step
-only Alliance
-note Take the next part of Prospect of Faith from Prospector Ryedol.
-after 723
-optional
-accept 724
-goto 1418 53.40 43.20
-
-step
-only Alliance
-note Carry Hammertoe's amulet to Historian Karnik in Ironforge.
-turnin 724
-goto 1455 77.20 11.80
-
-step
-only Alliance
-note Take Passing Word of a Threat from Historian Karnik.
-after 724
-accept 725
-goto 1455 77.20 11.80
-
-step
-only Alliance
-note Deliver Karnik's sealed note to Advisor Belgrum.
-turnin 725
-goto 1455 77.20 10.00
-
-step
-only Alliance
-note Take the next part of Passing Word of a Threat from Advisor Belgrum.
-after 725
-accept 726
-goto 1455 77.34 9.71
-
-step
-only Alliance
-note Return Belgrum's reply to Historian Karnik.
-turnin 726
-goto 1455 77.20 11.80
-
-step
-only Alliance
-note Take An Ambassador of Evil from Historian Karnik.
-group
-after 726
-accept 762
-goto 1455 77.20 11.80
-
-step
-only Alliance
-note Kill Ambassador Infernus in Angor Fortress and loot his bracer.
-collect 762
-goto 1418 42.10 28.90
-
-step
-only Alliance
-note Return Ambassador Infernus's bracer to Advisor Belgrum in Ironforge.
-turnin 762
-goto 1455 77.20 10.00
 
 step
 only Alliance

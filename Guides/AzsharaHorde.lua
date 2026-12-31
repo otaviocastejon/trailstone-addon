@@ -360,12 +360,6 @@ goto 1456 69.80 30.90
 
 step
 only Horde
-note Return Magatha's note to Jediga.
-turnin 3562
-goto 1447 22.50 51.50
-
-step
-only Horde
 note Deliver the Tablet of Jin'yael to Jes'rimon in Orgrimmar.
 turnin 3541
 goto 1454 55.50 34.10
@@ -385,12 +379,6 @@ goto 1454 55.50 34.10
 
 step
 only Horde
-note Return Jes'rimon's note to Jediga.
-turnin 3563
-goto 1447 22.50 51.50
-
-step
-only Horde
 note Deliver the Tablet of Markri to Andron Gant in Undercity.
 turnin 3542
 goto 1458 54.80 76.30
@@ -401,6 +389,18 @@ note Take Andron's Payment to Jediga from Andron Gant.
 after 3542
 accept 3564
 goto 1458 54.80 76.30
+
+step
+only Horde
+note Return Magatha's note to Jediga.
+turnin 3562
+goto 1447 22.50 51.50
+
+step
+only Horde
+note Return Jes'rimon's note to Jediga.
+turnin 3563
+goto 1447 22.50 51.50
 
 step
 only Horde

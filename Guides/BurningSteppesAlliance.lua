@@ -271,6 +271,31 @@ goto 1453 80.20 38.40
 
 step
 only Alliance
+note Take The Smoldering Ruins of Thaurissan from Royal Historian Archesonus in Ironforge.
+accept 3702
+goto 1455 38.60 55.40
+
+step
+only Alliance
+note Listen to Archesonus tell the history of Thaurissan, then speak again.
+quest 3702
+goto 1455 38.60 55.40
+
+step
+only Alliance
+note Speak with Archesonus again.
+turnin 3702
+goto 1455 38.60 55.40
+
+step
+only Alliance
+note Take the next part of The Smoldering Ruins of Thaurissan from Royal Historian Archesonus.
+after 3702
+accept 3701
+goto 1455 38.60 55.40
+
+step
+only Alliance
 note Deliver Bolvar's decree to Magistrate Solomon.
 turnin 4186
 goto 1433 24.90 44.50
@@ -344,31 +369,6 @@ note Show the drake's molt to Cyrus.
 turnin 4023
 goto 1428 94.40 31.80
 tip Bael'Gar in Blackrock Depths finishes A Taste of Flame. Use the Dungeons tab for that fight.
-
-step
-only Alliance
-note Take The Smoldering Ruins of Thaurissan from Royal Historian Archesonus in Ironforge.
-accept 3702
-goto 1455 38.60 55.40
-
-step
-only Alliance
-note Listen to Archesonus tell the history of Thaurissan, then speak again.
-quest 3702
-goto 1455 38.60 55.40
-
-step
-only Alliance
-note Speak with Archesonus again.
-turnin 3702
-goto 1455 38.60 55.40
-
-step
-only Alliance
-note Take the next part of The Smoldering Ruins of Thaurissan from Royal Historian Archesonus.
-after 3702
-accept 3701
-goto 1455 38.60 55.40
 
 step
 only Alliance

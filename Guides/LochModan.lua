@@ -315,6 +315,25 @@ goto 1432 23.20 73.70
 
 step
 only Alliance
+note Speak with Prospector Ironband at the excavation site.
+accept 298
+goto 1432 65.90 65.60
+
+step
+only Alliance
+note Carry Ironband's progress report to Jern Hornhelm in Thelsamar.
+turnin 298
+goto 1432 37.20 47.40
+
+step
+only Alliance
+note Take Report to Ironforge from Jern Hornhelm.
+after 298
+accept 301
+goto 1432 37.20 47.40
+
+step
+only Alliance
 note Accept Stormpike's Task from Mountaineer Kadrell.
 accept 1339
 unless 1338
@@ -358,6 +377,27 @@ goto 1432 24.80 18.40
 
 step
 only Alliance
+note Take the report to Prospector Stormpike in Ironforge.
+turnin 301
+goto 1455 74.40 11.70
+
+step
+only Alliance
+note Take Powder to Ironband from Prospector Stormpike.
+after 301
+accept 302
+goto 1455 74.40 11.70
+
+step
+only Alliance
+note Take Find Bingles from Gnoarn in Ironforge's Tinker Town, near the tram.
+opens 12
+accept 2039
+unless 2038
+goto 1455 69.18 50.55
+
+step
+only Alliance
 note Take the Deeprun Tram from Ironforge to Stormwind.
 tip Tinker Town holds the Ironforge platform. The tram runs about every minute.
 tram 1453 69.60 30.30
@@ -380,38 +420,6 @@ only Alliance
 note Return to Thelsamar after the Stormwind delivery.
 fly 1432 33.90 51.00
 goto 1455 55.50 47.70
-
-step
-only Alliance
-note Speak with Prospector Ironband at the excavation site.
-accept 298
-goto 1432 65.90 65.60
-
-step
-only Alliance
-note Carry Ironband's progress report to Jern Hornhelm in Thelsamar.
-turnin 298
-goto 1432 37.20 47.40
-
-step
-only Alliance
-note Take Report to Ironforge from Jern Hornhelm.
-after 298
-accept 301
-goto 1432 37.20 47.40
-
-step
-only Alliance
-note Take the report to Prospector Stormpike in Ironforge.
-turnin 301
-goto 1455 74.40 11.70
-
-step
-only Alliance
-note Take Powder to Ironband from Prospector Stormpike.
-after 301
-accept 302
-goto 1455 74.40 11.70
 
 step
 only Alliance
@@ -612,14 +620,6 @@ only Alliance
 note Return the last Vyrin work at the lodge.
 turnin 531
 goto 1432 81.70 64.10
-
-step
-only Alliance
-note Gnoarn in Ironforge's Tinker Town lost touch with Bingles. Take that lead if you pass through. Skip if you are not going to the city.
-opens 12
-accept 2039
-unless 2038
-goto 1455 69.18 50.55
 
 step
 only Alliance
