@@ -1634,6 +1634,67 @@ function Compat.RecipeKnown(itemId)
 	return false
 end
 
+-- Any food, and the buff cooked food leaves. The game says both names in the player's language.
+local FOOD, WELL_FED = 433, 19705
+local MOST_BUFFS = 40
+
+local function spellName(id)
+	local info = Compat.SpellInfo(id)
+	return info and info.name ~= "" and info.name or nil
+end
+
+-- Whether eating this gives more experience from kills: true, false, or nil when the game does not say yet.
+-- No list of foods: the description names the 5%, and the words around it tell a food from a potion.
+function Compat.FoodGivesXP(itemId)
+	local data = C_TooltipInfo and Compat.Call(C_TooltipInfo.GetItemByID, itemId)
+	if type(data) ~= "table" or type(data.lines) ~= "table" or Compat.IsSecret(data.lines) or #data.lines < 2 then
+		return nil
+	end
+	local wellFed, food = spellName(WELL_FED), spellName(FOOD)
+	local isFood = food and Compat.Call(C_Item and C_Item.GetItemSpell or GetItemSpell, itemId) == food
+	for i = 2, #data.lines do
+		local text = type(data.lines[i]) == "table" and readableString(data.lines[i].leftText)
+		-- Some languages put a space before the sign, often one that does not break.
+		if text and text:gsub("\194\160", " "):find("%f[%d]5 ?%%") then
+			if wellFed and text:lower():find(wellFed:lower(), 1, true) then
+				return true
+			end
+			-- Other words for the buff: then the ten seconds of eating give it away.
+			if isFood and text:find("%f[%d]10%f[%D]") then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+-- true or false, or nil when the game does not say.
+function Compat.IsWellFed()
+	local name = spellName(WELL_FED)
+	if not name or not (C_UnitAuras and C_UnitAuras.GetAuraDataByIndex) then
+		return nil
+	end
+	local hidden = false
+	for i = 1, MOST_BUFFS do
+		local ok, aura = pcall(C_UnitAuras.GetAuraDataByIndex, "player", i, "HELPFUL")
+		if not ok or Compat.IsSecret(aura) then
+			return nil
+		end
+		if type(aura) ~= "table" then
+			break
+		end
+		if Compat.IsSecret(aura.name) then
+			hidden = true
+		elseif aura.name == name then
+			return true
+		end
+	end
+	if hidden then
+		return nil
+	end
+	return false
+end
+
 local function containerSlots(bag)
 	local getter = (C_Container and C_Container.GetContainerNumSlots) or GetContainerNumSlots
 	return Compat.Number(Compat.Call(getter, bag)) or 0

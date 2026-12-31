@@ -34,6 +34,7 @@ and look for errors. `/trailstone report` keeps the first three.
 | `Sync.lua`, `Road.lua`, `Crossroads.lua` | Finds the current step and the next route |
 | `Trips.lua`, `Flights.lua`, `Path.lua`, `Places.lua`, `Waypoint.lua` | Travel, flight paths, people on another floor, map pins |
 | `Homes.lua` | Which inn to set the hearthstone at, from what is left of the route |
+| `Food.lua` | Cooked food in the bags that gives more experience, said at a hunt |
 | `Card.lua`, `Arrow.lua`, `Viewer.lua`, `Config.lua`, `SkillsWindow.lua`, `Minimap.lua` | The windows and the minimap button |
 | `Combat.lua` | What the windows do in a fight |
 | `Skin.lua` | Colors, fonts, and every shared control |

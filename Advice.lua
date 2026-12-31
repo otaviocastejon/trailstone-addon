@@ -273,6 +273,12 @@ function ns:GetNeeds()
 		add(risky)
 	end
 
+	local calm = not Compat.InInstance() and not (InCombatLockdown and InCombatLockdown())
+	local food = calm and self.Food:Need()
+	if food then
+		add(food)
+	end
+
 	local pending = self.Skills:Count()
 	local trainer = pending > 0 and self.Trainers:FindNearest("class")
 	if trainer then
@@ -292,7 +298,6 @@ function ns:GetNeeds()
 	end
 
 	-- Said until the player looks at it or waves it off, and never as something new in a fight.
-	local calm = not Compat.InInstance() and not (InCombatLockdown and InCombatLockdown())
 	local class = calm and self.ClassQuests:Need()
 	if class then
 		add(class)

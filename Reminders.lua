@@ -16,6 +16,7 @@ Reminders.kinds = {
 	{ id = "gear", name = "Repairs and full bags", needs = { "repair", "bags", "junk" } },
 	{ id = "skills", name = "Skills, talents, and professions", needs = { "skills", "weapon", "ride", "talents", "profession", "pace" } },
 	{ id = "recipes", name = "Recipes for your professions", needs = { "recipe" } },
+	{ id = "food", name = "Food that gives more XP", needs = { "food" } },
 	{ id = "class", name = "Class quests", needs = { "classQuest" } },
 	{ id = "upgrades", name = "Better gear", needs = { "upgrade", "bagUpgrade" } },
 	{ id = "keep", name = "Things to keep for later", needs = { "keep", "sell" } },
