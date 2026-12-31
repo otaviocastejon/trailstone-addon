@@ -11,50 +11,29 @@ local Skin = ns.Skin
 local math_sqrt = math.sqrt
 local math_sin = math.sin
 local math_cos = math.cos
-local MINIMAP_PIN_SIZE = 17
-local WORLD_PIN_SIZE = 16
-local OTHER_PIN_SIZE = 11
 local EDGE_PAD = 8
--- The ring art leaves a hole of just this share for the icon.
-local RING = 2.1
 local MEDIA = "Interface\\AddOns\\Trailstone\\Media\\"
+local DARK = { 0.05, 0.05, 0.06 }
 
-local ACTION_ICON = {
-	accept = "Interface\\GossipFrame\\AvailableQuestIcon",
-	turnin = "Interface\\GossipFrame\\ActiveQuestIcon",
-	talk = "Interface\\GossipFrame\\GossipGossipIcon",
-	kill = "Interface\\Icons\\Ability_DualWield",
-	collect = "Interface\\Icons\\INV_Misc_Bag_10",
-	fly = "Interface\\Icons\\Ability_Mount_Wyvern_01",
-	boat = "Interface\\Icons\\INV_Misc_Anchor",
-	zeppelin = "Interface\\Icons\\INV_Misc_EngGizmos_06",
-	tram = "Interface\\Icons\\INV_Misc_Gear_01",
-	hearth = "Interface\\Icons\\INV_Misc_Rune_01",
+-- A stone stands on the place with its foot, so the game's own mark below stays readable.
+-- Sizes in units: the picture, the part the pointer feels, the foot under the middle, the sign and its height above the middle.
+local STONE = { size = 36, width = 26, height = 34, foot = 14.4, sign = 18.6, signUp = 4.8 }
+-- On the minimap a coin, its middle on the place. The disc fills 30 of the 32 points of its picture.
+local DISC = 32 / 30
+local COIN = { edge = 23, fill = 19.4, sign = 14.4, nubAt = 11.5, nubEdge = 8, nubFill = 5 }
+local DOT = { spot = { edge = 12, fill = 8 }, bend = { edge = 8.4, fill = 5 } }
+-- Where the game puts a mark of its own, the stone stands a little higher.
+local LIFT = 9
+local LIFTED = { accept = true, turnin = true, kill = true, collect = true, talk = true, fly = true }
+local POINTED_AT = 1.15
+
+local ACTION_SIGN = {
+	accept = "accept", turnin = "turnin", talk = "talk", kill = "kill", collect = "collect",
+	fly = "fly", boat = "boat", zeppelin = "zeppelin", tram = "tram", hearth = "hearth",
 }
-local SERVICE_ICON = {
-	repair = "Interface\\Icons\\Trade_BlackSmithing",
-	corpse = "Interface\\Icons\\INV_Misc_Bone_HumanSkull_01",
-	spirit = "Interface\\Icons\\Spell_Holy_Resurrection",
-	vendor = "Interface\\Icons\\INV_Misc_Coin_01",
-	inn = "Interface\\Icons\\INV_Misc_Rune_01",
-	flight = "Interface\\Icons\\Ability_Mount_Wyvern_01",
-	food = "Interface\\Icons\\INV_Misc_Food_15",
-	ammo = "Interface\\Icons\\INV_Ammo_Arrow_02",
-	class = "Interface\\GossipFrame\\TrainerGossipIcon",
-}
-local PROFESSION_ICON = {
-	Alchemy = "Interface\\Icons\\Trade_Alchemy",
-	Blacksmithing = "Interface\\Icons\\Trade_BlackSmithing",
-	Enchanting = "Interface\\Icons\\Trade_Engraving",
-	Engineering = "Interface\\Icons\\Trade_Engineering",
-	Herbalism = "Interface\\Icons\\Trade_Herbalism",
-	Leatherworking = "Interface\\Icons\\Trade_LeatherWorking",
-	Mining = "Interface\\Icons\\Trade_Mining",
-	Skinning = "Interface\\Icons\\INV_Misc_Pelt_Wolf_01",
-	Tailoring = "Interface\\Icons\\Trade_Tailoring",
-	Cooking = "Interface\\Icons\\INV_Misc_Food_15",
-	["First Aid"] = "Interface\\Icons\\Spell_Holy_SealOfSacrifice",
-	Fishing = "Interface\\Icons\\Trade_Fishing",
+local SERVICE_SIGN = {
+	repair = "repair", corpse = "corpse", spirit = "spirit", vendor = "vendor", inn = "hearth", flight = "fly",
+	food = "food", ammo = "ammo", class = "trainer", profession = "trainer",
 }
 
 local outdoorRadius = {
@@ -174,75 +153,86 @@ local function worldMapOpen()
 	return WorldMapFrame and WorldMapFrame.IsShown and WorldMapFrame:IsShown()
 end
 
-local function ensurePin(name, parent, size)
+-- The job first. Whose pin it is comes last.
+local function showTooltip(self)
+	if not GameTooltip then
+		return
+	end
+	GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+	-- The pin marks the errand while one is running, not the step behind it.
+	local info = ns.nav and ns.DescribeTrainerNav and ns:DescribeTrainerNav()
+	if not info then
+		local step = ns:GetLiveStep()
+		info = step and ns:DescribeStep(step)
+	end
+	if info and info.headline then
+		GameTooltip:SetText(info.headline, 1, 1, 1, 1, true)
+		if ns.nav and info.detail then
+			GameTooltip:AddLine(info.detail, 0.8, 0.8, 0.83, true)
+		end
+	else
+		GameTooltip:SetText(L["Trailstone"])
+	end
+	local way = ns.nav and ns.Trips:Say(ns.Trips:Current())
+	if way then
+		GameTooltip:AddLine(way, 0.8, 0.8, 0.83, true)
+	elseif info and info.way then
+		GameTooltip:AddLine(info.way, 0.8, 0.8, 0.83, true)
+	end
+	if not ns.nav and self.spot and self.spot.targets then
+		GameTooltip:AddLine(ns:SayList(self.spot.targets), 0.8, 0.8, 0.83, true)
+	end
+	if info and info.headline then
+		GameTooltip:AddLine(L["Trailstone"], 0.6, 0.62, 0.67)
+	end
+	GameTooltip:Show()
+end
+
+local function ensurePin(name, parent)
 	local pin = _G[name]
 	if not pin then
 		pin = CreateFrame("Frame", name, parent)
 	end
 	pin:SetParent(parent)
-	pin:SetSize(size, size)
-	pin:SetFrameStrata("HIGH")
-	pin:SetFrameLevel(80)
+	pin:SetFrameStrata("TOOLTIP")
 	pin:EnableMouse(true)
-	if pin.glow then
-		pin.glow:Hide()
-	end
-	if pin.dot then
-		pin.dot:Hide()
-	end
-	if not pin.icon then
-		pin.icon = pin:CreateTexture(nil, "ARTWORK")
-	end
-	pin.icon:SetAllPoints()
-	pin.icon:Show()
-	-- The game has its own quest marks on the map. The ring says this one is ours.
-	if not pin.ring then
-		pin.rim = pin:CreateTexture(nil, "BACKGROUND", nil, 1)
-		pin.rim:SetTexture(MEDIA .. "ring-edge.tga")
-		pin.rim:SetPoint("CENTER")
-		pin.ring = pin:CreateTexture(nil, "BACKGROUND", nil, 2)
-		pin.ring:SetTexture(MEDIA .. "ring-fill.tga")
-		pin.ring:SetPoint("CENTER")
-		if pin.CreateMaskTexture and pin.icon.AddMaskTexture then
-			local round = pin:CreateMaskTexture()
-			round:SetTexture("Interface\\CharacterFrame\\TempPortraitAlphaMask", "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
-			round:SetAllPoints(pin.icon)
-			pin.icon:AddMaskTexture(round)
+	-- A pin made by an older version keeps its pictures. They must not show under the new ones.
+	for _, old in ipairs({ "glow", "dot", "icon", "ring", "rim" }) do
+		if pin[old] then
+			pin[old]:Hide()
 		end
 	end
-	pin.rim:SetSize(size * RING, size * RING)
-	pin.ring:SetSize(size * RING, size * RING)
-	pin:SetAlpha(1)
+	if not pin.sign then
+		local function layer(name, level, sub)
+			pin[name] = pin:CreateTexture(nil, level, nil, sub)
+			pin[name]:SetPoint("CENTER")
+		end
+		layer("edge", "BACKGROUND", 1)
+		layer("fill", "BACKGROUND", 2)
+		layer("core", "BORDER", 1)
+		layer("sign", "ARTWORK", 1)
+		layer("nubEdge", "OVERLAY", 1)
+		layer("nubFill", "OVERLAY", 2)
+		for _, part in ipairs({ "nubEdge", "nubFill" }) do
+			pin[part]:SetTexture(MEDIA .. "coin")
+			pin[part]:Hide()
+		end
+		pin.edge:SetVertexColor(DARK[1], DARK[2], DARK[3], 0.95)
+		pin.core:SetVertexColor(DARK[1], DARK[2], DARK[3])
+		pin.nubEdge:SetVertexColor(DARK[1], DARK[2], DARK[3])
+	end
+	-- Paint everything again: the pictures may be from before a reload.
+	pin.shape, pin.signName, pin.red = nil, nil, nil
 	pin:SetScript("OnEnter", function(self)
-		if not GameTooltip then
-			return
-		end
-		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-		GameTooltip:SetText(L["Trailstone"])
-		-- The pin marks the errand while one is running, not the step behind it.
-		local info = ns.nav and ns.DescribeTrainerNav and ns:DescribeTrainerNav()
-		if not info then
-			local step = ns:GetLiveStep()
-			info = step and ns:DescribeStep(step)
-		end
-		if info and info.headline then
-			GameTooltip:AddLine(info.headline, 1, 1, 1, true)
-			if ns.nav and info.detail then
-				GameTooltip:AddLine(info.detail, 0.8, 0.8, 0.83, true)
-			end
-		end
-		local way = ns.nav and ns.Trips:Say(ns.Trips:Current())
-		if way then
-			GameTooltip:AddLine(way, 0.8, 0.8, 0.83, true)
-		elseif info and info.way then
-			GameTooltip:AddLine(info.way, 0.8, 0.8, 0.83, true)
-		end
-		if not ns.nav and self.spot and self.spot.targets then
-			GameTooltip:AddLine(ns:SayList(self.spot.targets), 0.8, 0.8, 0.83, true)
-		end
-		GameTooltip:Show()
+		self.pointed = true
+		showTooltip(self)
 	end)
-	pin:SetScript("OnLeave", function()
+	-- A pin that is hidden under the pointer hears no leave.
+	pin:SetScript("OnHide", function(self)
+		self.pointed = false
+	end)
+	pin:SetScript("OnLeave", function(self)
+		self.pointed = false
 		if GameTooltip then
 			GameTooltip:Hide()
 		end
@@ -293,41 +283,94 @@ local function minimapScreenCenter()
 	return cx * scale, cy * scale, width * scale, scale
 end
 
-local function isGameIcon(texture)
-	return type(texture) == "string" and texture:find("Interface\\Icons\\", 1, true) == 1
-end
-
-local function pinTexture()
+local function signFor(spot)
+	if spot and spot.flight then
+		return "fly"
+	end
 	if ns.nav then
-		if ns.nav.kind == "profession" then
-			return PROFESSION_ICON[ns.nav.skill] or "Interface\\Icons\\INV_Misc_Note_02"
-		end
-		return SERVICE_ICON[ns.nav.kind] or "Interface\\Icons\\INV_Misc_Bag_08"
-	end
-	local step = (ns.GetLiveStep and ns:GetLiveStep()) or (ns.GetCurrentStep and ns:GetCurrentStep())
-	local action = step and step.action
-	if action and ACTION_ICON[action] then
-		return ACTION_ICON[action]
-	end
-	if step and step.confirm then
-		return "Interface\\Icons\\INV_Misc_Note_01"
-	end
-	return "Interface\\Icons\\INV_Misc_Map_01"
-end
-
-local function paintPin(pin)
-	if not pin or not pin.icon then
-		return
+		return SERVICE_SIGN[ns.nav.kind] or "vendor"
 	end
 	-- A point to pass is a place on the map, not the work at the end of the way.
-	local texture = pin.spot and pin.spot.flight and SERVICE_ICON.flight or not ns.nav and pin.spot and pin.spot.passing and "Interface\\Icons\\INV_Misc_Map_01" or pinTexture()
-	local accent = Skin.colors.arrow
-	pin.ring:SetVertexColor(accent[1], accent[2], accent[3])
-	pin.icon:SetTexture(texture)
-	if isGameIcon(texture) then
-		pin.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
-	else
-		pin.icon:SetTexCoord(0, 1, 0, 1)
+	if spot and spot.passing then
+		return "pass"
+	end
+	local step = (ns.GetLiveStep and ns:GetLiveStep()) or (ns.GetCurrentStep and ns:GetCurrentStep())
+	return step and (ACTION_SIGN[step.action] or step.confirm and "confirm") or "pass"
+end
+
+local function sizeStone(pin, grow)
+	-- It grows from its foot, so it stays on the place.
+	local up = STONE.foot * (grow - 1)
+	pin:SetSize(STONE.width, STONE.height)
+	for _, part in ipairs({ "edge", "fill", "core" }) do
+		pin[part]:SetSize(STONE.size * grow, STONE.size * grow)
+		pin[part]:SetPoint("CENTER", 0, up)
+	end
+	pin.sign:SetSize(STONE.sign * grow, STONE.sign * grow)
+	pin.sign:SetPoint("CENTER", 0, up + STONE.signUp * grow)
+end
+
+local function sizeDisc(pin, size)
+	pin:SetSize(size.edge, size.edge)
+	pin.edge:SetSize(size.edge * DISC, size.edge * DISC)
+	pin.fill:SetSize(size.fill * DISC, size.fill * DISC)
+	for _, part in ipairs({ "edge", "fill", "sign" }) do
+		pin[part]:SetPoint("CENTER", 0, 0)
+	end
+	if size.sign then
+		pin.sign:SetSize(size.sign, size.sign)
+	end
+end
+
+-- shape: "stone" is where to go now, "hollow" where to go after that, "coin" the minimap, "spot" and "bend" the dots.
+-- Asked many times a second, so only what changed is painted.
+local function paintPin(pin, shape)
+	local stone = shape == "stone" or shape == "hollow"
+	local signed = stone or shape == "coin"
+	local grow = stone and pin.pointed and POINTED_AT or 1
+	local color = Skin.colors.arrow
+	local fresh = pin.shape ~= shape
+	if fresh then
+		pin.edge:SetTexture(MEDIA .. (stone and "pin-edge" or "coin"))
+		pin.fill:SetTexture(MEDIA .. (stone and "pin-fill" or "coin"))
+		pin.core:SetTexture(MEDIA .. "pin-core")
+		pin.core:SetShown(shape == "hollow")
+		pin.sign:SetShown(signed)
+		if not stone then
+			sizeDisc(pin, shape == "coin" and COIN or DOT[shape])
+		end
+	end
+	if stone and (fresh or pin.grown ~= grow) then
+		sizeStone(pin, grow)
+	end
+	if fresh or pin.red ~= color[1] or pin.green ~= color[2] or pin.blue ~= color[3] then
+		pin.red, pin.green, pin.blue = color[1], color[2], color[3]
+		pin.fill:SetVertexColor(color[1], color[2], color[3])
+		pin.nubFill:SetVertexColor(color[1], color[2], color[3])
+		local ink = shape == "hollow" and color or DARK
+		pin.sign:SetVertexColor(ink[1], ink[2], ink[3])
+	end
+	pin.shape, pin.grown = shape, grow
+	local sign = signed and signFor(pin.spot) or nil
+	if sign and pin.signName ~= sign then
+		pin.signName = sign
+		pin.sign:SetTexture(MEDIA .. "sign-" .. sign)
+	end
+end
+
+-- A place outside the minimap: a small point on the rim of the coin, on the side where the place is.
+local function paintNub(pin, east, up)
+	local beyond = east ~= nil
+	if beyond then
+		pin.nubEdge:SetPoint("CENTER", east * COIN.nubAt, up * COIN.nubAt)
+		pin.nubFill:SetPoint("CENTER", east * COIN.nubAt, up * COIN.nubAt)
+	end
+	if pin.beyond ~= beyond then
+		pin.beyond = beyond
+		pin.nubEdge:SetSize(COIN.nubEdge * DISC, COIN.nubEdge * DISC)
+		pin.nubFill:SetSize(COIN.nubFill * DISC, COIN.nubFill * DISC)
+		pin.nubEdge:SetShown(beyond)
+		pin.nubFill:SetShown(beyond)
 	end
 end
 
@@ -350,15 +393,13 @@ end
 
 function Waypoint:Create()
 	if UIParent then
-		self.minimapPin = ensurePin("TrailstoneMinimapPin", UIParent, MINIMAP_PIN_SIZE)
-		self.minimapPin:SetFrameStrata("TOOLTIP")
+		self.minimapPin = ensurePin("TrailstoneMinimapPin", UIParent)
 		self.minimapPin:SetFrameLevel(200)
 		self.minimapPin:Hide()
 	end
 	local canvas = worldMapCanvas()
 	if canvas then
-		self.worldPin = ensurePin("TrailstoneWorldMapPin", canvas, WORLD_PIN_SIZE)
-		self.worldPin:SetFrameStrata("TOOLTIP")
+		self.worldPin = ensurePin("TrailstoneWorldMapPin", canvas)
 		self.worldPin:Hide()
 	end
 	if not self.ticker then
@@ -401,7 +442,8 @@ function Waypoint:UpdateMinimap(point)
 
 	local radius = viewRadius()
 	local dist = math_sqrt(east * east + up * up)
-	if dist > radius then
+	local beyond = dist > radius
+	if beyond then
 		local scale = radius / dist
 		east = east * scale
 		up = up * scale
@@ -422,11 +464,21 @@ function Waypoint:UpdateMinimap(point)
 	pin:ClearAllPoints()
 	pin:SetPoint("CENTER", UIParent, "BOTTOMLEFT", cx + east * pixels, cy + up * pixels)
 	pin.spot = point
-	paintPin(pin)
+	paintPin(pin, "coin")
+	paintNub(pin, beyond and east / radius or nil, beyond and up / radius or nil)
 	pin:Show()
 end
 
-local function placeOnMap(pin, point)
+-- The map draws its canvas larger while the player looks closer. The game's own marks undo that, and so do ours.
+local function canvasScale()
+	local scale = frameNumber(WorldMapFrame, "GetCanvasScale")
+	return scale and scale > 0 and scale or 1
+end
+
+-- Over which other pins each one lies.
+local LEVEL = { stone = 84, hollow = 82, spot = 80, bend = 80 }
+
+local function placeOnMap(pin, point, shape)
 	local canvas = worldMapCanvas()
 	if not pin or not canvas then
 		return
@@ -447,15 +499,26 @@ local function placeOnMap(pin, point)
 		pin:Hide()
 		return
 	end
-	pin:ClearAllPoints()
-	pin:SetPoint("CENTER", canvas, "TOPLEFT", (x / 100) * width, -(y / 100) * height)
+	local scale = canvasScale()
+	if pin.undone ~= scale then
+		pin.undone = scale
+		pin:SetScale(1 / scale)
+	end
 	pin.spot = point
-	paintPin(pin)
+	paintPin(pin, shape)
+	pin:SetFrameLevel(LEVEL[shape])
+	local up = 0
+	if shape == "stone" or shape == "hollow" then
+		up = STONE.foot + (LIFTED[pin.signName] and LIFT or 0)
+	end
+	-- Distances count in the pin's own scale.
+	pin:ClearAllPoints()
+	pin:SetPoint("CENTER", canvas, "TOPLEFT", (x / 100) * width * scale, -(y / 100) * height * scale + up)
 	pin:Show()
 end
 
 function Waypoint:UpdateWorldMap(point)
-	placeOnMap(self.worldPin, point)
+	placeOnMap(self.worldPin, point, "stone")
 end
 
 function Waypoint:Update()
@@ -478,24 +541,28 @@ function Waypoint:Update()
 	end
 	self:UpdateMinimap(point)
 	self:UpdateWorldMap(point)
-	self:UpdateOtherPins(not ns.nav and ns:GetLiveStep())
+	self:UpdateOtherPins(not ns.nav and ns:GetLiveStep(), point.flight)
 end
 
--- The other places of a hunt, smaller and fainter than the one the arrow takes.
-function Waypoint:UpdateOtherPins(step)
+-- The rest of the way, and the other places of a hunt, as dots. A place that comes after a flight is a hollow stone.
+function Waypoint:UpdateOtherPins(step, flight)
 	self.otherPins = self.otherPins or {}
-	local spots = step and worldMapOpen() and ns:OtherSpots(step) or {}
-	-- The arrow leads to a flight master first, so the place itself gets a small pin.
-	if step and worldMapOpen() and ns.Trips:Point() then
-		spots[#spots + 1] = ns:StepPoint(step)
+	local open = worldMapOpen()
+	local spots = step and open and ns:OtherSpots(step) or {}
+	local passing = step and open and ns:NextOnPath(step) and true or false
+	local after
+	if flight and open then
+		after = ns.nav or step and ns:StepPoint(step) or nil
+		spots[#spots + 1] = after
 	end
 	for i = 1, #spots do
+		local spot = spots[i]
 		if not self.otherPins[i] and worldMapCanvas() then
-			self.otherPins[i] = ensurePin("TrailstoneWorldMapSpot" .. i, worldMapCanvas(), OTHER_PIN_SIZE)
-			self.otherPins[i]:SetAlpha(0.7)
+			self.otherPins[i] = ensurePin("TrailstoneWorldMapSpot" .. i, worldMapCanvas())
 		end
 		if self.otherPins[i] then
-			placeOnMap(self.otherPins[i], spots[i])
+			local last = spot == after or (passing and not flight and spot == step.gotoPoint)
+			placeOnMap(self.otherPins[i], spot, last and "hollow" or passing and "bend" or "spot")
 		end
 	end
 	for i = #spots + 1, #self.otherPins do
