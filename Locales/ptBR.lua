@@ -208,6 +208,7 @@ L["Guiding to %s in %s. Training costs %s."] = "Guiando até %s em %s. O treino 
 L["Guiding to %s in %s. Open the trainer for the recipe costs."] = "Guiando até %s em %s. Abra o instrutor para ver o custo das receitas."
 L["No primary profession yet. A gathering skill pays off while you level."] = "Nenhuma profissão primária ainda. Uma de coleta rende enquanto você sobe de nível."
 L["%s is ready for %s. Train it for about %s."] = "%s já pode ir para %s. O treino custa cerca de %s."
+L["%s is ready for %s."] = "%s já pode ir para %s."
 L["%s is %d. On this map, aim for about %d."] = "%s está em %d. Neste mapa, mire em cerca de %d."
 L["Skills to learn"] = "Habilidades para aprender"
 L["Ready at your class trainer."] = "Prontas no seu instrutor de classe."

@@ -89,10 +89,11 @@ local GATHER_GUIDE = {
 	},
 }
 
+-- In copper, at a trainer: 5 silver, 50 silver, 5 gold. Good standing makes it a little cheaper.
 local RANK_COST = {
-	[75] = 50000,
-	[150] = 500000,
-	[225] = 500000,
+	[75] = 500,
+	[150] = 5000,
+	[225] = 50000,
 }
 
 local ZONE_TARGET = {
@@ -284,12 +285,25 @@ function Professions:RankNeed(skill, level)
 		return "Journeyman", RANK_COST[75]
 	end
 	if skill.maxRank <= 150 and skill.rank >= 125 and level >= 20 then
-		return "Expert", RANK_COST[150]
+		-- Cooking, First Aid, and Fishing go on with a book and a quest, not at the trainer.
+		return "Expert", not SECONDARY[skill.name] and RANK_COST[150] or nil
 	end
 	if skill.maxRank <= 225 and skill.rank >= 200 and level >= 35 then
-		return "Artisan", RANK_COST[225]
+		return "Artisan", not SECONDARY[skill.name] and RANK_COST[225] or nil
 	end
 	return nil
+end
+
+-- "Tailoring is ready for Journeyman", with the price when a trainer teaches it.
+function Professions:ReadyText(skill, level)
+	local rankName, cost = self:RankNeed(skill, level)
+	if not rankName then
+		return nil
+	end
+	if not cost then
+		return L["%s is ready for %s."]:format(L[skill.name], L[rankName])
+	end
+	return L["%s is ready for %s. Train it for about %s."]:format(L[skill.name], L[rankName], ns:FormatMoney(cost))
 end
 
 function Professions:ProfessionTrainCost(skill)
@@ -413,10 +427,10 @@ function Professions:Need()
 	for i = 1, #list do
 		local skill = list[i]
 		if skill.primary then
-			local rankName, rankCost = self:RankNeed(skill, level)
-			if rankName then
+			local ready = self:ReadyText(skill, level)
+			if ready then
 				return {
-					id = "profession", text = L["%s is ready for %s. Train it for about %s."]:format(L[skill.name], L[rankName], ns:FormatMoney(rankCost)),
+					id = "profession", text = ready,
 					action = "profession", target = skill.name,
 				}
 			end

@@ -191,19 +191,6 @@ goto 1421 44.20 39.80
 
 step
 only Horde
-note Take the recipe samples to Master Apothecary Faranell in Undercity.
-turnin 447
-goto 1458 48.80 69.30
-
-step
-only Horde
-note Take A Recipe for Death from Master Apothecary Faranell.
-after 447
-accept 450
-goto 1458 48.80 69.30
-
-step
-only Horde
 note Deliver the Deathstalker report to Hadrec.
 turnin 449
 goto 1421 43.40 40.90
@@ -243,6 +230,12 @@ goto 1421 42.80 40.90
 
 step
 only Horde
+note Accept The Dead Fields from Hadrec.
+accept 437
+goto 1421 43.40 40.90
+
+step
+only Horde
 note Recover Arugal's spellbooks from the farm north of the bridge.
 collect 422
 goto 1421 52.80 28.60
@@ -255,73 +248,16 @@ goto 1421 53.40 12.60
 
 step
 only Horde
-note Ask Rane for the hunt on Ivar the Foul.
-optional
-accept 425
-goto 1421 53.46 13.44
+note Take Wild Eyes from Quinn Yorick.
+after 430
+accept 91920
+goto 1421 53.40 12.60
 
 step
 only Horde
-note Kill Ivar the Foul at the northern farm.
-kill 425
-goto 1421 51.50 13.90
-
-step
-only Horde
-note Return Ivar's defeat to Rane Yorick.
-turnin 425
-goto 1421 53.46 13.44
-
-step
-only Horde
-note Return the first Arugal findings to Dalar.
-turnin 422
-goto 1421 44.20 39.80
-
-step
-only Horde
-note Take Arugal's Folly's next step from Dalar Dawnweaver.
-after 422
-accept 423
-goto 1421 44.20 39.80
-
-step
-only Horde
-note Take Zinge's Delivery to Apothecary Zinge in Undercity.
-turnin 1359
-goto 1458 50.10 68.00
-
-step
-only Horde
-note Take Sample for Helbrim from Apothecary Zinge.
-after 1359
-accept 1358
-goto 1458 50.10 68.00
-
-step
-only Horde
-note Loot shackles from the worgen east of the road for Dalar.
-collect 423
-goto 1421 57.83 44.67
-
-step
-only Horde
-note Return the second Arugal report to Dalar.
-turnin 423
-goto 1421 44.20 39.80
-
-step
-only Horde
-note Take Arugal's Folly's later step from Dalar Dawnweaver.
-after 423
-accept 424
-goto 1421 44.20 39.80
-
-step
-only Horde
-note Accept The Dead Fields from Hadrec.
-accept 437
-goto 1421 43.40 40.90
+note Collect murloc eyes from the Vile Fin murlocs on the shore east of Quinn.
+collect 91920
+goto 1421 57.60 20.00
 
 step
 only Horde
@@ -344,6 +280,58 @@ goto 1421 43.40 40.90
 
 step
 only Horde
+note Return the first Arugal findings to Dalar.
+turnin 422
+goto 1421 44.20 39.80
+
+step
+only Horde
+note Take Arugal's Folly's next step from Dalar Dawnweaver.
+after 422
+accept 423
+goto 1421 44.20 39.80
+
+step
+only Horde
+note Bring the murloc eyes to Apothecary Renferrel.
+turnin 91920
+goto 1421 42.80 40.90
+
+step
+only Horde
+note Take the second potion for Quinn from Apothecary Renferrel.
+after 91920
+accept 91921
+goto 1421 42.80 40.90
+
+step
+only Horde
+note Take the second potion to Quinn Yorick.
+turnin 91921
+goto 1421 53.40 12.60
+
+step
+only Horde
+note Ask Rane for the hunt on Ivar the Foul.
+after 91921
+optional
+accept 425
+goto 1421 53.46 13.44
+
+step
+only Horde
+note Kill Ivar the Foul at the northern farm.
+kill 425
+goto 1421 51.50 13.90
+
+step
+only Horde
+note Return Ivar's defeat to Rane Yorick.
+turnin 425
+goto 1421 53.46 13.44
+
+step
+only Horde
 note Search the Decrepit Ferry east of the Sepulcher.
 turnin 438
 goto 1421 58.50 34.90
@@ -357,6 +345,12 @@ goto 1421 58.50 34.90
 
 step
 only Horde
+note Loot shackles from the worgen east of the road for Dalar.
+collect 423
+goto 1421 57.83 44.67
+
+step
+only Horde
 note Return Deliah's ring to Hadrec.
 turnin 439
 goto 1421 43.40 40.90
@@ -367,6 +361,45 @@ note Take The Engraved Ring from Hadrec.
 after 439
 accept 440
 goto 1421 43.40 40.90
+
+step
+only Horde
+note Return the second Arugal report to Dalar.
+turnin 423
+goto 1421 44.20 39.80
+
+step
+only Horde
+note Take Arugal's Folly's later step from Dalar Dawnweaver.
+after 423
+accept 424
+goto 1421 44.20 39.80
+
+step
+only Horde
+note Take Rot Hide Ichor from Apothecary Renferrel if Fenris is open.
+after 439
+accept 443
+goto 1421 42.80 40.90
+
+step
+only Horde
+note Collect Rot Hide ichor from Fenris Isle's gnolls.
+collect 443
+goto 1421 65.80 24.60
+
+step
+only Horde
+note Return Rot Hide Ichor to Apothecary Renferrel.
+turnin 443
+goto 1421 42.80 40.90
+
+step
+only Horde
+note Take Rot Hide Origins from Apothecary Renferrel.
+after 443
+accept 444
+goto 1421 42.80 40.90
 
 step
 only Horde
@@ -396,41 +429,29 @@ goto 1458 62.00 43.00
 
 step
 only Horde
-note Find Valdred near the Greymane Wall and collect his hands.
-collect 530
-goto 1421 45.20 83.90
+note Take the recipe samples to Master Apothecary Faranell in Undercity.
+turnin 447
+goto 1458 48.80 69.30
 
 step
 only Horde
-note Return Valdred's hands to Raleigh Andrean.
-turnin 530
-goto 1458 62.00 43.00
+note Take A Recipe for Death from Master Apothecary Faranell.
+after 447
+accept 450
+goto 1458 48.80 69.30
 
 step
 only Horde
-note Take Rot Hide Ichor from Apothecary Renferrel if Fenris is open.
-after 439
-accept 443
-goto 1421 42.80 40.90
+note Take Zinge's Delivery to Apothecary Zinge in Undercity.
+turnin 1359
+goto 1458 50.10 68.00
 
 step
 only Horde
-note Collect Rot Hide ichor from Fenris Isle's gnolls.
-collect 443
-goto 1421 65.80 24.60
-
-step
-only Horde
-note Return Rot Hide Ichor to Apothecary Renferrel.
-turnin 443
-goto 1421 42.80 40.90
-
-step
-only Horde
-note Take Rot Hide Origins from Apothecary Renferrel.
-after 443
-accept 444
-goto 1421 42.80 40.90
+note Take Sample for Helbrim from Apothecary Zinge.
+after 1359
+accept 1358
+goto 1458 50.10 68.00
 
 step
 only Horde
@@ -473,50 +494,30 @@ goto 1421 43.40 40.90
 
 step
 only Horde
-note Assault Fenris Isle and take Thule Ravenclaw's head. Bring a group.
-tip Thule is elite. Shadowfang Keep is nearby if you want a dungeon.
-group
-collect 442
-goto 1421 65.70 24.60
-
-step
-only Horde
-note Return Thule's head to Hadrec.
-turnin 442
-goto 1421 43.40 40.90
-
-step
-only Horde
-note Bring the recipe parts to Apothecary Renferrel at the Sepulcher.
-turnin 450
-goto 1421 42.80 40.86
-
-step
-only Horde
-note Apothecary Renferrel has one more delivery for the recipe.
-after 450
-optional
-accept 451
-goto 1421 42.80 40.86
-
-step
-only Horde
-note Collect lake skulker moss, lake creeper moss, and a hardened tumor around Lake Lordamere.
-collect 451
-goto 1421 70.50 35.10 Lake Skulker Moss, Hardened Tumor
-also 1421 76.70 23.41 Lake Creeper Moss, Hardened Tumor
-
-step
-only Horde
-note Return the last recipe collection to Faranell in Undercity.
-turnin 451
-goto 1458 48.80 69.30
-
-step
-only Horde
 note Collect Dalaran pendants in Ambermill.
 collect 479
 goto 1421 60.80 63.70
+
+step
+only Horde
+note Take Berard's Journal from the bookshelf in the inn of Pyrewood Village.
+tip Berard and the villagers are elite. Go with a friend, or sneak in and take only the journal.
+group
+collect 450
+goto 1421 42.98 73.18
+
+step
+only Horde
+note Find Valdred near the Greymane Wall and collect his hands.
+collect 530
+goto 1421 45.20 83.90
+
+step
+only Horde
+note Hearth to the Sepulcher if the stone is bound there.
+tip If the stone is cooling down or bound elsewhere, take the road north.
+hearth 1421 43.20 41.30
+goto 1421 43.20 41.30
 
 step
 only Horde
@@ -534,15 +535,72 @@ goto 1421 44.00 40.90
 
 step
 only Horde
+note Bring Berard's Journal to Apothecary Renferrel at the Sepulcher.
+turnin 450
+goto 1421 42.80 40.86
+
+step
+only Horde
+note Apothecary Renferrel has one more delivery for the recipe.
+after 450
+optional
+accept 451
+goto 1421 42.80 40.86
+
+step
+only Horde
 note Defeat Archmage Ataeric. This is a later fight.
 collect 480
 goto 1421 63.40 64.30
 
 step
 only Horde
+note Finish Dalar's later Arugal work. The last step wants a group.
+tip Bring friends for the Pyrewood shackles.
+group
+collect 424
+goto 1421 58.58 44.86
+
+step
+only Horde
 note Return Ataeric's staff to Allister.
 turnin 480
 goto 1421 44.00 40.90
+
+step
+only Horde
+note Return the later Arugal work to Dalar.
+turnin 424
+goto 1421 44.20 39.80
+
+step
+only Horde
+note Take Arugal Must Die from Dalar Dawnweaver.
+after 424
+optional
+accept 99
+goto 1421 44.20 39.80
+
+step
+only Horde
+note Assault Fenris Isle and take Thule Ravenclaw's head. Bring a group.
+tip Thule is elite. Shadowfang Keep is nearby if you want a dungeon.
+group
+collect 442
+goto 1421 65.70 24.60
+
+step
+only Horde
+note Return Thule's head to Hadrec.
+turnin 442
+goto 1421 43.40 40.90
+
+step
+only Horde
+note Collect lake skulker moss, lake creeper moss, and a hardened tumor around Lake Lordamere.
+collect 451
+goto 1421 70.50 35.10 Lake Skulker Moss, Hardened Tumor
+also 1421 76.70 23.41 Lake Creeper Moss, Hardened Tumor
 
 step
 only Horde
@@ -583,38 +641,21 @@ goto 1421 65.30 24.80
 
 step
 only Horde
+note Return the last recipe collection to Faranell in Undercity.
+turnin 451
+goto 1458 48.80 69.30
+
+step
+only Horde
+note Return Valdred's hands to Raleigh Andrean.
+turnin 530
+goto 1458 62.00 43.00
+
+step
+only Horde
 note Carry the wand to Bethor Iceshard in Undercity.
 turnin 491
 goto 1458 84.20 17.40
-
-step
-only Horde
-note Finish Dalar's later Arugal work. The last step wants a group.
-tip Bring friends for the Pyrewood shackles.
-group
-collect 424
-goto 1421 58.58 44.86
-
-step
-only Horde
-note Hearth to the Sepulcher if the stone is bound there.
-tip If the stone is cooling down or bound elsewhere, take the road north.
-hearth 1421 43.20 41.30
-goto 1421 43.20 41.30
-
-step
-only Horde
-note Return the later Arugal work to Dalar.
-turnin 424
-goto 1421 44.20 39.80
-
-step
-only Horde
-note Take Arugal Must Die from Dalar Dawnweaver.
-after 424
-optional
-accept 99
-goto 1421 44.20 39.80
 
 step
 only Undead

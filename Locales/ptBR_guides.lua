@@ -11435,8 +11435,22 @@ Thule is elite. Shadowfang Keep is nearby if you want a dungeon.
 Thule é de elite. {a209|Shadowfang Keep} fica perto se você quiser uma masmorra.
 Return Thule's head to Hadrec.
 Entregue a cabeça de Thule a Hadrec.
-Bring the recipe parts to Apothecary Renferrel at the Sepulcher.
-Leve os ingredientes da receita a Apothecary Renferrel em {a228|The Sepulcher}.
+Take Berard's Journal from the bookshelf in the inn of Pyrewood Village.
+Pegue {i3255|Berard's Journal} na estante da estalagem de {a204|Pyrewood Village}.
+Berard and the villagers are elite. Go with a friend, or sneak in and take only the journal.
+Berard e os moradores são de elite. Vá com um amigo, ou entre sem ser visto e pegue só o diário.
+Bring Berard's Journal to Apothecary Renferrel at the Sepulcher.
+Leve {i3255|Berard's Journal} a Apothecary Renferrel em {a228|The Sepulcher}.
+Take Wild Eyes from Quinn Yorick.
+Aceite {q91920|Wild Eyes} com Quinn Yorick.
+Collect murloc eyes from the Vile Fin murlocs on the shore east of Quinn.
+Colete olhos de murloc dos murlocs Vile Fin na margem a leste de Quinn.
+Bring the murloc eyes to Apothecary Renferrel.
+Leve os olhos de murloc a Apothecary Renferrel.
+Take the second potion for Quinn from Apothecary Renferrel.
+Pegue a segunda poção para Quinn com Apothecary Renferrel.
+Take the second potion to Quinn Yorick.
+Leve a segunda poção a Quinn Yorick.
 Apothecary Renferrel has one more delivery for the recipe.
 Apothecary Renferrel tem mais uma entrega para a receita.
 Collect lake skulker moss, lake creeper moss, and a hardened tumor around Lake Lordamere.

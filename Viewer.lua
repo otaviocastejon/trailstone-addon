@@ -1508,7 +1508,7 @@ function Viewer:UpdateProfessions()
 		local rankNeed = ns.Professions:RankNeed(skill)
 		local sub = ns.Professions:RankTitle(skill)
 		if rankNeed then
-			sub = L["%s is ready for %s. Train it for about %s."]:format(L[skill.name], L[rankNeed], ns:FormatMoney(select(2, ns.Professions:RankNeed(skill)) or 0))
+			sub = ns.Professions:ReadyText(skill)
 		elseif trainer then
 			sub = trainer.name .. "  ·  " .. trainer.town
 		end

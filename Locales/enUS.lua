@@ -216,6 +216,7 @@ L["Guiding to %s in %s. Training costs %s."] = "Guiding to %s in %s. Training co
 L["Guiding to %s in %s. Open the trainer for the recipe costs."] = "Guiding to %s in %s. Open the trainer for the recipe costs."
 L["No primary profession yet. A gathering skill pays off while you level."] = "No primary profession yet. A gathering skill pays off while you level."
 L["%s is ready for %s. Train it for about %s."] = "%s is ready for %s. Train it for about %s."
+L["%s is ready for %s."] = "%s is ready for %s."
 L["%s is %d. On this map, aim for about %d."] = "%s is %d. On this map, aim for about %d."
 L["Skills to learn"] = "Skills to learn"
 L["Ready at your class trainer."] = "Ready at your class trainer."
