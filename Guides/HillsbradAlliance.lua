@@ -261,6 +261,12 @@ goto 1417 60.20 53.90
 
 step
 only Alliance
+note Kill the Forsaken Courier on the road and loot the sealed folder.
+collect 658
+goto 1417 52.50 61.50
+
+step
+only Alliance
 note Return the sealed folder to Quae.
 turnin 658
 goto 1417 60.20 53.90

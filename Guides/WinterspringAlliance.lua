@@ -29,6 +29,7 @@ step
 only Alliance
 note Take Trouble in Winterspring! from Meggi Peppinrocker in Everlook.
 accept 6603
+unless 5082
 goto 1452 60.70 38.20
 
 step
@@ -99,6 +100,7 @@ only Alliance
 note Take Enraged Wildkin from Harlo Wigglesworth in Everlook.
 opens 53
 accept 6604
+unless 4861
 goto 1452 61.10 38.40
 
 step
@@ -608,6 +610,7 @@ only Alliance
 note Take Sister Pamela from Jessica Redpath in Everlook.
 tip Keep it until the Eastern Plaguelands. Pamela is in Darrowshire.
 accept 5601
+unless 5149
 goto 1452 61.30 39.00
 
 step

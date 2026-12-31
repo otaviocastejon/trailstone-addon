@@ -27,6 +27,7 @@ step
 only Horde
 note Take Regthar Deathgate from Nazgrel when you pass through Orgrimmar.
 accept 1361
+unless 1362
 goto 1454 32.30 35.75
 
 step
@@ -39,6 +40,7 @@ step
 only Horde
 note Take The Kolkar of Desolace from Regthar Deathgate.
 accept 1362
+unless 1365
 goto 1413 45.30 28.40
 
 step
@@ -421,7 +423,13 @@ goto 1443 56.30 59.50
 
 step
 only Horde
-note Kill Gelkis centaurs until the Magram will speak, then find Warug northeast of the Magram village.
+note Kill Gelkis centaurs until the Magram are friendly to you.
+quest 1367
+goto 1443 37.90 85.30
+
+step
+only Horde
+note Find Warug northeast of the Magram village.
 turnin 1367
 goto 1443 75.00 68.00
 

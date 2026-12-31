@@ -28,6 +28,7 @@ step
 only Horde
 note Take Message to Freewind Post from Brave Moonhorn at the top of the Great Lift.
 accept 4542
+unless 4841
 goto 1441 32.20 22.20
 
 step
@@ -383,6 +384,36 @@ goto 1441 77.00 80.00
 also 1441 71.30 72.85
 also 1441 76.96 67.70
 also 1441 82.68 69.09
+
+step
+only Horde
+note Gather rocket car parts from the rubble along the track.
+collect 1110
+goto 1441 79.40 86.70
+
+step
+only Horde
+note Kill Saltstone crystalhides and gazers in the south of the flats.
+kill 1175
+goto 1441 78.30 86.50 Saltstone Crystalhide, Saltstone Gazer
+
+step
+only Horde
+note Kill vultures east of the track for ten hollow bones.
+collect 1176
+goto 1441 83.00 70.70
+
+step
+only Horde
+note Kill tortoises in the north of the flats for nine hardened shells.
+collect 1105
+goto 1441 81.30 52.70
+
+step
+only Horde
+note Kill Saltstone basilisks in the northwest of the flats.
+kill 1175
+goto 1441 75.50 57.40 Saltstone Basilisk
 
 step
 only Horde

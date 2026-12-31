@@ -222,6 +222,12 @@ goto 1411 55.90 74.20
 
 step
 only Horde
+note Kill Shadra at the altar of Shadra'Alor and loot her venom.
+collect 2937
+goto 1425 33.80 73.00
+
+step
+only Horde
 note Bring Shadra's venom to Apothecary Lydon in Tarren Mill.
 turnin 2937
 goto 1424 61.44 19.06

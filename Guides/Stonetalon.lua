@@ -371,6 +371,7 @@ step
 only Horde
 note Take Ziz Fizziks from Sputtervalve when you pass through Ratchet.
 accept 1483
+unless 1093
 goto 1413 62.98 37.22
 
 step

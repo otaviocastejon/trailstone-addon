@@ -354,6 +354,12 @@ goto 1455 38.60 55.40
 step
 only Alliance
 note Listen to Archesonus tell the history of Thaurissan, then speak again.
+quest 3702
+goto 1455 38.60 55.40
+
+step
+only Alliance
+note Speak with Archesonus again.
 turnin 3702
 goto 1455 38.60 55.40
 

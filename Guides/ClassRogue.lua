@@ -13,6 +13,7 @@ only Rogue
 step
 only Human Skyborne Alliance Rogue
 note Take Seek out SI: 7 from Keryn Sylvius in Goldshire.
+unless 2206
 accept 2205
 goto 1429 43.87 65.94
 
@@ -45,6 +46,7 @@ goto 1453 78.31 70.74
 step
 only Dwarf Gnome Rogue
 note Take Road to Salvation from Hogral Bakkan in Kharanos.
+unless 2238
 accept 2218
 goto 1426 47.56 52.61
 
@@ -83,6 +85,7 @@ goto 1455 51.96 14.84
 step
 only NightElf Rogue
 note Take The Apple Falls from Jannok Breezesong in Dolanaar.
+unless 2242
 accept 2241
 goto 1438 56.38 60.14
 

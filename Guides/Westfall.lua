@@ -240,6 +240,12 @@ also 1436 38.09 80.64 Defias Pathstalker, Defias Knuckleduster, Defias Highwayma
 
 step
 only Alliance
+note Finish the red bandanas on the highwaymen and pathstalkers of the southern roads.
+collect 153
+goto 1436 52.10 75.30
+
+step
+only Alliance
 note Turn in the last People's Militia report.
 turnin 14
 goto 1436 56.33 47.52
@@ -300,6 +306,12 @@ also 1436 44.47 8.75 Murloc Coastrunner
 also 1436 27.11 72.74 Murloc Tidehunter, Murloc Oracle
 also 1436 26.97 55.34 Murloc Oracle, Murloc Warrior
 also 1436 24.99 48.88 Murloc Oracle, Murloc Warrior
+
+step
+only Alliance
+note Loot five flasks of oil from the Harvest Watchers in the fields.
+collect 103
+goto 1436 40.00 51.00
 
 step
 only Alliance
@@ -410,9 +422,16 @@ goto 1436 56.33 47.52
 
 step
 only Alliance
-note Speak with the Defias traitor at the foot of the Sentinel Hill tower.
+note Kill the Defias Messenger near Moonbrook and take his message.
+tip He walks along the road. Look around if he is not there.
+collect 142
+goto 1436 45.10 69.30
+
+step
+only Alliance
+note Bring the message to Gryan Stoutmantle.
 turnin 142
-goto 1436 55.60 47.40
+goto 1436 56.33 47.52
 
 step
 only Alliance

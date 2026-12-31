@@ -623,8 +623,14 @@ goto 1424 61.40 20.80
 
 step
 only Horde
-note Speak with Gol'dir in the basement of the Strahnbrad inn.
+note Take the rusted key from Jailor Borhuin in Strahnbrad and free Gol'dir in the basement of the inn.
 tip Jailor Borhuin drops the rusted key.
+quest 503
+goto 1416 60.00 43.80
+
+step
+only Horde
+note Speak with Gol'dir once he is free.
 turnin 503
 goto 1416 60.00 43.80
 
@@ -719,6 +725,7 @@ only Horde
 note Take The Hammer May Fall from Tallow.
 opens 30
 accept 676
+unless 677
 goto 1424 61.80 19.70
 
 step
@@ -727,6 +734,7 @@ note Take The Crown of Will from Sharlindra in Undercity.
 optional
 opens 34
 accept 495
+unless 518
 goto 1458 57.40 93.60
 
 step

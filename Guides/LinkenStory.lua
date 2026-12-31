@@ -26,6 +26,7 @@ goto 1449 63.10 69.10
 
 step
 note Take the next part of It's a Secret to Everybody from the Small Pack.
+tip Then open the Small Pack in your bags and take everything out.
 after 3844
 accept 3845
 goto 1449 63.10 69.10

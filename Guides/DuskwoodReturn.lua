@@ -451,6 +451,7 @@ only Alliance
 note Take The Shamed Lieutenant from Lord Grayson. It ends in Southshore.
 after 98191
 accept 98219
+unless 536
 goto 1453 48.40 50.20
 
 step
@@ -1078,6 +1079,7 @@ note Take the Crimson Crate to Howin Kindfeather east of the excavation if James
 after 98072
 optional
 accept 98240
+unless 98245
 goto 1437 8.60 55.70
 
 step
@@ -1317,6 +1319,7 @@ only Alliance
 note Harlo Barnaby in Menethil wants word sent that Dun Modr still stands.
 opens 25
 accept 472
+unless 304
 goto 1437 10.85 55.90
 
 step

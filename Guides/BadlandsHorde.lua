@@ -48,6 +48,7 @@ goto 1418 2.40 46.00
 step
 only Horde
 note Take Study of the Elements: Rock and Coolant Heads Prevail from Lotwil Veriatus, east of Kargath.
+tip An alchemist can make the Frost Oil. The auction house may have it.
 accept 710
 accept 713
 keep 3829 1 quiet
@@ -134,6 +135,7 @@ goto 1418 25.90 44.90
 step
 only Horde
 note Take Gyro... What? from Lotwil.
+tip An engineer can make the Gyrochronatom. The auction house may have it.
 after 713
 accept 714
 keep 4389 1 quiet
@@ -181,6 +183,12 @@ goto 1418 25.90 44.90
 
 step
 only Horde
+note Kill the Fam'retor Guardian that Lotwil summons and loot the shackles.
+collect 778
+goto 1418 25.90 44.90
+
+step
+only Horde
 note Return Lotwil's shackles.
 turnin 778
 goto 1418 25.90 44.90
@@ -219,8 +227,14 @@ goto 1418 2.90 47.40
 
 step
 only Horde
-note Kill Boss Tho'grun and bring the Sign of the Earth to Gorn.
+note Kill Boss Tho'grun and loot the Sign of the Earth.
 tip He walks the southwest of the Badlands with his ogres.
+collect 782
+goto 1418 12.60 75.50
+
+step
+only Horde
+note Bring the Sign of the Earth to Gorn.
 turnin 782
 goto 1418 2.90 47.40
 

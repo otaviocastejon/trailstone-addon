@@ -908,6 +908,7 @@ only Horde
 note Take Report to Kadrak from Thork.
 opens 17
 accept 6541
+unless 6543
 goto 1413 51.50 30.90
 
 step

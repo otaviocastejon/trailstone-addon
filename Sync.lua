@@ -253,8 +253,21 @@ function ns:OpensAt(step)
 	return nil
 end
 
--- Why a quest this character never took should stop holding the route: "locked", "soon", "drop", "level", "past", or false.
+-- Another quest took the place of this one, so nobody offers it any more. Asking for it again does not help.
+function ns:IsOfferClosed(step)
+	for i = 1, step.unless and #step.unless or 0 do
+		if self.Quest:IsAcceptedOrDone(step.unless[i]) then
+			return true
+		end
+	end
+	return false
+end
+
+-- Why a quest this character never took should stop holding the route: "locked", "soon", "drop", "level", "past", "closed", or false.
 function ns:IsOfferPassed(step, guide, index)
+	if self:IsOfferClosed(step) then
+		return "closed"
+	end
 	if self:IsStepLocked(step) then
 		return "locked"
 	end
@@ -293,10 +306,8 @@ function ns:IsStepCompleteForSync(step, guide, index)
 	if self:IsStepComplete(step, guide) then
 		return true
 	end
-	for i = 1, step.unless and #step.unless or 0 do
-		if self.Quest:IsAcceptedOrDone(step.unless[i]) then
-			return true
-		end
+	if self:IsOfferClosed(step) then
+		return true
 	end
 	if self:IsTravelStep(step) then
 		local mapId = Compat.PlayerMap()

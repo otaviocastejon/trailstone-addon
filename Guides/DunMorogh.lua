@@ -375,6 +375,20 @@ goto 1426 68.70 56.00
 
 step
 only Dwarf Gnome
+note Take Rejold's New Brew from Pilot Bellowfiz.
+opens 8
+accept 415
+unless 413
+goto 1426 49.43 48.00
+
+step
+only Dwarf Gnome
+note Take Rejold's New Brew back to Rejold Barleybrew.
+turnin 415
+goto 1426 30.19 45.73
+
+step
+only Dwarf Gnome
 note Accept The Perfect Stout from Rejold Barleybrew if you are back in Brewnall.
 accept 315
 goto 1426 30.19 45.73
@@ -397,20 +411,6 @@ note Take Shimmer Stout from Rejold Barleybrew.
 opens 8
 after 315
 accept 413
-goto 1426 30.19 45.73
-
-step
-only Dwarf Gnome
-note Take Rejold's New Brew from Pilot Bellowfiz.
-after 315
-opens 8
-accept 415
-goto 1426 49.43 48.00
-
-step
-only Dwarf Gnome
-note Take Rejold's New Brew back to Rejold Barleybrew.
-turnin 415
 goto 1426 30.19 45.73
 
 step

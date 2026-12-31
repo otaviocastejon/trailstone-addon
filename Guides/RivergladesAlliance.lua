@@ -737,6 +737,12 @@ goto 2548 63.50 85.10
 step
 only Alliance
 note Find Marshal Ryan outside the northwest house in Twilight's Shroud.
+quest 94887
+goto 2548 26.20 40.80
+
+step
+only Alliance
+note Speak with Marshal Ryan again.
 turnin 94887
 goto 2548 26.20 40.80
 

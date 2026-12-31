@@ -33,6 +33,7 @@ step
 only Horde
 note Take Neeka Bloodscar from Helgrum the Swift.
 accept 1418
+unless 1420
 goto 1435 47.90 55.20
 
 step

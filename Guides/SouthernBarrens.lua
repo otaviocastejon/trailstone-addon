@@ -143,6 +143,12 @@ goto 1413 44.60 59.20
 
 step
 only Horde
+note Kill Bristlebacks until one drops a blood shard.
+collect 5052
+goto 1413 43.60 51.80
+
+step
+only Horde
 note Bring Mangletooth a blood shard from the quilboar.
 turnin 5052
 goto 1413 44.60 59.20

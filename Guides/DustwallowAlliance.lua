@@ -71,6 +71,7 @@ step
 only Alliance
 note Take Morgan Stern from Angus Stern in Stormwind before the boat.
 accept 1260
+unless 1204
 goto 1453 51.79 93.64
 
 step
@@ -139,6 +140,7 @@ goto 1445 66.40 51.50
 step
 only Alliance
 note Take Soothing Spices from Swamp Eye Jarl at Swamplight Manor, west of Theramore.
+tip He wants three. Helenia Olden sells them in Theramore.
 accept 1218
 keep 3713 3 quiet
 goto 1445 55.40 26.30

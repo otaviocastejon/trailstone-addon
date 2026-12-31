@@ -122,6 +122,7 @@ also 1446 60.79 24.20 Wastewander Bandit, Wastewander Thief
 step
 only Horde
 note Collect five water pouches from the same Wastewander camps.
+tip Bilgewhizzle wants five as well, so ten is best.
 tip Save five extra if Bilgewhizzle still wants them for Zinge's power source.
 collect 1707
 goto 1446 64.40 33.50
@@ -138,6 +139,12 @@ note Take More Wastewander Justice from Chief Engineer Bilgewhizzle.
 after 1690
 accept 1691
 goto 1446 52.40 28.50
+
+step
+only Horde
+note Collect five more water pouches from the Wastewander camps for Bilgewhizzle.
+collect 379
+goto 1446 63.60 31.00
 
 step
 only Horde
@@ -422,6 +429,7 @@ only Horde
 note Take Stoley's Debt from "Sea Wolf" MacKinley in Booty Bay.
 optional
 accept 2872
+unless 2873
 goto 1434 27.78 77.07
 
 step

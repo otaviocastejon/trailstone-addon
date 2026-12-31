@@ -60,6 +60,12 @@ step
 only NightElf
 note Meet the veteran by the broken cannon in Mourning's Rest.
 tip Use the Embroidered Scabbard there to call him.
+quest 92102
+goto 2482 27.50 50.90
+
+step
+only NightElf
+note Speak with the veteran again.
 turnin 92102
 goto 2482 27.50 50.90
 
@@ -67,6 +73,12 @@ step
 only Orc Troll Tauren Horde Skyborne
 note Meet the veteran by the broken cannon in Mourning's Rest.
 tip Use the Embroidered Scabbard there to call him.
+quest 92102
+goto 2482 27.50 50.90
+
+step
+only Orc Troll Tauren Horde Skyborne
+note Speak with the veteran again.
 turnin 92102
 goto 2482 27.50 50.90
 
@@ -74,6 +86,12 @@ step
 only Human Dwarf Gnome Alliance Skyborne
 note Meet the veteran by the broken cannon in Mourning's Rest.
 tip Use the Embroidered Scabbard there to call him.
+quest 93551
+goto 2482 27.50 50.90
+
+step
+only Human Dwarf Gnome Alliance Skyborne
+note Speak with the veteran again.
 turnin 93551
 goto 2482 27.50 50.90
 
@@ -81,6 +99,12 @@ step
 only Undead
 note Meet the veteran by the broken cannon in Mourning's Rest.
 tip Use the Embroidered Scabbard there to call him.
+quest 93551
+goto 2482 27.50 50.90
+
+step
+only Undead
+note Speak with the veteran again.
 turnin 93551
 goto 2482 27.50 50.90
 

@@ -21,6 +21,7 @@ step
 only Orc Troll
 note Speak with Kaltunk at the Valley entrance.
 accept 4641
+unless 788
 goto 1411 43.29 68.53
 
 step

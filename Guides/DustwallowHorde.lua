@@ -250,6 +250,12 @@ goto 1445 40.96 36.69
 
 step
 only Horde
+note Follow Ogron to Paval Reethe and let him ask his questions.
+quest 1273
+goto 1445 42.60 38.10
+
+step
+only Horde
 note Kill Darkfang spiders around Brackenwall and loot the venom Do'gol needs.
 collect 1321
 goto 1445 33.00 22.00
@@ -266,6 +272,12 @@ note Take The Black Shield from Do'gol again.
 after 1321
 accept 1322
 goto 1445 36.53 30.79
+
+step
+only Horde
+note Kill Darkfang Venomspitters east of Brackenwall for six acidic venom sacs.
+collect 1322
+goto 1445 50.10 30.60
 
 step
 only Horde
@@ -288,7 +300,7 @@ goto 1445 36.42 31.88
 
 step
 only Horde
-note Help Ogron question Reethe, then report back to Krog.
+note Report what Reethe said to Krog.
 turnin 1273
 goto 1445 36.40 31.80
 
@@ -400,8 +412,14 @@ goto 1445 37.10 33.10
 
 step
 only Horde
-note Drive Mok'Morokk from the village, then report to Draz'Zilb.
+note Fight Overlord Mok'Morokk until he leaves the village.
 tip Beat him until he gives up. You do not have to kill him.
+quest 1173
+goto 1445 36.30 31.40
+
+step
+only Horde
+note Report to Draz'Zilb that Mok'Morokk is gone.
 turnin 1173
 goto 1445 37.10 33.10
 

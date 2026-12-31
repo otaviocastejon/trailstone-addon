@@ -120,6 +120,7 @@ step
 note Take Little Pamela from Marlene Redpath in the Western Plaguelands.
 tip You do not need it if you already hold Sister Pamela from Jessica Redpath.
 accept 5142
+unless 5149
 goto 1422 49.20 78.60
 
 step
@@ -153,6 +154,7 @@ step
 note Take Uncle Carlin from Pamela Redpath.
 after 5149
 accept 5241
+unless 5211
 goto 1423 31.10 78.00
 
 step
@@ -360,6 +362,11 @@ goto 1423 5.20 35.60
 
 step
 note Sit and listen to Tirion's tale.
+quest 5742
+goto 1423 5.20 35.60
+
+step
+note Speak with Tirion again.
 turnin 5742
 goto 1423 5.20 35.60
 

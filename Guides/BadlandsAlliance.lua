@@ -44,6 +44,7 @@ goto 1418 42.50 52.70
 step
 only Alliance
 note Take Study of the Elements: Rock and Coolant Heads Prevail from Lotwil Veriatus.
+tip An alchemist can make the Frost Oil. The auction house may have it.
 accept 710
 accept 713
 keep 3829 1 quiet
@@ -104,6 +105,7 @@ goto 1418 25.90 44.90
 step
 only Alliance
 note Take Gyro... What? from Lotwil.
+tip An engineer can make the Gyrochronatom. The auction house may have it.
 after 713
 accept 714
 keep 4389 1 quiet
@@ -147,6 +149,12 @@ note Take the next part of This Is Going to Be Hard from Lotwil Veriatus.
 tip Stay for his summon, kill the Fam'retor Guardian, and loot the shackles.
 after 777
 accept 778
+goto 1418 25.90 44.90
+
+step
+only Alliance
+note Kill the Fam'retor Guardian that Lotwil summons and loot the shackles.
+collect 778
 goto 1418 25.90 44.90
 
 step
@@ -317,8 +325,14 @@ goto 1418 61.90 54.20
 
 step
 only Alliance
-note Kill Boss Tho'grun and bring the Sign of the Earth to Garek.
+note Kill Boss Tho'grun and loot the Sign of the Earth.
 tip He walks the southwest of the Badlands with his ogres.
+collect 732
+goto 1418 12.60 75.50
+
+step
+only Alliance
+note Bring the Sign of the Earth to Garek.
 turnin 732
 goto 1418 61.90 54.20
 

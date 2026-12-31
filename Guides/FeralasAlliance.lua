@@ -625,6 +625,7 @@ note Take Jonespyre's Request from Innkeeper Shyria.
 optional
 opens 47
 accept 3788
+unless 3791
 goto 1444 31.00 43.50
 
 step

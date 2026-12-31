@@ -334,6 +334,12 @@ goto 1439 45.00 58.00
 
 step
 only NightElf
+note Find the large red crystal at the foot of the eastern mountains.
+quest 4811
+goto 1439 47.30 48.70
+
+step
+only NightElf
 note Claim the Jai'vhanel bounty from Sentinel Glynda Nal'Shea.
 turnin 98025
 goto 1439 37.70 43.39

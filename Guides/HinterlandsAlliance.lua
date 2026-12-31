@@ -267,6 +267,12 @@ goto 1419 66.90 19.50
 step
 only Alliance
 note Wait for Thadius Grimshade to finish the ritual, then speak with him.
+quest 2992
+goto 1419 66.90 19.50
+
+step
+only Alliance
+note Speak with Thadius Grimshade again.
 turnin 2992
 goto 1419 66.90 19.50
 

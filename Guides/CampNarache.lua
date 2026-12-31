@@ -27,6 +27,7 @@ step
 only Tauren
 note Accept A Humble Task from Chief Hawkwind in the big tent.
 accept 752
+unless 753
 goto 1412 44.18 76.07
 
 step
@@ -237,6 +238,7 @@ only Tauren
 note Accept the next Rites of the Earthmother from Chief Hawkwind.
 after 757
 accept 763
+unless 767
 goto 1412 44.18 76.07
 
 step

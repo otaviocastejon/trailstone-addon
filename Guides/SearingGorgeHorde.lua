@@ -33,6 +33,12 @@ goto 1427 39.00 39.20
 step
 only Horde
 note Listen to Velarok's story, then speak with him again.
+quest 3441
+goto 1427 39.00 39.20
+
+step
+only Horde
+note Speak with Velarok again.
 turnin 3441
 goto 1427 39.00 39.20
 
@@ -107,6 +113,12 @@ goto 1427 39.00 39.20
 step
 only Horde
 note Wait for Velarok to finish the torch, then speak with him.
+quest 3453
+goto 1427 38.90 38.90
+
+step
+only Horde
+note Take the finished torch from Velarok.
 turnin 3453
 goto 1427 38.90 38.90
 

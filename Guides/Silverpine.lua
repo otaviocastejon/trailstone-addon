@@ -42,6 +42,7 @@ step
 only Horde
 note Accept Lost Deathstalkers from High Executor Hadrec.
 accept 428
+unless 429
 goto 1421 43.40 40.90
 
 step
@@ -141,7 +142,7 @@ step
 only Horde
 note Escort Erland through the wolves to Rane Yorick.
 tip Stay close. The orchard wolves hit the escort, not just you.
-confirm
+quest 435
 goto 1421 53.46 13.44
 
 step

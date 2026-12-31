@@ -370,6 +370,11 @@ goto 1435 34.20 66.00
 
 step
 note Speak with the Fallen Hero again to hear A Tale of Sorrow.
+quest 2801
+goto 1435 34.20 66.00
+
+step
+note Speak with the Fallen Hero again.
 turnin 2801
 goto 1435 34.20 66.00
 
@@ -451,6 +456,11 @@ goto 1435 34.20 66.00
 
 step
 note Find Loramus Thalipedes on the islands of Azshara.
+quest 2744
+goto 1447 60.80 66.40
+
+step
+note Speak with Loramus Thalipedes again.
 turnin 2744
 goto 1447 60.80 66.40
 
@@ -462,6 +472,11 @@ goto 1447 60.80 66.40
 
 step
 note Listen to Loramus's story, then speak with him again.
+quest 3141
+goto 1447 60.80 66.40
+
+step
+note Speak with Loramus again.
 turnin 3141
 goto 1447 60.80 66.40
 
@@ -552,6 +567,11 @@ goto 1434 50.60 20.50
 
 step
 note Wait for Galvan the Ancient to finish forging, then speak with him again.
+quest 3625
+goto 1434 50.60 20.50
+
+step
+note Speak with Galvan again.
 turnin 3625
 goto 1434 50.60 20.50
 

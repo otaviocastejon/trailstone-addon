@@ -58,6 +58,7 @@ step
 only Alliance
 note Accept Raven Hill from Elaine Carevin.
 accept 163
+unless 5
 goto 1431 75.30 48.70
 
 step
@@ -110,6 +111,7 @@ step
 only Alliance
 note Accept Deliveries to Sven from Elaine Carevin.
 accept 164
+unless 95
 goto 1431 75.30 48.70
 
 step
@@ -182,6 +184,7 @@ step
 only Alliance
 note Accept The Hermit from Elaine Carevin.
 accept 165
+unless 148
 goto 1431 75.30 48.70
 
 step

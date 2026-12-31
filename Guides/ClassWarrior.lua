@@ -93,6 +93,7 @@ goto 1420 58.20 51.45
 step
 only Undead Warrior
 note Take Speak with Coleman from Deathguard Dillinger. A weapon waits at the end.
+unless 1821
 accept 1820
 goto 1420 58.20 51.45
 
@@ -242,6 +243,7 @@ goto 1455 70.77 90.27
 step
 only Dwarf Gnome Warrior
 note Take the way to the smith from Muren Stormpike. A weapon waits at the end.
+unless 1681
 accept 1680
 goto 1455 70.77 90.27
 

@@ -647,6 +647,11 @@ goto 2482 73.30 81.90
 
 step
 note Bring the crate to Kaylaena.
+quest 92009
+goto 2482 60.10 61.20
+
+step
+note Speak with Kaylaena again.
 turnin 92009
 goto 2482 60.10 61.20
 
@@ -1022,6 +1027,11 @@ goto 2482 8.70 46.50
 
 step
 note Use the Embroidered Scabbard, then speak with the veteran.
+quest 96550
+goto 2482 8.80 46.50
+
+step
+note Speak with the veteran again.
 turnin 96550
 goto 2482 8.80 46.50
 
@@ -2229,6 +2239,7 @@ step
 only Alliance
 note Take Taking Back Silithus from Cenarion Emissary Jademoon in Ironforge.
 accept 8275
+unless 8280
 goto 1455 58.50 47.30
 
 step
@@ -2254,6 +2265,7 @@ step
 only Horde
 note Take Taking Back Silithus from Cenarion Emissary Blackhoof in Orgrimmar.
 accept 8276
+unless 8280
 goto 1454 47.60 65.80
 
 step
@@ -2299,6 +2311,12 @@ goto 1458 54.70 38.76
 step
 only Human Dwarf Gnome Alliance Skyborne
 note Find the weathered anchor in Lake Everstill in the Redridge Mountains.
+quest 93510
+goto 1433 30.44 56.98
+
+step
+only Human Dwarf Gnome Alliance Skyborne
+note Finish Wake Memories at the anchor.
 turnin 93510
 goto 1433 30.44 56.98
 
@@ -2306,6 +2324,12 @@ step
 only Undead
 note Find the weathered anchor in Lake Everstill in the Redridge Mountains.
 tip Fly to Flame Crest and ride south. Lakeshire's guards are hostile, so stay away from the town.
+quest 93510
+goto 1433 30.44 56.98
+
+step
+only Undead
+note Finish Wake Memories at the anchor.
 turnin 93510
 goto 1433 30.44 56.98
 

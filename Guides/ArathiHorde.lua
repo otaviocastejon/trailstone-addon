@@ -27,6 +27,7 @@ step
 only Horde
 note Take The Hammer May Fall from Tallow in Tarren Mill.
 accept 676
+unless 677
 goto 1424 61.80 19.70
 
 step

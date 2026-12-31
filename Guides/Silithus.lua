@@ -18,6 +18,7 @@ only Alliance
 note Take Taking Back Silithus from Cenarion Emissary Jademoon in Ironforge.
 optional
 accept 8275
+unless 8280
 goto 1455 58.50 47.30
 
 step
@@ -32,6 +33,7 @@ only Horde
 note Take Taking Back Silithus from Cenarion Emissary Blackhoof in Orgrimmar.
 optional
 accept 8276
+unless 8280
 goto 1454 47.60 65.80
 
 step

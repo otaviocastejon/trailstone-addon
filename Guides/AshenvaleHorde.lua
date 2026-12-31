@@ -267,6 +267,7 @@ goto 1440 71.40 67.60
 step
 only Horde
 note Take Warsong Saw Blades from Pixel.
+tip He wants a Deadly Blunderbuss, which engineers make.
 optional
 opens 22
 accept 6581

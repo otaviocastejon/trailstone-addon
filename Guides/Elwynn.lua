@@ -352,6 +352,7 @@ note Take Westbrook Garrison Needs Help! from Marshal Dughan.
 opens 6
 after 76
 accept 239
+unless 11
 goto 1429 42.11 65.93
 
 step

@@ -21,6 +21,7 @@ step
 only Alliance
 note Take On Guard in Stonetalon from Sentinel Thenysil in Astranaar.
 accept 1070
+unless 1085
 goto 1440 34.90 49.80
 
 step
@@ -32,7 +33,6 @@ goto 1442 59.90 66.80
 step
 only Alliance
 note Take the next part of On Guard in Stonetalon from Kaela Shadowspear.
-after 1070
 accept 1085
 goto 1442 59.90 66.80
 
@@ -282,6 +282,7 @@ only Alliance
 note Take Journey to Stonetalon Peak from Faldreas Goeth'Shael in Astranaar.
 opens 18
 accept 1056
+unless 1057
 goto 1440 35.77 49.10
 
 step
@@ -381,6 +382,7 @@ step
 only Alliance
 note Take Ziz Fizziks from Sputtervalve when you pass through Ratchet.
 accept 1483
+unless 1093
 goto 1413 62.98 37.22
 
 step

@@ -29,6 +29,7 @@ step
 only Horde
 note Take Trouble in Winterspring! from Meggi Peppinrocker in Everlook.
 accept 6603
+unless 5082
 goto 1452 60.70 38.20
 
 step
@@ -65,6 +66,7 @@ step
 only Horde
 note Take A Strange One from Harlo Wigglesworth in Everlook.
 accept 6605
+unless 4505
 goto 1452 61.10 38.40
 
 step
@@ -511,6 +513,7 @@ only Horde
 note Take Sister Pamela from Jessica Redpath in Everlook.
 tip Keep it until the Eastern Plaguelands. Pamela is in Darrowshire.
 accept 5601
+unless 5149
 goto 1452 61.30 39.00
 
 step

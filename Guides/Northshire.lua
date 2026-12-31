@@ -42,6 +42,7 @@ only Human
 note Speak with Deputy Willem about Eagan Peltskinner.
 after 783
 accept 5261
+unless 33
 goto 1429 48.17 42.94
 
 step
@@ -139,6 +140,7 @@ note Speak with Willem about Milly Osworth after Eagan's hunt.
 after 18
 opens 2
 accept 3903
+unless 3904
 goto 1429 48.17 42.94
 
 step

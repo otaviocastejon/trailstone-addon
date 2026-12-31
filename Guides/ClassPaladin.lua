@@ -98,7 +98,13 @@ goto 1453 49.53 44.99
 
 step
 only Human Paladin
-note Use the symbol on Henze Faulk's body in eastern Elwynn Forest, then speak with him.
+note Use the symbol on Henze Faulk's body in eastern Elwynn Forest.
+quest 1786
+goto 1429 72.60 51.41
+
+step
+only Human Paladin
+note Speak with Henze Faulk.
 turnin 1786
 goto 1429 72.60 51.41
 
@@ -223,7 +229,13 @@ goto 1455 23.54 8.30
 
 step
 only Dwarf Paladin
-note Use the symbol on Narm Faulk's body near Helm's Bed Lake, then speak with him.
+note Use the symbol on Narm Faulk's body near Helm's Bed Lake.
+quest 1783
+goto 1426 78.32 58.09
+
+step
+only Dwarf Paladin
+note Speak with Narm Faulk.
 turnin 1783
 goto 1426 78.32 58.09
 

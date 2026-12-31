@@ -83,6 +83,7 @@ step
 only NightElf
 note Take On Guard in Stonetalon from Sentinel Thenysil. Alliance Stonetalon remains a pickable parallel road.
 accept 1070
+unless 1085
 goto 1440 34.90 49.80
 
 step
@@ -530,6 +531,7 @@ only NightElf
 note Take Kayneth Stillwind from Shindrell.
 opens 24
 accept 4581
+unless 1011
 goto 1440 34.70 48.80
 
 step

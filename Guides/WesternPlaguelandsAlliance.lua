@@ -677,6 +677,7 @@ step
 only Alliance
 note Take Little Pamela from Marlene Redpath south of Andorhal.
 accept 5142
+unless 5149
 goto 1422 49.20 78.60
 
 step

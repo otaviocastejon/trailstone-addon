@@ -40,6 +40,7 @@ goto 1443 75.00 68.20
 
 step
 note Take Valley of Bones from Warug.
+tip Killing the other clan raises your standing with the Magram.
 accept 92841
 after 92743
 goto 1443 75.00 68.20
@@ -308,6 +309,11 @@ goto 2652 35.70 12.70
 
 step
 note Perform the ritual in the tent by the lake in Magram Village.
+quest 93196
+goto 1443 73.80 73.90
+
+step
+note Finish Khan Jehn at the ritual site.
 turnin 93196
 goto 1443 73.80 73.90
 

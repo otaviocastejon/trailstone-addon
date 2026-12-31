@@ -1229,6 +1229,8 @@ Daggerspine naga patrol the water.
 Nagas Espinhadaga patrulham a água.
 The report goes to Farholde Keep in the Riverglades. Hold it until you are ready for that map.
 O relatório vai para Farholde Keep, nas {a16591|Riverglades}. Guarde-o até estar pronto para esse mapa.
+Kill Daggerspine raiders and sorceresses around the wrecks.
+Mate saqueadores e feiticeiras Espinhadaga em volta dos naufrágios.
 ]])
 
 ns:RegisterWords("arathi-horde", [[
@@ -1870,6 +1872,8 @@ Clear the way out before you start the escort.
 Limpe o caminho de saída antes de começar a escolta.
 They are stealthed, so walk slowly and watch for them.
 Elas ficam furtivas, então ande devagar e preste atenção.
+He wants a Deadly Blunderbuss, which engineers make.
+Ele quer um {i4369|Deadly Blunderbuss}, que os engenheiros fazem.
 ]])
 
 ns:RegisterWords("azshara-alliance", [[
@@ -2473,6 +2477,16 @@ Ride south past Angor Fortress.
 Siga para o sul, passando pela {a338|Angor Fortress}.
 He trades for a healing potion with a lesser invisibility potion, and for patterned bronze bracers.
 Ele troca por uma poção de cura com uma poção de invisibilidade inferior, e por braçadeiras de bronze ornamentadas.
+Kill Boss Tho'grun and loot the Sign of the Earth.
+Mate Boss Tho'grun e saqueie o signo da terra.
+Bring the Sign of the Earth to Garek.
+Leve o signo da terra a Garek.
+Kill the Fam'retor Guardian that Lotwil summons and loot the shackles.
+Mate o guardião Fam'retor que Lotwil invoca e saqueie os grilhões.
+An alchemist can make the Frost Oil. The auction house may have it.
+Um alquimista pode fazer o {i3829|Frost Oil}. A casa de leilões também pode ter.
+An engineer can make the Gyrochronatom. The auction house may have it.
+Um engenheiro pode fazer o {i4389|Gyrochronatom}. A casa de leilões também pode ter.
 ]])
 
 ns:RegisterWords("badlands-horde", [[
@@ -2592,6 +2606,16 @@ Stay for his summon, kill the Fam'retor Guardian, and loot the shackles.
 Fique para a invocação, mate o guardião Fam'retor e saqueie os grilhões.
 He walks the southwest of the Badlands with his ogres.
 Ele anda com os ogros dele pelo sudoeste dos {a3|Badlands}.
+Kill Boss Tho'grun and loot the Sign of the Earth.
+Mate Boss Tho'grun e saqueie o signo da terra.
+Bring the Sign of the Earth to Gorn.
+Leve o signo da terra a Gorn.
+Kill the Fam'retor Guardian that Lotwil summons and loot the shackles.
+Mate o guardião Fam'retor que Lotwil invoca e saqueie os grilhões.
+An alchemist can make the Frost Oil. The auction house may have it.
+Um alquimista pode fazer o {i3829|Frost Oil}. A casa de leilões também pode ter.
+An engineer can make the Gyrochronatom. The auction house may have it.
+Um engenheiro pode fazer o {i4389|Gyrochronatom}. A casa de leilões também pode ter.
 ]])
 
 ns:RegisterWords("barrens-horde", [[
@@ -3102,6 +3126,14 @@ The Blasted Lands work is done. The last work on Mount Hyjal is next.
 O trabalho na {a4|Blasted Lands} terminou. O que resta em {a616|Mount Hyjal} vem a seguir.
 Fly to Everlook, then on to Bluebell in the Tainted Foothills.
 Voe para {a2255|Everlook} e depois até Bluebell, em {a16853|Tainted Foothills}.
+Speak with Loramus Thalipedes again.
+Fale com Loramus Thalipedes de novo.
+Speak with the Fallen Hero again.
+Fale com the Fallen Hero de novo.
+Speak with Loramus again.
+Fale com Loramus de novo.
+Speak with Galvan again.
+Fale com Galvan de novo.
 ]])
 
 ns:RegisterWords("burning-alliance", [[
@@ -3223,6 +3255,8 @@ The Burning Steppes are done. The Western Plaguelands are the next Alliance map.
 As {a46|Burning Steppes} estão concluídas. As {a28|Western Plaguelands} são o próximo mapa da Aliança.
 Fly to Chillwind Camp if the path is known, or fly to Southshore and ride north.
 Voe para o {a3197|Chillwind Camp} se tiver a rota, ou voe para {a271|Southshore} e cavalgue para o norte.
+Speak with Archesonus again.
+Fale com Archesonus de novo.
 ]])
 
 ns:RegisterWords("burning-horde", [[
@@ -3823,6 +3857,8 @@ Darkshore is done for now.
 A {a148|Darkshore} está concluída por enquanto.
 Ashenvale is the next Night Elf map. Take the south road out of Auberdine. Balthule's last Althalaxx step waits at Maestra's Post.
 {a331|Ashenvale} é o próximo mapa dos elfos noturnos. Pegue a estrada sul para sair de {a442|Auberdine}. A última etapa de Althalaxx de Balthule espera em {a413|Maestra's Post}.
+Find the large red crystal at the foot of the eastern mountains.
+Encontre o grande cristal vermelho ao pé das montanhas do leste.
 ]])
 
 ns:RegisterWords("deathknell-undead", [[
@@ -4103,6 +4139,10 @@ Maraudine centaurs drop the mouthpiece for the horn. Khan Hratha is elite.
 Os centauros Maraudine deixam cair o bocal da trompa. Khan Hratha é elite.
 He wants an Advanced Target Dummy, which engineers make.
 Ele quer um boneco de alvo avançado, que os engenheiros fazem.
+Kill Gelkis centaurs until the Magram are friendly to you.
+Mate centauros Gelkis até os Magram ficarem amistosos com você.
+Find Warug northeast of the Magram village.
+Encontre Warug a nordeste da aldeia Magram.
 ]])
 
 ns:RegisterWords("desolace-horde", [[
@@ -4300,6 +4340,10 @@ The shard comes from the Swamp of Sorrows.
 O estilhaço vem do {a8|Swamp of Sorrows}.
 He wants an Advanced Target Dummy, which engineers make.
 Ele quer um boneco de alvo avançado, que os engenheiros fazem.
+Kill Gelkis centaurs until the Magram are friendly to you.
+Mate centauros Gelkis até os Magram ficarem amistosos com você.
+Find Warug northeast of the Magram village.
+Encontre Warug a nordeste da aldeia Magram.
 ]])
 
 ns:RegisterWords("dungeons", [[
@@ -5585,6 +5629,8 @@ The fight starts at once, so be at full health.
 A luta começa na hora, então esteja com a vida cheia.
 The badge is only a tiny glint.
 O distintivo é só um pequeno brilho.
+He wants three. Helenia Olden sells them in Theramore.
+Ele quer três. Helenia Olden vende na {a513|Theramore Isle}.
 ]])
 
 ns:RegisterWords("dustwallow-horde", [[
@@ -5726,6 +5772,16 @@ Beat him until he gives up. You do not have to kill him.
 Lute até ele se render. Você não precisa matá-lo.
 Clear the raptors before you start the escort.
 Limpe os raptores antes de começar a escolta.
+Kill Darkfang Venomspitters east of Brackenwall for six acidic venom sacs.
+Mate cospe-venenos Presanera a leste de {a496|Brackenwall Village} e pegue seis bolsas de veneno ácido.
+Follow Ogron to Paval Reethe and let him ask his questions.
+Siga Ogron até Paval Reethe e deixe-o fazer as perguntas.
+Report what Reethe said to Krog.
+Conte a Krog o que Reethe disse.
+Fight Overlord Mok'Morokk until he leaves the village.
+Lute com Overlord Mok'Morokk até ele deixar a aldeia.
+Report to Draz'Zilb that Mok'Morokk is gone.
+Informe Draz'Zilb de que Mok'Morokk se foi.
 ]])
 
 ns:RegisterWords("eastern-plaguelands", [[
@@ -5977,6 +6033,8 @@ Find Egan in Terrordale.
 Encontre Egan em {a2627|Terrordale}.
 Take Grain of Memory from Abigail Sawyer in Undercity's War Quarter.
 Aceite {q97000|Grain of Memory} com Abigail Sawyer no War Quarter de {a1497|Undercity}.
+Speak with Tirion again.
+Fale com Tirion de novo.
 ]])
 
 ns:RegisterWords("elwynn-human", [[
@@ -7199,6 +7257,8 @@ Heads drop better from the coastrunners farther west than from the first camp.
 As cabeças caem com mais facilidade dos corredores da costa, mais a oeste, do que no primeiro acampamento.
 The Forsaken Courier who carries the folder walks Arathi's roads with an escort.
 O mensageiro dos Renegados que carrega a pasta anda pelas estradas do {a45|Arathi Highlands} com uma escolta.
+Kill the Forsaken Courier on the road and loot the sealed folder.
+Mate o mensageiro dos Renegados na estrada e saqueie a pasta lacrada.
 ]])
 
 ns:RegisterWords("hillsbrad-horde", [[
@@ -7482,6 +7542,10 @@ He turns hostile after he drinks.
 Ele fica hostil depois de beber.
 Jailor Borhuin drops the rusted key.
 Jailor Borhuin deixa cair a chave enferrujada.
+Take the rusted key from Jailor Borhuin in Strahnbrad and free Gol'dir in the basement of the inn.
+Pegue a chave enferrujada de Jailor Borhuin em {a280|Strahnbrad} e liberte Gol'dir no porão da estalagem.
+Speak with Gol'dir once he is free.
+Fale com Gol'dir quando ele estiver livre.
 ]])
 
 ns:RegisterWords("hinterlands-alliance", [[
@@ -7597,6 +7661,8 @@ The Hinterlands are done. Tanaris is the next Alliance map.
 As {a47|The Hinterlands} estão concluídas. {a440|Tanaris} é o próximo mapa da Aliança.
 Fly to Gadgetzan if the path is known, or fly to Theramore and ride south. Zul'Farrak sits northwest of Gadgetzan.
 Voe para {a976|Gadgetzan} se já tiver a rota, ou voe para a {a513|Theramore Isle} e cavalgue para o sul. {a978|Zul'Farrak} fica a noroeste de {a976|Gadgetzan}.
+Speak with Thadius Grimshade again.
+Fale com Thadius Grimshade de novo.
 ]])
 
 ns:RegisterWords("hinterlands-horde", [[
@@ -7766,6 +7832,8 @@ The Hinterlands are done. Tanaris is the next Horde map.
 As {a47|The Hinterlands} estão concluídas. {a440|Tanaris} é o próximo mapa da Horda.
 Fly to Gadgetzan if the path is known, or fly to Hammerfall and ride west. Zul'Farrak sits northwest of Gadgetzan.
 Voe para {a976|Gadgetzan} se já tiver a rota, ou voe para a {a321|Hammerfall} e cavalgue para o oeste. {a978|Zul'Farrak} fica a noroeste de {a976|Gadgetzan}.
+Kill Shadra at the altar of Shadra'Alor and loot her venom.
+Mate Shadra no altar de {a353|Shadra'Alor} e saqueie o veneno.
 ]])
 
 ns:RegisterWords("hyjal", [[
@@ -8589,6 +8657,12 @@ Take Taking Back Silithus from Cenarion Emissary Jademoon in Ironforge.
 Aceite {q8275|Taking Back Silithus} com Cenarion Emissary Jademoon em {a1537|Ironforge}.
 Take Taking Back Silithus from Cenarion Emissary Blackhoof in Orgrimmar.
 Aceite {q8276|Taking Back Silithus} com Cenarion Emissary Blackhoof em {a1637|Orgrimmar}.
+Speak with Kaylaena again.
+Fale com Kaylaena de novo.
+Speak with the veteran again.
+Fale com o veterano de novo.
+Finish Wake Memories at the anchor.
+Conclua {q93510|Wake Memories} junto à âncora.
 ]])
 
 ns:RegisterWords("lochmodan-dwarfgnome", [[
@@ -8858,6 +8932,12 @@ Below level 20, take the tram to Stormwind: Westfall and Redridge come first. Fr
 Abaixo do nível 20, pegue o metrô até {a1519|Stormwind City}: {a40|Westfall} e {a44|Redridge Mountains} vêm primeiro. A partir do 20, pegue o túnel de {a269|Dun Algaz} para o norte até {a11|Wetlands}. {a150|Menethil Harbor} é a base.
 Redridge Mountains is the next map. Take the tram to Stormwind, then follow the east road through Elwynn to Lakeshire.
 {a44|Redridge Mountains} é o próximo mapa. Pegue o metrô até {a1519|Stormwind City} e siga a estrada leste por {a12|Elwynn Forest} até {a69|Lakeshire}.
+Find Huldar at the southern excavation camp and speak with him.
+Encontre Huldar no acampamento de escavação do sul e fale com ele.
+Finish Resupplying the Excavation with Huldar.
+Conclua {q273|Resupplying the Excavation} com Huldar.
+Raise Ironforge's standard, then kill the trogg Headsplitter who answers it.
+Erga o estandarte de {a1537|Ironforge} e mate o trogg Headsplitter que aparecer.
 ]])
 
 ns:RegisterWords("mulgore-tauren", [[
@@ -10083,6 +10163,8 @@ Pull him away from the guards.
 Atraia-o para longe dos guardas.
 The cave is at the base of the mountains.
 A caverna fica no pé das montanhas.
+Speak with Marshal Ryan again.
+Fale com Marshal Ryan de novo.
 ]])
 
 ns:RegisterWords("riverglades-horde", [[
@@ -10493,6 +10575,12 @@ Searing Gorge is done. Azshara is the next Alliance map.
 A {a51|Searing Gorge} está concluída. {a16|Azshara} é o próximo mapa da Aliança.
 Fly to Menethil Harbor, take the boat to Auberdine, then fly to Talrendis Point if the path is known. Otherwise ride east from Astranaar.
 Voe para o {a150|Menethil Harbor}, pegue o barco para {a442|Auberdine}, depois voe para o {a3137|Talrendis Point} se tiver a rota. Se não, cavalgue para o leste a partir de {a415|Astranaar}.
+Speak with Zamael again.
+Fale com Zamael de novo.
+Speak with Velarok again.
+Fale com Velarok de novo.
+Take the finished torch from Velarok.
+Receba de Velarok a tocha pronta.
 ]])
 
 ns:RegisterWords("searing-horde", [[
@@ -10716,6 +10804,10 @@ Searing Gorge is done. Azshara is the next Horde map.
 A {a51|Searing Gorge} está concluída. {a16|Azshara} é o próximo mapa da Horda.
 Fly to Undercity and take the zeppelin to Orgrimmar. Fly to Valormok if the path is known, or ride north through Ashenvale.
 Voe para a {a1497|Undercity} e pegue o zepelim para {a1637|Orgrimmar}. Voe para {a1237|Valormok} se tiver a rota, ou cavalgue para o norte pelo {a331|Ashenvale}.
+Speak with Velarok again.
+Fale com Velarok de novo.
+Take the finished torch from Velarok.
+Receba de Velarok a tocha pronta.
 ]])
 
 ns:RegisterWords("shadowglen-nightelf", [[
@@ -11070,6 +11162,10 @@ Fly from Shadowprey Village to Orgrimmar, then take the zeppelin to Grom'gol.
 Voe da {a2408|Shadowprey Village} até {a1637|Orgrimmar} e depois pegue o zepelim para Grom'gol.
 It starts an escort.
 Ela começa uma escolta.
+Finish Khan Jehn at the ritual site.
+Conclua {q93196|Khan Jehn} no local do ritual.
+Killing the other clan raises your standing with the Magram.
+Matar o outro clã aumenta sua reputação com os Magram.
 ]])
 
 ns:RegisterWords("hyjal-return", [[
@@ -11111,6 +11207,8 @@ Bring Shaw's equipment to Johun Dillas.
 Leve o equipamento de Shaw a Johun Dillas.
 Fly from Bluebell to Everlook. The road goes on through Darnassus for the Alliance and Thunder Bluff for the Horde.
 Voe com Bluebell até {a2255|Everlook}. O caminho segue por {a1657|Darnassus} para a Aliança e por {a1638|Thunder Bluff} para a Horda.
+Speak with the veteran again.
+Fale com o veterano de novo.
 ]])
 
 ns:RegisterWords("silithus", [[
@@ -12078,6 +12176,16 @@ Take The Inner Sanctum from Hyusaa.
 Aceite {q93958|The Inner Sanctum} com Hyusaa.
 Valennia waits inside the inner sanctum.
 Valennia espera dentro do santuário interno.
+Speak with Valennia again.
+Fale com Valennia de novo.
+Speak with Zerril again.
+Fale com Zerril de novo.
+Finish The Western Watch at Vaaniel's body.
+Conclua {q93926|The Western Watch} junto ao corpo de Vaaniel.
+Step through the Skyborne portal to Stormwind.
+Atravesse o portal dos celonatos para {a1519|Stormwind City}.
+Report to Bolvar Fordragon in the keep.
+Apresente-se a Bolvar Fordragon na bastilha.
 ]])
 
 ns:RegisterWords("southern-barrens-horde", [[
@@ -12193,6 +12301,8 @@ Take the Great Lift down.
 Desça por {a485|The Great Lift}.
 The quest leads into the dwarven keep at Bael Modan.
 A missão leva para dentro da bastilha dos anões em {a359|Bael Modan}.
+Kill Bristlebacks until one drops a blood shard.
+Mate Costagulhas até um deles deixar cair um estilhaço de sangue.
 ]])
 
 ns:RegisterWords("stonetalon-alliance", [[
@@ -14011,6 +14121,10 @@ Tanaris is done. Feralas is the next Horde map.
 {a440|Tanaris} está concluído. {a357|Feralas} é o próximo mapa da Horda.
 Fly to Camp Mojache if the path is known, or fly to Freewind and ride west. Zul'Farrak sits northwest of Gadgetzan.
 Voe para a {a1099|Camp Mojache} se já tiver a rota, ou voe para {a484|Freewind Post} e cavalgue para o oeste. {a978|Zul'Farrak} fica a noroeste de {a976|Gadgetzan}.
+Collect five more water pouches from the Wastewander camps for Bilgewhizzle.
+Colete mais cinco cantis nos acampamentos dos Nômades para Bilgewhizzle.
+Bilgewhizzle wants five as well, so ten is best.
+Bilgewhizzle também quer cinco, então o ideal são dez.
 ]])
 
 ns:RegisterWords("teldrassil-nightelf", [[
@@ -14389,6 +14503,16 @@ For the other quests, kill sparkleshell turtles, saltstone basilisks, and vultur
 Para as outras missões, mate tartarugas casco-cintilante, basiliscos pedra-salgada e abutres, e recolha as peças dos carros no caminho.
 The letter goes to Desolace, so hold it until you get there.
 A carta vai para {a405|Desolace}, então guarde-a até chegar lá.
+Gather rocket car parts from the rubble along the track.
+Colete peças de carro-foguete nos destroços ao longo da pista.
+Kill Saltstone crystalhides and gazers in the south of the flats.
+Mate courocristais e observadores Pedra de Sal no sul das planícies.
+Kill vultures east of the track for ten hollow bones.
+Mate abutres a leste da pista e pegue dez ossos ocos.
+Kill tortoises in the north of the flats for nine hardened shells.
+Mate tartarugas no norte das planícies e pegue nove cascos endurecidos.
+Kill Saltstone basilisks in the northwest of the flats.
+Mate basiliscos Pedra de Sal no noroeste das planícies.
 ]])
 
 ns:RegisterWords("tirisfal-undead", [[
@@ -14811,6 +14935,8 @@ Fly to Astranaar in Ashenvale, then follow the road east and north into Felwood.
 Voe até {a415|Astranaar} em {a331|Ashenvale} e siga a estrada para o leste e o norte até {a361|Felwood}.
 Fly to Splintertree Post in Ashenvale, then follow the road north into Felwood.
 Voe até {a431|Splintertree Post} em {a331|Ashenvale} e siga a estrada para o norte até {a361|Felwood}.
+Then open the Small Pack in your bags and take everything out.
+Depois abra o pequeno pacote nas suas bolsas e tire tudo.
 ]])
 ns:RegisterWords("linken-story", [[
 Find the wrecked raft in the pond in the southeast of Un'Goro and read it.
@@ -14937,6 +15063,8 @@ Linken's story is told.
 A história de Linken foi contada.
 Trailstone takes you back to the route for your level.
 O Trailstone leva você de volta à rota do seu nível.
+Then open the Small Pack in your bags and take everything out.
+Depois abra o pequeno pacote nas suas bolsas e tire tudo.
 ]])
 
 ns:RegisterWords("valley-of-trials-orc", [[
@@ -15223,6 +15351,16 @@ Redridge Mountains is the next Alliance map. Follow the east road through Elwynn
 {a44|Redridge Mountains} é o próximo mapa da Aliança. Siga a estrada do leste pela {a12|Elwynn Forest} até {a69|Lakeshire}.
 From level 15 on, follow the east road through Elwynn to Lakeshire in the Redridge Mountains. Below 15, Loch Modan comes first: go to Stormwind and take the tram.
 A partir do nível 15, siga a estrada leste por {a12|Elwynn Forest} até {a69|Lakeshire}, em {a44|Redridge Mountains}. Abaixo do 15, {a38|Loch Modan} vem primeiro: vá a {a1519|Stormwind City} e pegue o metrô.
+Loot five flasks of oil from the Harvest Watchers in the fields.
+Saqueie cinco frascos de óleo dos vigias da colheita nos campos.
+Kill the Defias Messenger near Moonbrook and take his message.
+Mate o mensageiro Défias perto de {a20|Moonbrook} e pegue a mensagem.
+He walks along the road. Look around if he is not there.
+Ele anda pela estrada. Procure em volta se ele não estiver ali.
+Bring the message to Gryan Stoutmantle.
+Leve a mensagem a Gryan Stoutmantle.
+Finish the red bandanas on the highwaymen and pathstalkers of the southern roads.
+Complete as bandanas vermelhas com os salteadores e batedores das estradas do sul.
 ]])
 
 ns:RegisterWords("duskwood-return", [[
@@ -15853,6 +15991,8 @@ The first part of the Wetlands is done. Stormwind and Duskwood come next.
 A primeira parte de {a11|Wetlands} está feita. Agora vêm {a1519|Stormwind City} e {a10|Duskwood}.
 Fly from Menethil Harbor to Stormwind. If you do not know that path, fly to Ironforge and ride the Deeprun Tram.
 Voe de {a150|Menethil Harbor} até {a1519|Stormwind City}. Se não conhecer esse voo, voe até {a1537|Ironforge} e pegue o Deeprun Tram.
+Innkeeper Helbrek sells it in the Menethil inn.
+Innkeeper Helbrek vende na estalagem do {a150|Menethil Harbor}.
 ]])
 
 ns:RegisterWords("winterspring-alliance", [[
@@ -17153,8 +17293,10 @@ Speak with Gazin Tenorm, also in the cathedral.
 Fale com Gazin Tenorm, também na catedral.
 Take the search for Henze Faulk from Gazin Tenorm.
 Aceite a busca por Henze Faulk com Gazin Tenorm.
-Use the symbol on Henze Faulk's body in eastern Elwynn Forest, then speak with him.
-Use o símbolo no corpo de Henze Faulk, no leste da {a12|Elwynn Forest}, e fale com ele.
+Use the symbol on Henze Faulk's body in eastern Elwynn Forest.
+Use o símbolo no corpo de Henze Faulk, no leste da {a12|Elwynn Forest}.
+Speak with Henze Faulk.
+Fale com Henze Faulk.
 Take the next part from Henze Faulk.
 Aceite a próxima parte com Henze Faulk.
 Take a script from the Defias rogue wizards around him.
@@ -17193,8 +17335,10 @@ Speak with Muiredon Battleforge, close by.
 Fale com Muiredon Battleforge, ali perto.
 Take the search for Narm Faulk from Muiredon Battleforge.
 Aceite a busca por Narm Faulk com Muiredon Battleforge.
-Use the symbol on Narm Faulk's body near Helm's Bed Lake, then speak with him.
-Use o símbolo no corpo de Narm Faulk perto do lago Helm's Bed e fale com ele.
+Use the symbol on Narm Faulk's body near Helm's Bed Lake.
+Use o símbolo no corpo de Narm Faulk perto do lago Helm's Bed.
+Speak with Narm Faulk.
+Fale com Narm Faulk.
 Take the next part from Narm Faulk.
 Aceite a próxima parte com Narm Faulk.
 Take a script from the Dark Iron spies by the lake.

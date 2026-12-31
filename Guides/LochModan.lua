@@ -303,6 +303,12 @@ goto 1432 31.80 86.40
 
 step
 only Alliance
+note Raise Ironforge's standard, then kill the trogg Headsplitter who answers it.
+quest 86585
+goto 1432 31.20 85.20
+
+step
+only Alliance
 note Return Banner of the Fallen to Captain Rugelfuss.
 turnin 86585
 goto 1432 23.20 73.70
@@ -311,6 +317,7 @@ step
 only Alliance
 note Accept Stormpike's Task from Mountaineer Kadrell.
 accept 1339
+unless 1338
 goto 1432 32.63 49.74
 
 step
@@ -424,6 +431,7 @@ only Alliance
 note Speak with Jern Hornhelm in Thelsamar about Ironband's dig.
 opens 13
 accept 436
+unless 297
 goto 1432 37.24 47.38
 
 step
@@ -460,7 +468,13 @@ goto 1432 64.90 66.70
 
 step
 only Alliance
-note Find Huldar at the southern excavation camp.
+note Find Huldar at the southern excavation camp and speak with him.
+quest 273
+goto 1432 52.20 69.30
+
+step
+only Alliance
+note Finish Resupplying the Excavation with Huldar.
 turnin 273
 goto 1432 52.20 69.30
 
@@ -604,6 +618,7 @@ only Alliance
 note Gnoarn in Ironforge's Tinker Town lost touch with Bingles. Take that lead if you pass through. Skip if you are not going to the city.
 opens 12
 accept 2039
+unless 2038
 goto 1455 69.18 50.55
 
 step

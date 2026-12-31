@@ -60,6 +60,7 @@ only Alliance
 note Take To Winterspring! from Ivy Leafrunner.
 opens 53
 accept 5249
+unless 5244
 goto 1448 51.00 81.60
 
 step

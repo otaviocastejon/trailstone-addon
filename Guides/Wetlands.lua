@@ -22,6 +22,7 @@ step
 only Human Dwarf Gnome Skyborne
 note Take Kadrell's referral to Mountaineer Rockgar if Thelsamar sent you north.
 accept 468
+unless 455
 goto 1432 32.63 49.74
 
 step
@@ -46,6 +47,7 @@ step
 only Human Dwarf Gnome Skyborne
 note Einar Stonegrip stands on the east road with a bundle for Menethil.
 accept 469
+unless 484
 goto 1437 49.90 39.40
 
 step
@@ -64,6 +66,7 @@ step
 only Alliance
 note Take The Greenwarden from First Mate Fitzsimmons by the inn.
 accept 463
+unless 276
 goto 1437 10.90 59.60
 
 step
@@ -363,6 +366,7 @@ note Take Report to Captain Stoutfist from Valstag Ironjaw.
 opens 23
 after 455
 accept 473
+unless 464
 goto 1437 9.90 57.50
 
 step
@@ -397,6 +401,7 @@ goto 1437 8.60 55.70
 step
 only Alliance
 note Fitzsimmons wants a flagon of honeymead for The Third Fleet.
+tip Innkeeper Helbrek sells it in the Menethil inn.
 opens 22
 accept 288
 goto 1437 10.90 59.60

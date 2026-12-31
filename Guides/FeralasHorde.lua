@@ -23,6 +23,7 @@ only Horde
 note Take A Threat in Feralas from Belgrom Rockmaul in Orgrimmar.
 optional
 accept 2981
+unless 2975
 goto 1454 75.00 34.20
 
 step

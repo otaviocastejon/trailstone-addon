@@ -361,6 +361,12 @@ goto 1417 23.00 85.00
 
 step
 only Alliance
+note Kill Daggerspine raiders and sorceresses around the wrecks.
+kill 664
+goto 1417 23.00 85.00
+
+step
+only Alliance
 note Return the salvage and the naga hunt to the cove.
 turnin 662
 turnin 664

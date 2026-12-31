@@ -280,6 +280,7 @@ note Aetheen also knows a camper near Shen'dar. Take The Adventurer.
 opens 4
 after 92470
 accept 96638
+unless 96101
 goto 2521 42.70 23.60
 
 step
@@ -541,6 +542,12 @@ goto 2521 45.20 45.20
 step
 only Skyborne
 note Zerril teaches cooking. Speak with Zerril to finish Camping 101: Cooking.
+quest 96646
+goto 2521 43.90 43.80
+
+step
+only Skyborne
+note Speak with Zerril again.
 turnin 96646
 goto 2521 43.90 43.80
 
@@ -698,6 +705,12 @@ goto 2521 45.20 45.20
 step
 only Skyborne
 note Peacekeeper Vaaniel lies by the road near the western watchtower. Interact with the body.
+quest 93926
+goto 2521 42.40 62.00
+
+step
+only Skyborne
+note Finish The Western Watch at Vaaniel's body.
 turnin 93926
 goto 2521 42.40 62.00
 
@@ -1729,6 +1742,12 @@ goto 2521 66.10 76.70
 step
 only Skyborne
 note Meet Valennia in the lowlands northwest of town.
+quest 93065
+goto 2521 61.20 70.90
+
+step
+only Skyborne
+note Speak with Valennia again.
 turnin 93065
 goto 2521 61.20 70.90
 
@@ -1805,6 +1824,12 @@ goto 2521 66.60 79.90
 step
 only Skyborne Alliance
 note Tell Talaanis Shadowsong what happened above the shrine.
+quest 94369
+goto 2521 66.20 76.50
+
+step
+only Skyborne Alliance
+note Speak with Talaanis again.
 turnin 94369
 goto 2521 66.20 76.50
 
@@ -1851,7 +1876,13 @@ goto 1416 12.30 56.30
 
 step
 only Skyborne Alliance
-note Take the Skyborne portal to Stormwind and report to Bolvar Fordragon in the keep.
+note Step through the Skyborne portal to Stormwind.
+quest 94947
+goto 1416 12.04 56.21
+
+step
+only Skyborne Alliance
+note Report to Bolvar Fordragon in the keep.
 turnin 94947
 goto 1453 80.10 38.50
 
@@ -1872,6 +1903,12 @@ goto 2521 59.10 79.70
 step
 only Skyborne Horde
 note Tell Talaanis Shadowsong what happened above the shrine.
+quest 93836
+goto 2521 66.20 76.50
+
+step
+only Skyborne Horde
+note Speak with Talaanis again.
 turnin 93836
 goto 2521 66.20 76.50
 

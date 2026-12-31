@@ -369,7 +369,13 @@ goto 1443 66.70 10.90
 
 step
 only Alliance
-note Kill Gelkis centaurs until the Magram will speak, then find Warug northeast of the Magram village.
+note Kill Gelkis centaurs until the Magram are friendly to you.
+quest 1385
+goto 1443 37.90 85.30
+
+step
+only Alliance
+note Find Warug northeast of the Magram village.
 turnin 1385
 goto 1443 75.00 68.00
 

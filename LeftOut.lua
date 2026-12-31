@@ -117,6 +117,10 @@ function ns:GetLeftOut(guide)
 				end
 			end
 		end
+		if offer and not held and self:IsOfferClosed(step) then
+			marks[index] = true
+			return nil
+		end
 		marks[index] = skipped and (offer or held or missing) and true or nil
 		if skipped and (offer or held) then
 			local deadly = self:DeadlyQuest(step, guide)

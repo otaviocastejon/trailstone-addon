@@ -21,6 +21,7 @@ step
 only Undead
 note Speak with Undertaker Mordo in the crypt.
 accept 363
+unless 364
 goto 1420 30.20 71.70
 
 step

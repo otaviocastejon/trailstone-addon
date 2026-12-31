@@ -125,9 +125,10 @@ for _, route in ipairs(ns.guides) do
 			local step = route.steps[i]
 			for _, entry in ipairs(ns:StepQuestEntries(step)) do
 				-- An offer that starts from a random drop is silent until the drop is in the bags.
+				-- One that another quest replaced is gone, so there is nothing to bring back.
 				-- A locked offer beyond the last finished step is still to come, not left out.
 				local ahead = (step.drop or ns:IsStepLocked(step)) and (ns:RouteProgress(route).last <= i or ns:IsLockedForNow(step, route))
-				if entry.action == "accept" and ns:IsStepVisible(step) and not ns:QuestActionDone(entry) and not ahead then
+				if entry.action == "accept" and ns:IsStepVisible(step) and not ns:QuestActionDone(entry) and not ahead and not ns:IsOfferClosed(step) then
 					seen = seen + 1
 					if not listed[i] then silent = silent + 1 print("silent", route.id, i) end
 				end
@@ -156,5 +157,35 @@ ns.Viewer.leftHead:GetScript("OnClick")()
 check("which unfolds", ns.Viewer.leftRows[3] ~= nil and ns.Viewer.leftRows[3]:IsShown() and ns.Viewer.leftRows[3].reason:GetText() == "You are further along the route.")
 ns.Viewer.leftRows[2].back:GetScript("OnClick")()
 check("and folds when the route moves", not ns.Viewer.leftRows[1]:IsShown() and ns:GetCurrentStep().index == 2, ns:GetCurrentStep().index)
+-- A quest that only leads to another one is gone for good once that one is taken.
+ns:RegisterGuide({ id = "lead", title = "Lead", minLevel = 1, maxLevel = 10, text = [[
+step
+note Take the lead.
+accept 21
+unless 22
+goto 1429 10.00 50.00
+step
+note Take the work.
+accept 22
+goto 1429 20.00 50.00
+step
+note Take one more.
+accept 23
+goto 1429 30.00 50.00
+step
+note End.
+confirm]] })
+Client.done, Client.log = {}, {}
+Client:Fire("QUEST_LOG_UPDATE")
+ns:LoadGuide("lead")
+guide = ns:EnsureParsed(ns.guidesById.lead)
+check("a lead is offered first", ns:GetCurrentStep().index == 1, ns:GetCurrentStep().index)
+Client.log = { { id = 22 } }
+Client:Fire("QUEST_LOG_UPDATE")
+ns:LoadGuide("lead")
+check("then it is closed", ns:IsOfferPassed(guide.steps[1], guide, 1) == "closed" and ns:GetCurrentStep().index == 3, ns:GetCurrentStep().index)
+check("the window does not offer it back", told() == "", told())
+ns:BringBack({ step = guide.steps[1], guide = guide, reason = "past" })
+check("an old wish does not bring it back", ns:GetCurrentStep().index == 3, ns:GetCurrentStep().index)
 for i = 1, #Client.errors do check("no errors", false, Client.errors[i]) end
 if failed > 0 then os.exit(1) end

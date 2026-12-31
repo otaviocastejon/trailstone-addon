@@ -353,6 +353,7 @@ only Alliance
 note Take Stoley's Debt from "Sea Wolf" MacKinley in Booty Bay.
 optional
 accept 2872
+unless 2873
 goto 1434 27.78 77.07
 
 step
