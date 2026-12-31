@@ -209,6 +209,8 @@ function Crossroads:Show(list)
 	frame:SetHeight(y + 52)
 	frame.ask:SetChecked(not ns.Reminders:IsOff("route"))
 	frame:Show()
+	-- It may have been open already, behind another window.
+	frame:Raise()
 end
 
 function Crossroads:Choose(id)

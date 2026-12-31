@@ -215,5 +215,6 @@ function Report:Open()
 	self:Create()
 	self.kind = nil
 	self.frame:Show()
+	self.frame:Raise()
 	self:Fill()
 end

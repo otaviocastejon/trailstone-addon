@@ -701,8 +701,16 @@ function Skin.Inside(region, frame, top, bottom)
 	placeInside(region, insides[region])
 end
 
+-- The window opened or clicked last lies on top. Without this, two that overlap mix their text.
+local function comeForward(frame)
+	frame:SetToplevel(true)
+	frame:HookScript("OnShow", frame.Raise)
+	frame:Raise()
+end
+
 -- The top of a window: its name and the close button.
 function Skin.Header(frame, text, onClose)
+	comeForward(frame)
 	local band = frame:CreateTexture(nil, "BORDER")
 	Skin.Inside(band, frame, 1, Skin.HEAD)
 	Skin.Tone(band, "header")

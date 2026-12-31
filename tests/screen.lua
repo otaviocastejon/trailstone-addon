@@ -254,6 +254,9 @@ function M:GetObjectType() return self.kind end
 function M:SetFrameLevel(v) self.level = v end
 function M:GetFrameLevel() return self.level or 1 end
 function M:SetFrameStrata(v) self.strata = v end
+local front = 0
+function M:Raise() front = front + 1 self.front = front end
+function M:SetToplevel(v) self.toplevel = v end
 function M:GetFrameStrata() return self.strata or "MEDIUM" end
 local function childrenOf(self, regions)
 	local list = {}

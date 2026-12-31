@@ -233,9 +233,7 @@ function Viewer:Create()
 		saveFrame(self)
 	end)
 	-- The card steps aside while the window is open and returns when it closes.
-	frame:SetToplevel(true)
 	frame:SetScript("OnShow", function()
-		frame:Raise()
 		Viewer.scrollKey = nil
 		Viewer:ShowTab(Viewer.tab)
 		Viewer:Changed()
@@ -572,6 +570,7 @@ function Viewer:Open(tab)
 		self:ShowTab(tab)
 	end
 	self.frame:Show()
+	self.frame:Raise()
 end
 
 -- A dungeon opens with its first quest beside it. Closing that panel keeps it closed.
