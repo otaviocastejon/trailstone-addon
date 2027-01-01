@@ -3455,6 +3455,8 @@ Take the last part of Call of Earth from the manifestation.
 Aceite a última parte de {q1521|Call of Earth} com a manifestação.
 Return to Seer Ravenfeather for your earth totem.
 Volte a Seer Ravenfeather para receber o totem da terra.
+Take The Adventurer from Chief Hawkwind.
+Aceite {q96659|The Adventurer} com Chief Hawkwind.
 ]])
 
 ns:RegisterWords("coldridge-dwarfgnome", [[
@@ -3588,6 +3590,12 @@ Take the last part of Call of Earth from the manifestation.
 Aceite a última parte de {q94375|Call of Earth} com a manifestação.
 Return to Teo Hammerstorm for your earth totem.
 Volte a Teo Hammerstorm para receber o totem da terra.
+Take The Adventurer from Mountaineer Thalos.
+Aceite {q96628|The Adventurer} com Mountaineer Thalos.
+Kill the Snow Leopard Prowler at the camp in the hills and take Gozwin's log.
+Mate o Snow Leopard Prowler no acampamento das colinas e pegue o diário de Gozwin.
+Bring Gozwin's log to Grund Drokda.
+Leve o diário de Gozwin a Grund Drokda.
 ]])
 
 ns:RegisterWords("darkshore-nightelf", [[
@@ -3988,6 +3996,12 @@ Accept A Rogue's Deal from Calvin Montague on the road to Brill.
 Aceite {q8|A Rogue's Deal} com Calvin Montague na estrada para {a159|Brill}.
 Follow the road north, then east to Brill, and report to Executor Zygand.
 Siga a estrada para o norte, depois para o leste até {a159|Brill}, e apresente-se a Executor Zygand.
+Take The Adventurer from Executor Arren.
+Aceite {q96656|The Adventurer} com Executor Arren.
+Free 6 Webbed Victims in Night Web's Hollow.
+Liberte 6 Webbed Victims em Night Web's Hollow.
+Tell Aramis Hammerhand the victims are free.
+Diga a Aramis Hammerhand que as vítimas estão livres.
 ]])
 
 ns:RegisterWords("desolace-alliance", [[
@@ -5258,6 +5272,66 @@ Tell Farsen the spies are dead.
 Conte a Farsen que os espiões morreram.
 Bring the pelts to Rudra Amberstill.
 Leve as peles a Rudra Amberstill.
+Meet Eric Brighthammer at the campfire beside Kharanos.
+Encontre Eric Brighthammer na fogueira ao lado de {a131|Kharanos}.
+Take The Great Outdoors from Eric Brighthammer.
+Aceite {q96608|The Great Outdoors} com Eric Brighthammer.
+Sit by the campfire until the rest bonus shows up.
+Sente-se perto da fogueira até o bônus de descanso aparecer.
+Tell Eric you are rested.
+Diga a Eric que você descansou.
+Take Camping 101: Cooking from Eric. It leads to a cooking teacher.
+Aceite {q96629|Camping 101: Cooking} com Eric. Ela leva a quem ensina culinária.
+Learn cooking from Gremlock Pilsnor in the inn, then speak with Gremlock again.
+Aprenda culinária com Gremlock Pilsnor na estalagem e fale com Gremlock de novo.
+Give the tools to Beldin Steelgrill.
+Entregue as ferramentas a Beldin Steelgrill.
+Kill leper gnomes in the northwest for the cogs and the gears.
+Mate leper gnomes no noroeste e pegue as rodas dentadas e as engrenagens.
+Ask Rejold Barleybrew for the cask of Evershine.
+Peça o barril de Evershine a Rejold Barleybrew.
+Speak with Rejold Barleybrew about the new brew.
+Fale com Rejold Barleybrew sobre a nova cerveja.
+Kill 6 Ice Claw Bears here, then 8 Elder Crag Boars and 8 Snow Leopards in the east.
+Mate 6 Ice Claw Bears aqui, depois 8 Elder Crag Boars e 8 Snow Leopards a leste.
+Tell Rejold Barleybrew the hunt is over.
+Diga a Rejold Barleybrew que a caçada terminou.
+Kill Frosthowl and take back the sack of fish.
+Mate Frosthowl e recupere o saco de peixes.
+Bring the fish to Gretta Ganter in Brewnall.
+Leve os peixes a Gretta Ganter em {a137|Brewnall Village}.
+Bring the parts to Razzle Sprysprocket.
+Leve as peças a Razzle Sprysprocket.
+Swap the barrel in the cellar of the Kharanos inn while nobody looks.
+Troque o barril no porão da estalagem de {a131|Kharanos} quando ninguém estiver olhando.
+Bring the Evershine to Pilot Bellowfiz.
+Leve a Evershine a Pilot Bellowfiz.
+Bring the barrel to Marleth Barleybrew in Brewnall.
+Leve o barril a Marleth Barleybrew em {a137|Brewnall Village}.
+Take the candles to Father Gavin at Misty Pine Refuge.
+Leve as velas a Father Gavin em Misty Pine Refuge.
+Pick up 14 pieces of dry firewood.
+Pegue 14 pedaços de lenha seca.
+Bring the firewood to Father Gavin.
+Leve a lenha a Father Gavin.
+Destroy 10 Minor Ice Elementals.
+Destrua 10 Minor Ice Elementals.
+Find the three lost rifles in the snow.
+Encontre os três rifles perdidos na neve.
+Tell Father Gavin the elementals are gone.
+Diga a Father Gavin que os elementais se foram.
+Bring the rifles to Father Gavin.
+Leve os rifles a Father Gavin.
+Kill Avala and take its core.
+Mate Avala e pegue o núcleo.
+Bring Avala's core to Father Gavin.
+Leve o núcleo de Avala a Father Gavin.
+Find Pilot Hildelve in the hills northwest of the crash.
+Encontre Pilot Hildelve nas colinas a noroeste dos destroços.
+Kill Mangeclaw and take the claw.
+Mate Mangeclaw e pegue a garra.
+Bring the claw and the journal to Pilot Hammerfoot.
+Leve a garra e o diário a Pilot Hammerfoot.
 ]])
 
 ns:RegisterWords("durotar-orc", [[
@@ -5395,6 +5469,62 @@ Kill Thunder Lizards and Lightning Hides for 5 charged organs.
 Mate lagartos-trovão e Lightning Hides para obter 5 órgãos carregados.
 Bring the charged organs to Rezlak.
 Leve os órgãos carregados a Rezlak.
+Meet Brakk at the campfire south of Razor Hill.
+Encontre Brakk na fogueira ao sul de {a362|Razor Hill}.
+Take The Great Outdoors from Brakk.
+Aceite {q96604|The Great Outdoors} com Brakk.
+Sit by the campfire until the rest bonus shows up.
+Sente-se perto da fogueira até o bônus de descanso aparecer.
+Tell Brakk you are rested.
+Diga a Brakk que você descansou.
+Take Camping 101: Cooking from Brakk. It leads to a cooking teacher.
+Aceite {q96655|Camping 101: Cooking} com Brakk. Ela leva a quem ensina culinária.
+Learn cooking from Cook Torka, then speak with Torka again.
+Aprenda culinária com Cook Torka e fale com Torka de novo.
+Kill Durotar Tigers on the Echo Isles for 4 furs.
+Mate Durotar Tigers nas {a368|Echo Isles} e pegue 4 peles.
+Bring the tiger furs to Vel'rin Fang.
+Leve as peles de tigre a Vel'rin Fang.
+Kill 6 Ridgeshade Creepers and 6 Ridgeshade Lurkers north of the Valley.
+Mate 6 Ridgeshade Creepers e 6 Ridgeshade Lurkers ao norte do vale.
+Tell Gar'Thok the spiders are dead.
+Diga a Gar'Thok que as aranhas morreram.
+Take 3 Taillasher Eggs from the nests on the coast.
+Pegue 3 Taillasher Eggs nos ninhos da costa.
+Take 3 Gnomish Tools from the wrecks off the coast.
+Pegue 3 Gnomish Tools nos destroços perto da costa.
+Pick 8 Prickly Pear Fruit west of Razor Hill.
+Colha 8 Prickly Pear Fruit a oeste de {a362|Razor Hill}.
+Give the tools to Gar'Thok.
+Entregue as ferramentas a Gar'Thok.
+Bring the eggs to Cook Torka.
+Leve os ovos a Cook Torka.
+Bring the fruit to Cook Torka.
+Leve as frutas a Cook Torka.
+Find Heglan Shadeeye north of Tiragarde Keep.
+Encontre Heglan Shadeeye ao norte de {a372|Tiragarde Keep}.
+Look around Heglan's camp for the dagger, the banner scrap, and the broken trident.
+Procure perto do acampamento de Heglan a adaga, o pedaço de estandarte e o tridente quebrado.
+Show what you found to Orgnil Soulscar.
+Mostre o que encontrou a Orgnil Soulscar.
+Kill naga on the north coast for 9 spinefins.
+Mate nagas na costa norte e pegue 9 Naga Spinefins.
+Bring the spinefins to Orgnil Soulscar.
+Leve as Naga Spinefins a Orgnil Soulscar.
+Bring Aggor's belt to Orgnil Soulscar.
+Leve o cinto de Aggor a Orgnil Soulscar.
+Show the burning eye to Neeru Fireblade in Orgrimmar.
+Mostre o olho ardente a Neeru Fireblade em {a1637|Orgrimmar}.
+Take the admiral's orders to Nazgrel in Thrall's chamber in Orgrimmar.
+Leve as ordens do almirante a Nazgrel, no salão de Thrall em {a1637|Orgrimmar}.
+Get the antidote from Kor'ghan in Orgrimmar.
+Pegue o antídoto com Kor'ghan em {a1637|Orgrimmar}.
+Bring the antidote to Rhinag in the northwest.
+Leve o antídoto a Rhinag, no noroeste.
+Take Halikor's Hoof to Kamari in Orgrimmar.
+Leve o casco de Halikor a Kamari em {a1637|Orgrimmar}.
+Bring the lost pack to Ukor in the south.
+Leve a mochila perdida a Ukor, no sul.
 ]])
 
 ns:RegisterWords("duskwood-alliance", [[
@@ -6254,6 +6384,62 @@ Return the tools to Ormin Pelford.
 Devolva as ferramentas a Ormin Pelford.
 Tell Hamish the wizards are dead.
 Conte a Hamish que os magos morreram.
+Meet Sam Sarsaparilla at the campfire north of Goldshire.
+Encontre Sam Sarsaparilla na fogueira ao norte de {a87|Goldshire}.
+Take The Great Outdoors from Sam Sarsaparilla.
+Aceite {q95998|The Great Outdoors} com Sam Sarsaparilla.
+Sit by the campfire until the rest bonus shows up.
+Sente-se perto da fogueira até o bônus de descanso aparecer.
+Tell Sam you are rested.
+Diga a Sam que você descansou.
+Take Camping 101: Cooking from Sam. It leads to a cooking teacher.
+Aceite {q96626|Camping 101: Cooking} com Sam. Ela leva a quem ensina culinária.
+Learn cooking from Tomas in the inn, then speak with Tomas again.
+Aprenda culinária com Tomas na estalagem e fale com Tomas de novo.
+Give Maybell's letter to Tommy Joe Stonefield.
+Entregue a carta de Maybell a Tommy Joe Stonefield.
+Speak with Gramma Stonefield.
+Fale com Gramma Stonefield.
+Take Gramma's note to William Pestle.
+Leve o bilhete de Gramma a William Pestle.
+Kill murlocs along Crystal Lake for 4 kelp fronds.
+Mate murlocs às margens de {a18|Crystal Lake} e pegue 4 Crystal Kelp Fronds.
+Kill Defias for 6 red bandanas.
+Mate Defias e pegue 6 bandanas vermelhas.
+Bring the bandanas to Sara Timberlain in Eastvale.
+Leve as bandanas a Sara Timberlain em {a88|Eastvale Logging Camp}.
+Take 4 Mining Tools from Jasperlode Mine.
+Pegue 4 Mining Tools em {a54|Jasperlode Mine}.
+Bring the mining tools to Hagar Lowe in Eastvale.
+Leve as ferramentas a Hagar Lowe em {a88|Eastvale Logging Camp}.
+Take Croaky's head to Merell Ross at Ridgepoint Tower.
+Leve a cabeça de Croaky a Merell Ross na torre do sudeste.
+Kill Princess at the Brackwell farm and take the collar.
+Mate Princess na fazenda Brackwell e pegue a coleira.
+Bring the kelp to William Pestle.
+Leve as algas a William Pestle.
+Take the invisibility liquor to Maybell Maclure.
+Leve a bebida da invisibilidade a Maybell Maclure.
+Bring the collar to Ma Stonefield.
+Leve a coleira a Ma Stonefield.
+Take Elmpaw's head to Helene Peltskinner.
+Leve a cabeça de Elmpaw a Helene Peltskinner.
+Show the gold schedule to Marshal Dughan.
+Mostre a agenda do ouro a Marshal Dughan.
+Kill Morgan the Collector at the Brackwell farm and take the ring.
+Mate Morgan the Collector na fazenda Brackwell e pegue o anel.
+Kill murlocs in the southeast for 8 torn fins.
+Mate murlocs no sudeste e pegue 8 barbatanas.
+Bring the fins to Guard Thomas.
+Leve as barbatanas a Guard Thomas.
+Give the armor marker to Sara Timberlain in Eastvale.
+Entregue a marca de armadura a Sara Timberlain em {a88|Eastvale Logging Camp}.
+Bring the Collector's ring to Marshal Dughan.
+Leve o anel do Collector a Marshal Dughan.
+Take William's shipment to Morgan Pestle in Stormwind.
+Leve a remessa de William a Morgan Pestle em {a1519|Stormwind City}.
+Take the deed to Farmer Furlbrow in Westfall.
+Leve a escritura a Farmer Furlbrow em {a40|Westfall}.
 ]])
 
 ns:RegisterWords("felwood-alliance", [[
@@ -9119,6 +9305,46 @@ Bring Baine's news to Cairne Bloodhoof.
 Leve as notícias de Baine a Cairne Bloodhoof.
 Tell Cairne that Perith is safe.
 Conte a Cairne que Perith está a salvo.
+Meet Kaga Wildhoof at the campfire south of Bloodhoof Village.
+Encontre Kaga Wildhoof na fogueira ao sul de {a222|Bloodhoof Village}.
+Take The Great Outdoors from Kaga Wildhoof.
+Aceite {q96605|The Great Outdoors} com Kaga Wildhoof.
+Sit by the campfire until the rest bonus shows up.
+Sente-se perto da fogueira até o bônus de descanso aparecer.
+Tell Kaga you are rested.
+Diga a Kaga que você descansou.
+Take Camping 101: Cooking from Kaga. It leads to a cooking teacher.
+Aceite {q96661|Camping 101: Cooking} com Kaga. Ela leva a quem ensina culinária.
+Learn cooking from Pyall Silentstride, then speak with Pyall again.
+Aprenda culinária com Pyall Silentstride e fale com Pyall de novo.
+Kill Chakuyak near Palemane Rock and take the pelt.
+Mate Chakuyak perto de Palemane Rock e pegue a pele.
+Bring the pelt to Yaw Sharpmane.
+Leve a pele a Yaw Sharpmane.
+Kill the dwarves at the dig for 5 prospector's picks and break them at the forge.
+Mate os anões da escavação, pegue 5 picaretas e quebre-as na forja.
+Kill swoops north of the village for 8 quills.
+Mate swoops ao norte da aldeia e pegue 8 penas.
+Bring the quills to Harken Windtotem.
+Leve as penas a Harken Windtotem.
+Kill Prairie Wolf Alphas for 8 teeth.
+Mate Prairie Wolf Alphas e pegue 8 dentes.
+Give the broken tools to Baine Bloodhoof.
+Entregue as ferramentas quebradas a Baine Bloodhoof.
+Bring the wolf teeth to Mull Thunderhorn.
+Leve os dentes de lobo a Mull Thunderhorn.
+Use the cleansing totem at the Wildmane well in the north.
+Use o totem de purificação no poço Wildmane, ao norte.
+Tell Mull Thunderhorn the well is clean.
+Diga a Mull Thunderhorn que o poço está limpo.
+Bring the key to Morin Cloudstalker.
+Leve a chave a Morin Cloudstalker.
+Take Mull's report to Arch Druid Hamuul Runetotem on Elder Rise.
+Leve o relatório de Mull a Arch Druid Hamuul Runetotem, na Elder Rise.
+Kill Windfury harpies in the northwest for 6 azure and 6 bronze feathers.
+Mate harpias Windfury no noroeste e pegue 6 penas azuis e 6 de bronze.
+Bring the feathers to Eyahn Eagletalon.
+Leve as penas a Eyahn Eagletalon.
 ]])
 
 ns:RegisterWords("northshire-human", [[
@@ -9256,6 +9482,8 @@ Take Powers of the Void from the stolen books in the Defias camp to the east.
 Pegue Powers of the Void nos livros roubados do acampamento Defias, a leste.
 Return the tome to Drusilla La Salle.
 Devolva o tomo a Drusilla La Salle.
+Take The Adventurer from Marshal McBride.
+Aceite {q96627|The Adventurer} com Marshal McBride.
 ]])
 
 ns:RegisterWords("plaguelands-alliance", [[
@@ -10999,6 +11227,12 @@ Shadowglen is done. Follow the road southwest to Dolanaar.
 {a188|Shadowglen} está concluído. Siga a estrada para o sudoeste até {a186|Dolanaar}.
 Teldrassil is next. The road southwest out of the glen ends in Dolanaar.
 {a141|Teldrassil} vem a seguir. A estrada para o sudoeste, saindo do vale, termina em {a186|Dolanaar}.
+Read the lost journal beside Tenaron and take The Adventurer.
+Leia o diário perdido ao lado de Tenaron e aceite {q96630|The Adventurer}.
+Kill grells and grellkin for 8 Fel Moss.
+Mate grells e grellkins e pegue 8 Fel Moss.
+Bring the moss to Tarindrella.
+Leve o musgo a Tarindrella.
 ]])
 
 ns:RegisterWords("shendralas", [[
@@ -14472,6 +14706,54 @@ Bring the fronds, the vial, and the water to Byancie.
 Leve as folhas, o frasco e a água a Byancie.
 Fill the Amethyst Phial at the moonwell in Oracle Glade.
 Encha o Amethyst Phial no poço lunar da Oracle Glade.
+Meet Lyreena Duskblade at the campfire northeast of Dolanaar.
+Encontre Lyreena Duskblade na fogueira a nordeste de {a186|Dolanaar}.
+Take The Great Outdoors from Lyreena Duskblade.
+Aceite {q96606|The Great Outdoors} com Lyreena Duskblade.
+Sit by the campfire until the rest bonus shows up.
+Sente-se perto da fogueira até o bônus de descanso aparecer.
+Tell Lyreena you are rested.
+Diga a Lyreena que você descansou.
+Take Camping 101: Cooking from Lyreena. It leads to a cooking teacher.
+Aceite {q96634|Camping 101: Cooking} com Lyreena. Ela leva a quem ensina culinária.
+Learn cooking from Zarrin, then speak with Zarrin again.
+Aprenda culinária com Zarrin e fale com Zarrin de novo.
+Kill nightsabers, strigid owls, and webwood spiders for Zenn's list.
+Mate nightsabers, corujas strigid e aranhas webwood para a lista de Zenn.
+Bring the fangs, feathers, and silk to Zenn Foulhoof.
+Leve as presas, as penas e a seda a Zenn Foulhoof.
+Pick up 3 Fel Cones under the trees.
+Pegue 3 Fel Cones sob as árvores.
+Give the Fel Cones to Zenn Foulhoof.
+Entregue os Fel Cones a Zenn Foulhoof.
+Kill Rageclaw in the den and use the voodoo charm on the body.
+Mate Rageclaw na toca e use o amuleto vodu no corpo.
+Return to Oben Rageclaw.
+Volte a Oben Rageclaw.
+Kill Gnarlpine furbolgs for 15 fangs.
+Mate furbolgs Gnarlpine e pegue 15 presas.
+Bring the fangs to Sentinel Shayla Nightbreeze on the Darnassus road.
+Leve as presas a Sentinel Shayla Nightbreeze na estrada de {a1657|Darnassus}.
+Speak with Sister Aquinne in Darnassus.
+Fale com Sister Aquinne em {a1657|Darnassus}.
+Speak with Priestess A'moora in the Temple of the Moon.
+Fale com Priestess A'moora no Templo da Lua.
+Kill Lady Sathrah in the north and take the silvery spinnerets.
+Mate Lady Sathrah no norte e pegue as fiandeiras prateadas.
+Lead Mist to Sentinel Arynia Cloudsbreak.
+Conduza Mist até Sentinel Arynia Cloudsbreak.
+Stay close to Mist.
+Fique perto de Mist.
+Tell Arynia that Mist is safe.
+Diga a Arynia que Mist está a salvo.
+Bring the spinnerets to Priestess A'moora in the Temple of the Moon.
+Leve as fiandeiras a Priestess A'moora no Templo da Lua.
+Place the spinnerets at the fountain inside the temple.
+Coloque as fiandeiras na fonte dentro do templo.
+Speak with Priestess A'moora again.
+Fale de novo com Priestess A'moora.
+Take the salve to Sentinel Eralya Leafshadow.
+Leve o unguento a Sentinel Eralya Leafshadow.
 ]])
 
 ns:RegisterWords("thousand-needles-horde", [[
@@ -14736,8 +15018,8 @@ Take Sevren's orders to Bethor Iceshard in Undercity.
 Leve as ordens de Sevren a Bethor Iceshard na {a1497|Undercity}.
 Accept A New Plague from Apothecary Johaan.
 Aceite {q367|A New Plague} com Apothecary Johaan.
-Collect Darkhound Blood west of Brill.
-Colete sangue de cão negro a oeste de {a159|Brill}.
+Kill darkhounds around Brill for their blood.
+Mate cães negros ao redor de {a159|Brill} para obter sangue.
 Return the blood to Johaan.
 Entregue o sangue a Johaan.
 Accept the next plague sample.
@@ -14840,6 +15122,88 @@ Bring the bones to Hilda the Breaker.
 Leve os ossos a Hilda the Breaker.
 Bring the elixir bottles to Carolai Anise.
 Leve as garrafas de elixir a Carolai Anise.
+Take Patience from Executor Zygand.
+Aceite {q99141|Patience} com Executor Zygand.
+Take Discipline from Executor Zygand.
+Aceite {q99134|Discipline} com Executor Zygand.
+Ask Deathguard Dillinger for the report.
+Peça o relatório a Deathguard Dillinger.
+Use the quest item on 5 Deathguards around Brill.
+Use o item da missão em 5 Deathguards ao redor de {a159|Brill}.
+Meet Eleanor Shackleton at her campfire south of Brill.
+Encontre Eleanor Shackleton na fogueira ao sul de {a159|Brill}.
+Take The Great Outdoors from Eleanor Shackleton.
+Aceite {q96607|The Great Outdoors} com Eleanor Shackleton.
+Sit by the campfire until the rest bonus shows up.
+Sente-se perto da fogueira até o bônus de descanso aparecer.
+Tell Eleanor you are rested.
+Diga a Eleanor que você descansou.
+Take Camping 101: Cooking from Eleanor. It leads to a cooking teacher.
+Aceite {q96658|Camping 101: Cooking} com Eleanor. Ela leva a quem ensina culinária.
+Ask Gordo for the report.
+Peça o relatório a Gordo.
+Tell Executor Zygand about the Deathguards.
+Conte a Executor Zygand sobre os Deathguards.
+Learn cooking from William Pickman in the tavern, then speak with Pickman again.
+Aprenda culinária com William Pickman na taverna e fale com Pickman de novo.
+Ask Deathguard Kristof for the report.
+Peça o relatório a Deathguard Kristof.
+Bring the three reports to Executor Zygand.
+Leve os três relatórios a Executor Zygand.
+Kill 10 Scarlet Warriors west of the pumpkin farm.
+Mate 10 Scarlet Warriors a oeste da fazenda das abóboras.
+Kill Scarlet Warriors for 10 insignia rings.
+Mate Scarlet Warriors e pegue 10 anéis.
+Lead Bareth Dawnstone out of the Crusader Outpost.
+Conduza Bareth Dawnstone para fora de {a167|Crusader Outpost}.
+Stay close to Bareth.
+Fique perto de Bareth.
+Tell Shari Stilwell that Bareth is safe.
+Diga a Shari Stilwell que Bareth está a salvo.
+Tell Executor Zygand the warriors are dead.
+Diga a Executor Zygand que os guerreiros morreram.
+Give the rings to Deathguard Burgess.
+Entregue os anéis a Deathguard Burgess.
+Give Thurman's letter to Yvette Farthing.
+Entregue a carta de Thurman a Yvette Farthing.
+Take the Lich's Spellbook from Gunther's books on the island.
+Pegue o Lich's Spellbook entre os livros de Gunther, na ilha.
+Bring the spellbook to Bethor Iceshard in Undercity.
+Leve o livro a Bethor Iceshard em {a1497|Undercity}.
+Return the book to Gunther Arcanus on the island.
+Devolva o livro a Gunther Arcanus, na ilha.
+Take a candle from the crate beside Gunther, use it at Lillith's table, and kill Lillith Nefara.
+Pegue uma vela na caixa ao lado de Gunther, use-a na mesa de Lillith e mate Lillith Nefara.
+Return to Gunther Arcanus.
+Volte a Gunther Arcanus.
+Bring the Nether Gem to Bethor Iceshard in Undercity.
+Leve a Nether Gem a Bethor Iceshard em {a1497|Undercity}.
+Kill Captain Perrine, 3 Scarlet Zealots, and 3 Scarlet Missionaries.
+Mate Captain Perrine, 3 Scarlet Zealots e 3 Scarlet Missionaries.
+Tell Executor Zygand that Perrine is dead.
+Diga a Executor Zygand que Perrine morreu.
+Pick 5 Tomb Weed around Balnir Farmstead.
+Colha 5 Tomb Weed ao redor de {a165|Balnir Farmstead}.
+Bring the Tomb Weed to Junior Apothecary Holland.
+Leve as Tomb Weed a Junior Apothecary Holland.
+Kill Vicious Night Web Spiders for 4 samples of venom.
+Mate Vicious Night Web Spiders e pegue 4 amostras de veneno.
+Bring the venom to Apothecary Johaan.
+Leve o veneno a Apothecary Johaan.
+Give the drink to the captured mountaineer in the tavern cellar.
+Dê a bebida ao montanhês capturado no porão da taverna.
+Kill Captain Vachon and 5 Scarlet Friars in the tower to the east.
+Mate Captain Vachon e 5 Scarlet Friars na torre a leste.
+Tell Executor Zygand that Vachon is dead.
+Diga a Executor Zygand que Vachon morreu.
+Kill Captain Melrache and the two bodyguards in the northeast.
+Mate Captain Melrache e os dois guarda-costas no nordeste.
+Tell Executor Zygand that Melrache is dead.
+Diga a Executor Zygand que Melrache morreu.
+Bring the residue to Father Lankester in Undercity.
+Leve o resíduo a Father Lankester em {a1497|Undercity}.
+Give Leonid's letter to Glix Xizzix in Undercity.
+Entregue a carta de Leonid a Glix Xizzix em {a1497|Undercity}.
 ]])
 
 ns:RegisterWords("ungoro", [[
@@ -15352,6 +15716,8 @@ Take the last part of Call of Earth from the manifestation.
 Aceite a última parte de {q1518|Call of Earth} com a manifestação.
 Return to Canaga Earthcaller for your earth totem.
 Volte a Canaga Earthcaller para receber o totem da terra.
+Read the lost journal beside Zureetha and take The Adventurer.
+Leia o diário perdido ao lado de Zureetha e aceite {q96652|The Adventurer}.
 ]])
 
 ns:RegisterWords("westfall-alliance", [[

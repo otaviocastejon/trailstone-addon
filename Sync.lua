@@ -531,6 +531,40 @@ end
 
 local NEARBY_TURNIN = 60
 
+-- A hunt further off than this can wait for one that is at hand.
+local FAR_HUNT, CLOSE_HUNT = 400, 200
+-- Work meant for later can be too strong still.
+local TOO_STRONG = 3
+
+-- The route writes its hunts in the order of its own walk. A player who took the quests in another order can
+-- stand in the middle of one hunt while the next one on the list is across the map.
+function ns:FindCloserHunt(guide, index)
+	local step = index and guide.steps[index]
+	if not self:IsStickyHunt(step, guide) or self.Nearby.kept == step then
+		return nil
+	end
+	local away = self.Nearby.YardsTo(step)
+	if not away or away <= FAR_HUNT then
+		return nil
+	end
+	local held = self.Nearby:Candidates(guide)
+	local best, bestYards
+	for i = 1, #held do
+		local item = held[i]
+		local later = item.step
+		if item.kind == "hunt" and later.index > index and not later.group and not self:IsStepSkipped(later, guide) then
+			local yards = self.Nearby.YardsTo(later)
+			if yards and yards <= CLOSE_HUNT and (not best or yards < bestYards) then
+				local level = Compat.QuestLevel(item.quest)
+				if not level or level < self:PlayerLevel() + TOO_STRONG then
+					best, bestYards = later.index, yards
+				end
+			end
+		end
+	end
+	return best
+end
+
 -- The next offer this character is still too low for, when nothing else is left to do.
 function ns:FindSoonestOffer(guide)
 	self:EnsureParsed(guide)
@@ -589,7 +623,7 @@ function ns:FindSensibleStep(guide)
 		end
 		local current = guide.steps[self.char.currentStep or 1]
 		if self:IsStickyHunt(current, guide) then
-			return current.index
+			return self:FindCloserHunt(guide, current.index) or current.index
 		end
 	end
 	local ordered = self:FindOrderedStep(guide)
@@ -603,7 +637,7 @@ function ns:FindSensibleStep(guide)
 	if self:RouteState(guide).open == 0 then
 		return self:HoldsFor(guide) or ordered or #guide.steps
 	end
-	return ordered or #guide.steps
+	return self:FindCloserHunt(guide, ordered) or ordered or #guide.steps
 end
 
 -- One leftover quest should not keep a character on a map they have outgrown.

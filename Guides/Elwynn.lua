@@ -19,9 +19,46 @@ next westfall-alliance
 
 step
 only Human
+note Meet Sam Sarsaparilla at the campfire north of Goldshire.
+turnin 96627
+goto 1429 44.90 63.36
+
+step
+only Human
+note Take The Great Outdoors from Sam Sarsaparilla.
+accept 95998
+goto 1429 44.90 63.36
+
+step
+only Human
+note Sit by the campfire until the rest bonus shows up.
+quest 95998
+goto 1429 44.90 63.36
+
+step
+only Human
+note Tell Sam you are rested.
+turnin 95998
+goto 1429 44.90 63.36
+
+step
+only Human
+note Take Camping 101: Cooking from Sam. It leads to a cooking teacher.
+after 95998
+accept 96626
+goto 1429 44.90 63.36
+
+step
+only Human
 note Take Falkhaan's invitation to Innkeeper Farley if you still carry it.
 turnin 2158
 goto 1429 43.77 65.80
+
+step
+only Human
+note Learn cooking from Tomas in the inn, then speak with Tomas again.
+turnin 96626
+goto 1429 44.37 65.99
 
 step
 only Human
@@ -197,6 +234,20 @@ goto 1429 34.50 84.20
 
 step
 only Human
+note Give Maybell's letter to Tommy Joe Stonefield.
+held
+turnin 106
+goto 1429 29.84 86.00
+
+step
+only Human
+note Speak with Gramma Stonefield.
+held
+turnin 111
+goto 1429 34.94 83.86
+
+step
+only Human
 note Deliver the pie to Billy Maclure.
 turnin 84
 goto 1429 43.10 85.70
@@ -260,6 +311,13 @@ step
 only Human
 note Return Kobold Candles to William Pestle.
 turnin 60
+goto 1429 43.32 65.70
+
+step
+only Human
+note Take Gramma's note to William Pestle.
+held
+turnin 107
 goto 1429 43.32 65.70
 
 step
@@ -333,6 +391,13 @@ only Human
 note Bring the murloc bait to Jason Mathers.
 turnin 99131
 goto 1429 47.46 62.18
+
+step
+only Human
+note Kill murlocs along Crystal Lake for 4 kelp fronds.
+held
+collect 112
+goto 1429 54.41 66.33
 
 step
 only Human
@@ -437,6 +502,14 @@ goto 1429 74.20 50.90
 
 step
 only Human
+note Kill Defias for 6 red bandanas.
+held
+collect 83
+goto 1429 73.63 51.16
+also 1429 29.13 60.88
+
+step
+only Human
 note Search the murloc village for Rolf.
 turnin 45
 goto 1429 79.80 55.50
@@ -475,6 +548,27 @@ goto 1429 81.40 66.10
 
 step
 only Human
+note Bring the bandanas to Sara Timberlain in Eastvale.
+held
+turnin 83
+goto 1429 79.46 68.79
+
+step
+only Human
+note Take 4 Mining Tools from Jasperlode Mine.
+held
+collect 91732
+goto 1429 60.61 50.92
+
+step
+only Human
+note Bring the mining tools to Hagar Lowe in Eastvale.
+held
+turnin 91732
+goto 1429 82.47 63.83
+
+step
+only Human
 note Take Downstream from Ormin Pelford in Eastvale.
 opens 7
 accept 91733
@@ -494,6 +588,20 @@ only Human
 note Return the tools to Ormin Pelford.
 turnin 91733
 goto 1429 76.54 71.92
+
+step
+only Human
+note Take Croaky's head to Merell Ross at Ridgepoint Tower.
+held
+turnin 91740
+goto 1429 84.75 79.30
+
+step
+only Human
+note Kill Princess at the Brackwell farm and take the collar.
+held
+collect 88
+goto 1429 69.66 79.25
 
 step
 only Human
@@ -551,6 +659,83 @@ goto 1429 42.11 65.93
 
 step
 only Human
+note Bring the kelp to William Pestle.
+held
+turnin 112
+goto 1429 43.32 65.70
+
+step
+only Human
+note Take the invisibility liquor to Maybell Maclure.
+held
+turnin 114
+goto 1429 43.15 89.62
+
+step
+only Human
+note Bring the collar to Ma Stonefield.
+held
+turnin 88
+goto 1429 34.66 84.48
+
+step
+only Human
+note Take Elmpaw's head to Helene Peltskinner.
+held
+turnin 91746
+goto 1429 46.24 62.24
+
+step
+only Human
+note Show the gold schedule to Marshal Dughan.
+held
+turnin 123
+goto 1429 42.11 65.93
+
+step
+only Human
+note Kill Morgan the Collector at the Brackwell farm and take the ring.
+held
+collect 147
+goto 1429 71.09 80.65
+
+step
+only Human
+note Kill murlocs in the southeast for 8 torn fins.
+held
+collect 46
+goto 1429 78.48 83.99
+
+step
+only Human
+note Bring the fins to Guard Thomas.
+held
+turnin 46
+goto 1429 73.97 72.18
+
+step
+only Human
+note Give the armor marker to Sara Timberlain in Eastvale.
+held
+turnin 59
+goto 1429 79.46 68.79
+
+step
+only Human
+note Bring the Collector's ring to Marshal Dughan.
+held
+turnin 147
+goto 1429 42.11 65.93
+
+step
+only Human
+note Take William's shipment to Morgan Pestle in Stormwind.
+held
+turnin 61
+goto 1453 63.16 74.41
+
+step
+only Human
 note Report to Deputy Rainer at Westbrook Garrison.
 turnin 239
 goto 1429 24.23 74.45
@@ -594,6 +779,13 @@ only Human
 note Take Hogger's defeat to Marshal Dughan.
 turnin 176
 goto 1429 42.11 65.93
+
+step
+only Human
+note Take the deed to Farmer Furlbrow in Westfall.
+held
+turnin 184
+goto 1436 59.95 19.36
 
 step
 only Human

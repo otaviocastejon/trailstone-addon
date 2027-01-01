@@ -19,6 +19,37 @@ next barrens-horde
 
 step
 only Tauren
+note Meet Kaga Wildhoof at the campfire south of Bloodhoof Village.
+turnin 96659
+goto 1412 46.13 67.40
+
+step
+only Tauren
+note Take The Great Outdoors from Kaga Wildhoof.
+accept 96605
+goto 1412 46.13 67.40
+
+step
+only Tauren
+note Sit by the campfire until the rest bonus shows up.
+quest 96605
+goto 1412 46.21 67.31
+
+step
+only Tauren
+note Tell Kaga you are rested.
+turnin 96605
+goto 1412 46.13 67.40
+
+step
+only Tauren
+note Take Camping 101: Cooking from Kaga. It leads to a cooking teacher.
+after 96605
+accept 96661
+goto 1412 46.13 67.40
+
+step
+only Tauren
 note Deliver Hawkwind's totem to Baine Bloodhoof in Bloodhoof Village.
 turnin 763
 goto 1412 46.67 63.38
@@ -54,6 +85,12 @@ note Accept the next Rite of Vision from Zarlman Two-Moons.
 after 767
 accept 771
 goto 1412 46.88 61.19
+
+step
+only Tauren
+note Learn cooking from Pyall Silentstride, then speak with Pyall again.
+turnin 96661
+goto 1412 44.92 61.67
 
 step
 only Tauren
@@ -133,6 +170,13 @@ goto 1412 45.80 66.20
 
 step
 only Tauren
+note Kill Chakuyak near Palemane Rock and take the pelt.
+held
+collect 96130
+goto 1412 39.46 66.18
+
+step
+only Tauren
 note Collect the heart, femur, scale, and gizzard Maur needs for the Mazzranache remedy.
 collect 766
 goto 1412 47.20 58.80 Swoop Gizzard, Flatland Cougar Femur, Plainstrider Scale, Prairie Wolf Heart
@@ -174,6 +218,13 @@ only Tauren
 note Return the remedy parts to Maur Raincaller.
 turnin 766
 goto 1412 46.30 60.80
+
+step
+only Tauren
+note Bring the pelt to Yaw Sharpmane.
+held
+turnin 96130
+goto 1412 46.93 59.65
 
 step
 only Tauren
@@ -223,6 +274,13 @@ goto 1412 34.31 43.29
 
 step
 only Tauren
+note Kill the dwarves at the dig for 5 prospector's picks and break them at the forge.
+held
+collect 746
+goto 1412 33.10 54.80
+
+step
+only Tauren
 note Accept Dangers of the Windfury from Ruul Eagletalon.
 accept 743
 goto 1412 46.54 64.94
@@ -242,9 +300,23 @@ also 1412 55.98 57.11 Cougar Claws, Stalker Claws
 
 step
 only Tauren
+note Kill swoops north of the village for 8 quills.
+held
+collect 761
+goto 1412 50.22 46.84
+
+step
+only Tauren
 note Return Thunderhorn Totem to Mull Thunderhorn.
 turnin 756
 goto 1412 47.52 63.58
+
+step
+only Tauren
+note Bring the quills to Harken Windtotem.
+held
+turnin 761
+goto 1412 47.67 62.68
 
 step
 only Tauren
@@ -264,6 +336,13 @@ only Tauren
 note Return Thunderhorn Cleansing to Mull Thunderhorn.
 turnin 758
 goto 1412 47.52 63.58
+
+step
+only Tauren
+note Kill Prairie Wolf Alphas for 8 teeth.
+held
+collect 759
+goto 1412 60.97 64.08
 
 step
 only Tauren
@@ -308,6 +387,34 @@ only Tauren
 note Take the report to Baine Bloodhoof.
 turnin 99101
 goto 1412 46.67 63.38
+
+step
+only Tauren
+note Give the broken tools to Baine Bloodhoof.
+held
+turnin 746
+goto 1412 46.67 63.38
+
+step
+only Tauren
+note Bring the wolf teeth to Mull Thunderhorn.
+held
+turnin 759
+goto 1412 47.52 63.58
+
+step
+only Tauren
+note Use the cleansing totem at the Wildmane well in the north.
+held
+quest 760
+goto 1412 42.70 24.98
+
+step
+only Tauren
+note Tell Mull Thunderhorn the well is clean.
+held
+turnin 760
+goto 1412 47.52 63.58
 
 step
 only Tauren
@@ -409,6 +516,13 @@ goto 1412 54.76 64.27
 
 step
 only Tauren
+note Bring the key to Morin Cloudstalker.
+held
+turnin 98427
+goto 1412 54.76 64.27
+
+step
+only Tauren
 note Bring Herak's head to Baine Bloodhoof.
 turnin 99080
 goto 1412 46.67 63.38
@@ -472,6 +586,13 @@ goto 1456 60.30 51.68
 
 step
 only Tauren
+note Take Mull's report to Arch Druid Hamuul Runetotem on Elder Rise.
+held
+turnin 98435
+goto 1456 78.62 28.56
+
+step
+only Tauren
 note Take Rite of Strength from Cairne Bloodhoof.
 after 775
 accept 776
@@ -485,9 +606,24 @@ goto 1412 50.20 27.70
 
 step
 only Tauren
+note Kill Windfury harpies in the northwest for 6 azure and 6 bronze feathers.
+held
+collect 744
+goto 1412 31.36 32.17 Azure Feather
+also 1412 34.08 32.85 Bronze Feather
+
+step
+only Tauren
 note Return Arra'chea's horn to Cairne Bloodhoof.
 turnin 776
 goto 1456 60.00 51.70
+
+step
+only Tauren
+note Bring the feathers to Eyahn Eagletalon.
+held
+turnin 744
+goto 1456 37.75 59.57
 
 step
 only Tauren

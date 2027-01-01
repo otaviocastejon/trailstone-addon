@@ -34,8 +34,8 @@ function Drops:StepNow(guide)
 	end
 end
 
--- Quests that began with a drop, and those that follow from them. A drop can turn up anywhere,
--- so none of these says how far a character has come on the route.
+-- Quests that began with a drop, and those that follow from them. A drop can turn up anywhere, and a quest
+-- the route only helps with can be taken at any time, so none of these says how far a character has come on the route.
 function Drops:Loose(guide)
 	local loose = {}
 	for i = 1, #guide.steps do
@@ -44,9 +44,9 @@ function Drops:Loose(guide)
 		for a = 1, step.after and #step.after or 0 do
 			free = free or loose[step.after[a]]
 		end
-		local entries = free and ns:StepQuestEntries(step) or {}
+		local entries = (free or step.held) and ns:StepQuestEntries(step) or {}
 		for e = 1, #entries do
-			if entries[e].action == "accept" then
+			if step.held or entries[e].action == "accept" then
 				loose[entries[e].quest] = true
 			end
 		end

@@ -14,7 +14,7 @@ ns:RegisterGuide({
 # Original Trailstone route for an Alliance traveler entering Redridge.
 guide Redridge Mountains (Alliance)
 level 13 30
-fits 15
+fits 16
 only Alliance
 next duskwood-alliance
 

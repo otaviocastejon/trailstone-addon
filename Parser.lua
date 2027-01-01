@@ -198,6 +198,9 @@ function Parser:Parse(text)
 				elseif cmd == "drop" then
 					-- The quest starts from this item, which a creature may drop.
 					current.drop = tonumber(rest:match("^(%d+)"))
+				elseif cmd == "held" then
+					-- The route does not send anyone for this quest. Whoever took it anyway gets the way.
+					current.held = true
 				elseif cmd == "after" then
 					current.after = current.after or {}
 					for questId in rest:gmatch("%d+") do

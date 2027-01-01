@@ -289,6 +289,15 @@ goto 1412 44.18 76.07
 
 step
 only Tauren
+note Take The Adventurer from Chief Hawkwind.
+after 757
+opens 4
+unless 96605
+accept 96659
+goto 1412 43.89 76.66
+
+step
+only Tauren
 note Accept A Task Unfinished from Antur Fallow on the road north.
 accept 1656
 goto 1412 39.20 81.20

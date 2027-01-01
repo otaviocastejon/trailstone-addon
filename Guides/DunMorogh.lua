@@ -19,6 +19,37 @@ next lochmodan-dwarfgnome
 
 step
 only Dwarf Gnome
+note Meet Eric Brighthammer at the campfire beside Kharanos.
+turnin 96628
+goto 1426 46.70 53.94
+
+step
+only Dwarf Gnome
+note Take The Great Outdoors from Eric Brighthammer.
+accept 96608
+goto 1426 46.70 53.94
+
+step
+only Dwarf Gnome
+note Sit by the campfire until the rest bonus shows up.
+quest 96608
+goto 1426 46.68 53.84
+
+step
+only Dwarf Gnome
+note Tell Eric you are rested.
+turnin 96608
+goto 1426 46.70 53.94
+
+step
+only Dwarf Gnome
+note Take Camping 101: Cooking from Eric. It leads to a cooking teacher.
+after 96608
+accept 96629
+goto 1426 46.70 53.94
+
+step
+only Dwarf Gnome
 note Deliver Thalos's report to Senir Whitebeard in Kharanos.
 turnin 420
 goto 1426 46.73 53.83
@@ -28,6 +59,12 @@ only Dwarf Gnome
 note Hand Supplies to Tannok over to Tannok Frosthammer.
 turnin 2160
 goto 1426 47.22 52.19
+
+step
+only Dwarf Gnome
+note Learn cooking from Gremlock Pilsnor in the inn, then speak with Gremlock again.
+turnin 96629
+goto 1426 47.67 52.31
 
 step
 only Dwarf Gnome
@@ -59,6 +96,13 @@ only Dwarf Gnome
 note Take Flintfire's Shipment from Tognus Flintfire.
 accept 98321
 goto 1426 45.34 51.94
+
+step
+only Dwarf Gnome
+note Give the tools to Beldin Steelgrill.
+held
+turnin 400
+goto 1426 50.44 49.09
 
 step
 only Dwarf Gnome
@@ -219,9 +263,39 @@ goto 1426 24.80 50.80
 
 step
 only Dwarf Gnome
+note Kill leper gnomes in the northwest for the cogs and the gears.
+held
+collect 412
+goto 1426 25.31 39.78
+
+step
+only Dwarf Gnome
 note Accept The Perfect Stout from Rejold Barleybrew if you are back in Brewnall.
 accept 315
 goto 1426 30.19 45.73
+
+step
+only Dwarf Gnome
+note Ask Rejold Barleybrew for the cask of Evershine.
+held
+turnin 318
+goto 1426 30.19 45.73
+
+step
+only Dwarf Gnome
+note Speak with Rejold Barleybrew about the new brew.
+held
+turnin 415
+goto 1426 30.19 45.73
+
+step
+only Dwarf Gnome
+note Kill 6 Ice Claw Bears here, then 8 Elder Crag Boars and 8 Snow Leopards in the east.
+held
+kill 319
+goto 1426 28.34 47.54 Ice Claw Bear
+also 1426 59.02 57.88 Elder Crag Boar
+also 1426 59.09 58.64 Snow Leopard
 
 step
 only Dwarf Gnome
@@ -245,9 +319,58 @@ goto 1426 30.19 45.73
 
 step
 only Dwarf Gnome
+note Tell Rejold Barleybrew the hunt is over.
+held
+turnin 319
+goto 1426 30.19 45.73
+
+step
+only Dwarf Gnome
+note Kill Frosthowl and take back the sack of fish.
+held
+collect 98326
+goto 1426 39.33 48.79
+
+step
+only Dwarf Gnome
+note Bring the fish to Gretta Ganter in Brewnall.
+held
+turnin 98326
+goto 1426 31.53 44.65
+
+step
+only Dwarf Gnome
 note Return Frostmane Hold to Senir Whitebeard.
 turnin 287
 goto 1426 46.73 53.83
+
+step
+only Dwarf Gnome
+note Bring the parts to Razzle Sprysprocket.
+held
+turnin 412
+goto 1426 45.85 49.37
+
+step
+only Dwarf Gnome
+note Swap the barrel in the cellar of the Kharanos inn while nobody looks.
+held
+turnin 310
+goto 1426 47.72 52.70
+
+step
+only Dwarf Gnome
+note Bring the Evershine to Pilot Bellowfiz.
+held
+turnin 320
+goto 1426 49.43 48.41
+
+step
+only Dwarf Gnome
+note Bring the barrel to Marleth Barleybrew in Brewnall.
+held
+turnin 311
+goto 1426 30.19 45.53
 
 step
 only Dwarf Gnome
@@ -270,6 +393,71 @@ only Dwarf Gnome
 note Deliver Senir's report to Senator Barin Redstone in Ironforge's royal chamber.
 turnin 291
 goto 1455 39.50 57.50
+
+step
+only Dwarf Gnome
+note Take the candles to Father Gavin at Misty Pine Refuge.
+held
+turnin 99158
+goto 1426 57.73 44.88
+
+step
+only Dwarf Gnome
+note Pick up 14 pieces of dry firewood.
+held
+collect 99159
+goto 1426 56.56 50.91
+
+step
+only Dwarf Gnome
+note Bring the firewood to Father Gavin.
+held
+turnin 99159
+goto 1426 57.73 44.88
+
+step
+only Dwarf Gnome
+note Destroy 10 Minor Ice Elementals.
+held
+kill 99160
+goto 1426 54.30 45.01
+
+step
+only Dwarf Gnome
+note Find the three lost rifles in the snow.
+held
+collect 99162
+goto 1426 59.92 50.10 Sunhammer's Rifle
+also 1426 53.16 58.78 Stoneanvil's Rifle
+also 1426 52.10 44.04 Coalbeard's Rifle
+
+step
+only Dwarf Gnome
+note Tell Father Gavin the elementals are gone.
+held
+turnin 99160
+goto 1426 57.73 44.88
+
+step
+only Dwarf Gnome
+note Bring the rifles to Father Gavin.
+held
+turnin 99162
+goto 1426 57.73 44.88
+
+step
+only Dwarf Gnome
+note Kill Avala and take its core.
+held
+collect 99161
+goto 1426 58.34 42.06
+
+step
+only Dwarf Gnome
+note Bring Avala's core to Father Gavin.
+held
+turnin 99161
+goto 1426 57.73 44.88
 
 step
 only Dwarf Gnome
@@ -472,6 +660,27 @@ only Dwarf Gnome
 note Take the Shimmer Stout to Mountaineer Barleybrew at the South Gate tower.
 turnin 413
 goto 1426 86.28 48.81
+
+step
+only Dwarf Gnome
+note Find Pilot Hildelve in the hills northwest of the crash.
+held
+turnin 419
+goto 1426 79.67 36.17
+
+step
+only Dwarf Gnome
+note Kill Mangeclaw and take the claw.
+held
+collect 417
+goto 1426 78.31 37.76
+
+step
+only Dwarf Gnome
+note Bring the claw and the journal to Pilot Hammerfoot.
+held
+turnin 417
+goto 1426 83.89 39.19
 
 step
 only Dwarf Gnome

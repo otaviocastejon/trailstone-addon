@@ -19,9 +19,46 @@ next darkshore-nightelf
 
 step
 only NightElf
+note Meet Lyreena Duskblade at the campfire northeast of Dolanaar.
+turnin 96630
+goto 1438 57.58 56.64
+
+step
+only NightElf
+note Take The Great Outdoors from Lyreena Duskblade.
+accept 96606
+goto 1438 57.58 56.64
+
+step
+only NightElf
+note Sit by the campfire until the rest bonus shows up.
+quest 96606
+goto 1438 57.66 56.74
+
+step
+only NightElf
+note Tell Lyreena you are rested.
+turnin 96606
+goto 1438 57.58 56.64
+
+step
+only NightElf
+note Take Camping 101: Cooking from Lyreena. It leads to a cooking teacher.
+after 96606
+accept 96634
+goto 1438 57.58 56.64
+
+step
+only NightElf
 note Deliver Tenaron's vessel to Corithras Moonrage in Dolanaar.
 turnin 928
 goto 1438 56.14 61.71
+
+step
+only NightElf
+note Learn cooking from Zarrin, then speak with Zarrin again.
+turnin 96634
+goto 1438 57.12 61.30
 
 step
 only NightElf
@@ -117,6 +154,15 @@ goto 1438 55.57 56.95
 
 step
 only NightElf
+note Kill nightsabers, strigid owls, and webwood spiders for Zenn's list.
+held
+collect 488
+goto 1438 49.71 55.30 Nightsaber Fang
+also 1438 52.05 56.36 Strigid Owl Feather
+also 1438 51.02 53.85 Webwood Spider Silk
+
+step
+only NightElf
 note Kill Nightsabers west of Dolanaar for 6 soft pelts.
 collect 87288
 goto 1438 51.50 60.20
@@ -139,6 +185,27 @@ only NightElf
 note Bring the pelts to Aldia.
 turnin 87288
 goto 1438 55.51 57.15
+
+step
+only NightElf
+note Bring the fangs, feathers, and silk to Zenn Foulhoof.
+held
+turnin 488
+goto 1438 60.35 56.16
+
+step
+only NightElf
+note Pick up 3 Fel Cones under the trees.
+held
+collect 489
+goto 1438 54.28 61.90
+
+step
+only NightElf
+note Give the Fel Cones to Zenn Foulhoof.
+held
+turnin 489
+goto 1438 60.35 56.16
 
 step
 only NightElf
@@ -220,6 +287,27 @@ only NightElf
 note Return The Sleeping Druid to Oben Rageclaw.
 turnin 2541
 goto 1438 44.90 61.60
+
+step
+only NightElf
+note Kill Rageclaw in the den and use the voodoo charm on the body.
+held
+kill 2561
+goto 1438 45.53 58.58
+
+step
+only NightElf
+note Return to Oben Rageclaw.
+held
+turnin 2561
+goto 1438 44.94 61.59
+
+step
+only NightElf
+note Kill Gnarlpine furbolgs for 15 fangs.
+held
+collect 490
+goto 1438 44.63 56.70
 
 step
 only NightElf
@@ -357,6 +445,27 @@ goto 1457 38.19 21.63
 
 step
 only NightElf
+note Bring the fangs to Sentinel Shayla Nightbreeze on the Darnassus road.
+held
+turnin 490
+goto 1438 40.46 50.73
+
+step
+only NightElf
+note Speak with Sister Aquinne in Darnassus.
+held
+turnin 98391
+goto 1457 28.94 45.80
+
+step
+only NightElf
+note Speak with Priestess A'moora in the Temple of the Moon.
+held
+turnin 2519
+goto 1457 36.65 85.93
+
+step
+only NightElf
 note Accept Tumors from Rellian Greenspyre.
 after 922
 accept 923
@@ -367,6 +476,13 @@ only NightElf
 note Collect mossy tumors from the timberlings near Wellspring Lake.
 collect 923
 goto 1438 43.90 27.00
+
+step
+only NightElf
+note Kill Lady Sathrah in the north and take the silvery spinnerets.
+held
+collect 2518
+goto 1438 41.40 25.20
 
 step
 only NightElf
@@ -412,6 +528,14 @@ each
 
 step
 only NightElf
+note Lead Mist to Sentinel Arynia Cloudsbreak.
+held
+tip Stay close to Mist.
+quest 938
+goto 1438 31.54 31.61
+
+step
+only NightElf
 note Fill the Amethyst Phial at the moonwell in Oracle Glade.
 collect 7383
 goto 1438 38.44 34.06
@@ -427,6 +551,13 @@ only NightElf
 note Take Not Dead Yet from Eralya.
 accept 99047
 goto 1438 37.54 36.81
+
+step
+only NightElf
+note Tell Arynia that Mist is safe.
+held
+turnin 938
+goto 1438 38.32 34.36
 
 step
 only NightElf
@@ -481,6 +612,27 @@ only NightElf
 note Deliver the inscribed bark to Fandral Staghelm in Darnassus.
 turnin 940
 goto 1457 34.80 9.30
+
+step
+only NightElf
+note Bring the spinnerets to Priestess A'moora in the Temple of the Moon.
+held
+turnin 2518
+goto 1457 36.65 85.93
+
+step
+only NightElf
+note Place the spinnerets at the fountain inside the temple.
+held
+quest 2520
+goto 1457 39.18 85.59
+
+step
+only NightElf
+note Speak with Priestess A'moora again.
+held
+turnin 2520
+goto 1457 36.65 85.93
 
 step
 only NightElf
@@ -657,6 +809,13 @@ only NightElf
 note Deliver the Moonwell Remnants to Tyrande Whisperwind upstairs in the Temple of the Moon.
 turnin 98065
 goto 1457 39.10 81.60
+
+step
+only NightElf
+note Take the salve to Sentinel Eralya Leafshadow.
+held
+turnin 99073
+goto 1438 37.54 36.81
 
 step
 only NightElf

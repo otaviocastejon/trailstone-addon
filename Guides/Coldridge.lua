@@ -412,6 +412,21 @@ goto 1426 28.79 66.18
 
 step
 only Dwarf Gnome
+note Kill the Snow Leopard Prowler at the camp in the hills and take Gozwin's log.
+held
+kill 97277
+collect 97277
+goto 1426 27.27 62.86
+
+step
+only Dwarf Gnome
+note Bring Gozwin's log to Grund Drokda.
+held
+turnin 97277
+goto 1426 28.67 67.52
+
+step
+only Dwarf Gnome
 note Take Grelin's report to Mountaineer Thalos at Coldridge Pass.
 turnin 282
 goto 1426 33.48 71.84
@@ -421,6 +436,15 @@ only Dwarf Gnome
 note Accept the next Senir's Observations from Mountaineer Thalos.
 after 282
 accept 420
+goto 1426 33.48 71.84
+
+step
+only Dwarf Gnome
+note Take The Adventurer from Mountaineer Thalos.
+after 282
+opens 4
+unless 96608
+accept 96628
 goto 1426 33.48 71.84
 
 step

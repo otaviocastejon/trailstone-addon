@@ -69,6 +69,8 @@ local function yardsTo(step)
 	return best
 end
 
+Nearby.YardsTo = yardsTo
+
 -- The card already names the work at this stop and at the next two.
 local function alreadyNamed()
 	local steps, quests = {}, {}
@@ -185,6 +187,8 @@ function Nearby:EndDetour()
 	self.detour = nil
 	if detour and ns.char.currentGuideId == detour.guide.id and ns.char.currentStep == detour.step.index then
 		ns.char.currentStep = detour.from
+		-- The player went back to this one, so no closer hunt takes its place.
+		self.kept = detour.guide.steps[detour.from]
 	end
 end
 

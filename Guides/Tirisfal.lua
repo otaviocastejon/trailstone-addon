@@ -31,15 +31,88 @@ goto 1420 60.96 51.52
 
 step
 only Undead
+note Accept Graverobbers from Magistrate Sevren.
+accept 358
+goto 1420 61.30 50.80
+
+step
+only Undead
+note Take Patience from Executor Zygand.
+accept 99141
+goto 1420 60.59 51.76
+
+step
+only Undead
+note Take Discipline from Executor Zygand.
+accept 99134
+goto 1420 60.59 51.76
+
+step
+only Undead
 note Accept A Putrid Task from Deathguard Dillinger.
 accept 404
 goto 1420 58.20 51.40
 
 step
 only Undead
-note Accept Graverobbers from Magistrate Sevren.
-accept 358
-goto 1420 61.30 50.80
+note Ask Deathguard Dillinger for the report.
+collect 99141
+goto 1420 58.20 51.45 Dillinger's Report
+
+step
+only Undead
+note Accept Sticks and Bones from Deathguard Bartholomew.
+accept 86784
+goto 1420 58.47 51.39
+
+step
+only Undead
+note Use the quest item on 5 Deathguards around Brill.
+quest 99134
+goto 1420 59.20 52.00
+
+step
+only Undead
+note Gather Dry Branches around Brill for Bartholomew.
+collect 86784
+goto 1420 58.80 50.40
+
+step
+only Undead
+note Deliver the branches to Eleanor Shackleton.
+turnin 86784
+goto 1420 57.20 55.40
+
+step
+only Undead
+note Meet Eleanor Shackleton at her campfire south of Brill.
+turnin 96656
+goto 1420 57.28 55.49
+
+step
+only Undead
+note Take The Great Outdoors from Eleanor Shackleton.
+accept 96607
+goto 1420 57.28 55.49
+
+step
+only Undead
+note Sit by the campfire until the rest bonus shows up.
+quest 96607
+goto 1420 57.17 55.55
+
+step
+only Undead
+note Tell Eleanor you are rested.
+turnin 96607
+goto 1420 57.28 55.49
+
+step
+only Undead
+note Take Camping 101: Cooking from Eleanor. It leads to a cooking teacher.
+after 96607
+accept 96658
+goto 1420 57.28 55.49
 
 step
 only Undead
@@ -55,9 +128,38 @@ goto 1420 43.10 54.70
 
 step
 only Undead
+note Ask Gordo for the report.
+collect 99141
+goto 1420 43.06 54.69 Gordo's Report
+
+step
+only Undead
 note Collect Tirisfal Pumpkins at Solliden Farmstead.
 collect 365
 goto 1420 37.80 51.60
+
+step
+only Undead
+note Kill 10 Scarlet Warriors west of the pumpkin farm.
+held
+kill 427
+goto 1420 33.64 49.24
+
+step
+only Undead
+note Kill Scarlet Warriors for 10 insignia rings.
+held
+collect 374
+goto 1420 33.64 49.24
+also 1420 53.66 66.00
+
+step
+only Undead
+note Lead Bareth Dawnstone out of the Crusader Outpost.
+held
+tip Stay close to Bareth.
+quest 99144
+goto 1420 31.97 46.33
 
 step
 only Undead
@@ -80,33 +182,21 @@ goto 1420 57.40 48.80
 
 step
 only Undead
-note Accept Sticks and Bones from Deathguard Bartholomew.
-accept 86784
-goto 1420 58.47 51.39
-
-step
-only Undead
 note Collect Doom Weed around the mass graves north of the graveyard.
 collect 5482
 goto 1420 56.20 45.80
 
 step
 only Undead
-note Gather Dry Branches around Brill for Bartholomew.
-collect 86784
-goto 1420 58.80 50.40
+note Collect Putrid Claws from the undead west of Brill.
+collect 404
+goto 1420 52.40 54.60
 
 step
 only Undead
 note Return Doom Weed to Holland.
 turnin 5482
 goto 1420 57.40 48.80
-
-step
-only Undead
-note Deliver the branches to Eleanor Shackleton.
-turnin 86784
-goto 1420 57.20 55.40
 
 step
 only Undead
@@ -123,15 +213,42 @@ goto 1420 59.40 52.40
 
 step
 only Undead
+note Tell Shari Stilwell that Bareth is safe.
+held
+turnin 99144
+goto 1420 60.22 52.66
+
+step
+only Undead
+note Tell Executor Zygand about the Deathguards.
+turnin 99134
+goto 1420 60.59 51.76
+
+step
+only Undead
+note Tell Executor Zygand the warriors are dead.
+held
+turnin 427
+goto 1420 60.59 51.76
+
+step
+only Undead
+note Give the rings to Deathguard Burgess.
+held
+turnin 374
+goto 1420 60.93 52.01
+
+step
+only Undead
 note Deliver the laced pumpkin in the Gallows End cellar.
 turnin 407
 goto 1420 61.00 50.80
 
 step
 only Undead
-note Collect Putrid Claws from the undead west of Brill.
-collect 404
-goto 1420 52.40 54.60
+note Learn cooking from William Pickman in the tavern, then speak with Pickman again.
+turnin 96658
+goto 1420 61.75 51.44
 
 step
 only Undead
@@ -159,6 +276,13 @@ only Undead
 note Collect ribs and skulls at Agamand Mills.
 collect 426
 goto 1420 47.40 40.80
+
+step
+only Undead
+note Give Thurman's letter to Yvette Farthing.
+held
+turnin 361
+goto 1420 61.58 52.60
 
 step
 only Undead
@@ -217,6 +341,12 @@ goto 1420 65.43 60.12
 
 step
 only Undead
+note Ask Deathguard Kristof for the report.
+collect 99141
+goto 1420 65.25 60.20 Kristof's Report
+
+step
+only Undead
 note Hunt Bleeding Horrors and Wandering Spirits around Balnir Farmstead.
 kill 356
 goto 1420 76.40 61.20
@@ -232,6 +362,12 @@ only Undead
 note Deliver Linnea's report to Sevren.
 turnin 360
 goto 1420 61.30 50.80
+
+step
+only Undead
+note Bring the three reports to Executor Zygand.
+turnin 99141
+goto 1420 60.59 51.76
 
 step
 only Undead
@@ -255,6 +391,48 @@ goto 1458 46.61 74.09
 
 step
 only Undead
+note Take the Lich's Spellbook from Gunther's books on the island.
+held
+collect 357
+goto 1420 67.96 42.09
+
+step
+only Undead
+note Bring the spellbook to Bethor Iceshard in Undercity.
+held
+turnin 357
+goto 1458 84.07 17.45
+
+step
+only Undead
+note Return the book to Gunther Arcanus on the island.
+held
+turnin 366
+goto 1420 68.20 41.92
+
+step
+only Undead
+note Take a candle from the crate beside Gunther, use it at Lillith's table, and kill Lillith Nefara.
+held
+kill 409
+goto 1420 66.64 44.88
+
+step
+only Undead
+note Return to Gunther Arcanus.
+held
+turnin 409
+goto 1420 68.20 41.92
+
+step
+only Undead
+note Bring the Nether Gem to Bethor Iceshard in Undercity.
+held
+turnin 411
+goto 1458 84.07 17.45
+
+step
+only Undead
 note Accept A New Plague from Apothecary Johaan.
 opens 6
 accept 367
@@ -269,15 +447,32 @@ goto 1420 59.43 52.19
 
 step
 only Undead
-note Collect Darkhound Blood west of Brill.
+note Kill darkhounds around Brill for their blood.
 collect 367
-goto 1420 54.20 56.80
+goto 1420 64.54 53.54
+also 1420 48.62 53.68
+also 1420 56.62 64.36
+also 1420 47.33 50.98
+
+step
+only Undead
+note Kill Captain Perrine, 3 Scarlet Zealots, and 3 Scarlet Missionaries.
+held
+kill 370
+goto 1420 51.14 67.80
 
 step
 only Undead
 note Return the blood to Johaan.
 turnin 367
 goto 1420 59.40 52.40
+
+step
+only Undead
+note Tell Executor Zygand that Perrine is dead.
+held
+turnin 370
+goto 1420 60.59 51.76
 
 step
 only Undead
@@ -346,6 +541,20 @@ only Undead
 note Turn Maggot Eye's Paw in to Executor Zygand.
 turnin 398
 goto 1420 60.60 51.80
+
+step
+only Undead
+note Pick 5 Tomb Weed around Balnir Farmstead.
+held
+collect 99142
+goto 1420 74.28 60.22
+
+step
+only Undead
+note Bring the Tomb Weed to Junior Apothecary Holland.
+held
+turnin 99142
+goto 1420 57.44 48.85
 
 step
 only Undead
@@ -420,6 +629,55 @@ only Undead
 note Return Dargol's skull to Sevren.
 turnin 408
 goto 1420 61.30 50.80
+
+step
+only Undead
+note Kill Vicious Night Web Spiders for 4 samples of venom.
+held
+collect 369
+goto 1420 85.97 52.54
+
+step
+only Undead
+note Bring the venom to Apothecary Johaan.
+held
+turnin 369
+goto 1420 59.45 52.40
+
+step
+only Undead
+note Give the drink to the captured mountaineer in the tavern cellar.
+held
+turnin 492
+goto 1420 61.94 51.40
+
+step
+only Undead
+note Kill Captain Vachon and 5 Scarlet Friars in the tower to the east.
+held
+kill 371
+goto 1420 78.82 56.13
+
+step
+only Undead
+note Tell Executor Zygand that Vachon is dead.
+held
+turnin 371
+goto 1420 60.59 51.76
+
+step
+only Undead
+note Kill Captain Melrache and the two bodyguards in the northeast.
+held
+kill 372
+goto 1420 79.52 25.15
+
+step
+only Undead
+note Tell Executor Zygand that Melrache is dead.
+held
+turnin 372
+goto 1420 60.59 51.76
 
 step
 only Undead
@@ -554,6 +812,20 @@ only Undead
 note Bring the elixir bottles to Carolai Anise.
 turnin 95314
 goto 1420 59.43 52.19
+
+step
+only Undead
+note Bring the residue to Father Lankester in Undercity.
+held
+turnin 95328
+goto 1458 49.37 15.88
+
+step
+only Undead
+note Give Leonid's letter to Glix Xizzix in Undercity.
+held
+turnin 98545
+goto 1458 70.03 47.31
 
 step
 only Undead

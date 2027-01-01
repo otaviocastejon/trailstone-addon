@@ -413,6 +413,15 @@ goto 1429 48.92 41.61
 
 step
 only Human
+note Take The Adventurer from Marshal McBride.
+after 21
+opens 4
+unless 95998
+accept 96627
+goto 1429 48.92 41.61
+
+step
+only Human
 note Ask Tordrin Sternblade behind the abbey about the book thief.
 turnin 91758
 goto 1429 51.20 40.80

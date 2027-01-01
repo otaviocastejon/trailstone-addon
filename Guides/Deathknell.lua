@@ -274,6 +274,20 @@ goto 1420 32.20 66.00
 
 step
 only Undead
+note Free 6 Webbed Victims in Night Web's Hollow.
+held
+kill 98389
+goto 1420 23.27 60.14
+
+step
+only Undead
+note Tell Aramis Hammerhand the victims are free.
+held
+turnin 98389
+goto 1420 31.10 66.41
+
+step
+only Undead
 note Accept The Scarlet Crusade from Arren.
 opens 2
 after 380
@@ -319,6 +333,15 @@ opens 2
 after 382
 accept 383
 goto 1420 32.20 66.00
+
+step
+only Undead
+note Take The Adventurer from Executor Arren.
+after 382
+opens 4
+unless 96607
+accept 96656
+goto 1420 32.15 66.01
 
 step
 only Undead

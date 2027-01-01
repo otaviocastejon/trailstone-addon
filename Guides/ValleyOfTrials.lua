@@ -567,6 +567,15 @@ goto 1411 42.80 69.00
 
 step
 only Orc Troll
+note Read the lost journal beside Zureetha and take The Adventurer.
+after 794
+opens 4
+unless 96604
+accept 96652
+goto 1411 42.79 69.13
+
+step
+only Orc Troll
 note Pick up Ukor's Burden before leaving the Valley.
 accept 2161
 goto 1411 52.00 68.20

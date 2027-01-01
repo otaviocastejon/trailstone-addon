@@ -91,6 +91,13 @@ goto 1411 67.40 87.10
 
 step
 only Orc Troll
+note Kill Durotar Tigers on the Echo Isles for 4 furs.
+held
+collect 817
+goto 1411 61.37 91.65
+
+step
+only Orc Troll
 note Kill the Bloodtalon Matriarch on the northern isle and take her eggs.
 collect 97223
 goto 1411 68.80 71.80
@@ -155,9 +162,54 @@ goto 1411 55.95 74.72
 
 step
 only Orc Troll
+note Bring the tiger furs to Vel'rin Fang.
+held
+turnin 817
+goto 1411 55.96 73.93
+
+step
+only Orc Troll
 note Return to Lar Prowltusk after the Kolkar plans are destroyed.
 turnin 786
 goto 1411 54.20 73.20
+
+step
+only Orc Troll
+note Kill 6 Ridgeshade Creepers and 6 Ridgeshade Lurkers north of the Valley.
+held
+kill 96821
+goto 1411 52.32 58.25
+
+step
+only Orc Troll
+note Meet Brakk at the campfire south of Razor Hill.
+turnin 96652
+goto 1411 52.02 47.30
+
+step
+only Orc Troll
+note Take The Great Outdoors from Brakk.
+accept 96604
+goto 1411 52.02 47.30
+
+step
+only Orc Troll
+note Sit by the campfire until the rest bonus shows up.
+quest 96604
+goto 1411 52.09 47.39
+
+step
+only Orc Troll
+note Tell Brakk you are rested.
+turnin 96604
+goto 1411 52.02 47.30
+
+step
+only Orc Troll
+note Take Camping 101: Cooking from Brakk. It leads to a cooking teacher.
+after 96604
+accept 96655
+goto 1411 52.02 47.30
 
 step
 only Orc Troll
@@ -167,9 +219,22 @@ goto 1411 51.51 41.64
 
 step
 only Orc Troll
+note Tell Gar'Thok the spiders are dead.
+held
+turnin 96821
+goto 1411 51.95 43.50
+
+step
+only Orc Troll
 note Report to Orgnil Soulscar in Razor Hill.
 turnin 823
 goto 1411 52.20 43.20
+
+step
+only Orc Troll
+note Learn cooking from Cook Torka, then speak with Torka again.
+turnin 96655
+goto 1411 51.11 42.45
 
 step
 only Orc Troll
@@ -226,6 +291,13 @@ each
 
 step
 only Orc Troll
+note Take 3 Taillasher Eggs from the nests on the coast.
+held
+collect 815
+goto 1411 67.02 71.40
+
+step
+only Orc Troll
 note Accept From The Wreckage from Gar'Thok after the keep assault.
 turnin 784
 goto 1411 51.95 43.50
@@ -244,6 +316,13 @@ goto 1411 49.80 40.40
 
 step
 only Orc Troll
+note Take 3 Gnomish Tools from the wrecks off the coast.
+held
+collect 825
+goto 1411 64.75 53.58
+
+step
+only Orc Troll
 note Hunt Razormane quilboar west of Razor Hill.
 kill 837
 goto 1411 44.20 39.80 Razormane Battleguard, Razormane Dustrunner
@@ -251,9 +330,37 @@ also 1411 47.40 49.40 Razormane Scout, Razormane Quilboar
 
 step
 only Orc Troll
+note Pick 8 Prickly Pear Fruit west of Razor Hill.
+held
+collect 96825
+goto 1411 46.58 49.15
+
+step
+only Orc Troll
 note Return Encroachment to Gar'Thok.
 turnin 837
 goto 1411 51.95 43.50
+
+step
+only Orc Troll
+note Give the tools to Gar'Thok.
+held
+turnin 825
+goto 1411 51.95 43.50
+
+step
+only Orc Troll
+note Bring the eggs to Cook Torka.
+held
+turnin 815
+goto 1411 51.11 42.45
+
+step
+only Orc Troll
+note Bring the fruit to Cook Torka.
+held
+turnin 96825
+goto 1411 51.11 42.45
 
 step
 only Orc Troll
@@ -273,6 +380,50 @@ note Accept Margoz from Orgnil.
 after 806
 accept 828
 goto 1411 52.20 43.20
+
+step
+only Orc Troll
+note Find Heglan Shadeeye north of Tiragarde Keep.
+held
+turnin 99048
+goto 1411 58.60 45.60
+
+step
+only Orc Troll
+note Look around Heglan's camp for the dagger, the banner scrap, and the broken trident.
+held
+collect 99049
+goto 1411 58.85 44.35 Orcish Dagger
+also 1411 60.08 42.45 Banner Scrap
+also 1411 60.11 44.80 Broken Bone Trident
+
+step
+only Orc Troll
+note Show what you found to Orgnil Soulscar.
+held
+turnin 99049
+goto 1411 52.24 43.15
+
+step
+only Orc Troll
+note Kill naga on the north coast for 9 spinefins.
+held
+collect 99051
+goto 1411 58.26 26.38
+
+step
+only Orc Troll
+note Bring the spinefins to Orgnil Soulscar.
+held
+turnin 99051
+goto 1411 52.24 43.15
+
+step
+only Orc Troll
+note Bring Aggor's belt to Orgnil Soulscar.
+held
+turnin 99052
+goto 1411 52.24 43.15
 
 step
 only Orc Troll
@@ -311,6 +462,34 @@ only Orc Troll
 note Speak with Neeru Fireblade in the Cleft of Shadow.
 turnin 829
 goto 1454 49.60 50.40
+
+step
+only Orc Troll
+note Show the burning eye to Neeru Fireblade in Orgrimmar.
+held
+turnin 832
+goto 1454 49.47 50.59
+
+step
+only Orc Troll
+note Take the admiral's orders to Nazgrel in Thrall's chamber in Orgrimmar.
+held
+turnin 831
+goto 1454 32.30 35.75
+
+step
+only Orc Troll
+note Get the antidote from Kor'ghan in Orgrimmar.
+held
+collect 812
+goto 1454 47.24 53.58
+
+step
+only Orc Troll
+note Bring the antidote to Rhinag in the northwest.
+held
+turnin 812
+goto 1411 41.54 18.60
 
 step
 only Orc Troll
@@ -405,6 +584,20 @@ only Orc Troll
 note Bring the charged organs to Rezlak.
 turnin 97282
 goto 1411 46.37 22.94
+
+step
+only Orc Troll
+note Take Halikor's Hoof to Kamari in Orgrimmar.
+held
+turnin 96877
+goto 1454 63.28 44.75
+
+step
+only Orc Troll
+note Bring the lost pack to Ukor in the south.
+held
+turnin 96876
+goto 1411 52.06 68.31
 
 step
 only Orc Troll

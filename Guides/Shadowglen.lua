@@ -129,6 +129,20 @@ goto 1438 57.83 45.20
 
 step
 only NightElf
+note Kill grells and grellkin for 8 Fel Moss.
+held
+collect 459
+goto 1438 55.77 41.55
+
+step
+only NightElf
+note Bring the moss to Tarindrella.
+held
+turnin 459
+goto 1438 57.83 45.21
+
+step
+only NightElf
 note Hunt the second Balance of Nature: mangy nightsabers and thistle boars.
 kill 457
 goto 1438 60.40 40.10
@@ -302,6 +316,15 @@ note Take Tenaron's vessel toward Dolanaar.
 after 921
 accept 928
 goto 1438 59.06 39.45
+
+step
+only NightElf
+note Read the lost journal beside Tenaron and take The Adventurer.
+after 921
+opens 4
+unless 96606
+accept 96630
+goto 1438 59.07 39.55
 
 step
 only NightElf
