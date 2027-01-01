@@ -1744,6 +1744,32 @@ function Compat.BagCounts()
 	return counts
 end
 
+-- The same for the bank, or nil while its slots cannot be seen.
+function Compat.BankCounts()
+	local index = Enum and Enum.BagIndex or {}
+	local bags = { -1 }
+	for i = 1, NUM_BANKBAGSLOTS or 7 do
+		bags[#bags + 1] = (NUM_BAG_SLOTS or 4) + i
+	end
+	for i = 1, 9 do
+		bags[#bags + 1] = index["CharacterBankTab_" .. i]
+	end
+	local counts, seen, slots = {}, {}, 0
+	for i = 1, #bags do
+		local bag = bags[i]
+		local size = not seen[bag] and containerSlots(bag) or 0
+		seen[bag] = true
+		slots = slots + size
+		for slot = 1, size do
+			local item = containerItem(bag, slot)
+			if item and item.itemId then
+				counts[item.itemId] = (counts[item.itemId] or 0) + item.count
+			end
+		end
+	end
+	return slots > 0 and counts or nil
+end
+
 -- Gray items to sell. "keep" holds the ones a later quest wants, by item.
 function Compat.JunkInBags(keep)
 	local count, value = 0, 0

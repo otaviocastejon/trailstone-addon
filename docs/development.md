@@ -30,6 +30,7 @@ and look for errors. `/trailstone report` keeps the first three.
 | `Quest.lua`, `Setbacks.lua`, `Drops.lua` | Reads the quest log |
 | `Parser.lua`, `Guide.lua`, `Words.lua` | Reads routes, their steps, and their text in other languages |
 | `Hunt.lua`, `Keep.lua`, `Nearby.lua` | Hunts with several places, items to keep, work close by |
+| `Bank.lua` | What to leave in the bank for a later quest, and what to take out now |
 | `LeftOut.lua`, `Carried.lua` | Why a step or a quest is left out |
 | `Sync.lua`, `Road.lua`, `Crossroads.lua` | Finds the current step and the next route |
 | `Trips.lua`, `Flights.lua`, `Path.lua`, `Places.lua`, `Waypoint.lua` | Travel, flight paths, people on another floor, map pins |

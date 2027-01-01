@@ -197,6 +197,10 @@ function ns:GetNeeds()
 	if selling then
 		add(selling)
 	end
+	local bank = self.Bank:Need()
+	if bank and bank.urgent then
+		add(bank)
+	end
 	if self.nav then
 		local info = self:DescribeTrainerNav()
 		local text = info.detail and info.detail ~= "" and L["%s. %s"]:format(info.headline, info.detail) or info.headline
@@ -298,6 +302,9 @@ function ns:GetNeeds()
 		line.text = line.detail and line.text .. " " .. line.detail or line.text
 	end
 
+	if bank and not bank.urgent then
+		add(bank)
+	end
 	local news = self.Keep:NewsNeed()
 	if news then
 		add(news)

@@ -20,7 +20,7 @@ Reminders.kinds = {
 	{ id = "food", name = "Food that gives more XP", needs = { "food" } },
 	{ id = "class", name = "Class quests", needs = { "classQuest" } },
 	{ id = "upgrades", name = "Better gear", needs = { "upgrade", "bagUpgrade" } },
-	{ id = "keep", name = "Things to keep for later", needs = { "keep", "sell" } },
+	{ id = "keep", name = "Things to keep for later", needs = { "keep", "sell", "bank" } },
 	{ id = "nearby", name = "Work close by", needs = { "nearby" } },
 	{ id = "flight", name = "Flight masters close by", needs = { "flight" } },
 	{ id = "trips", name = "Flights and hearthstone on a route", needs = { "home" } },

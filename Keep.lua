@@ -109,6 +109,10 @@ local function names(entries, amount)
 	return #entries > MAX_NAMES and L["%s and %d more"]:format(text, #entries - MAX_NAMES) or text
 end
 
+function Keep:Names(entries)
+	return names(entries)
+end
+
 -- What is in the bags right now and wanted later.
 function Keep:Held()
 	local list, held = self:List(), {}
