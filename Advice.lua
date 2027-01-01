@@ -234,6 +234,12 @@ function ns:GetNeeds()
 		add(full)
 	end
 
+	-- Said for a moment only, and before the player walks into it.
+	local danger = self.Danger:Need()
+	if danger then
+		add(danger)
+	end
+
 	local durability = Compat.LowestDurabilityPct()
 	if durability and durability >= 35 then
 		self.Reminders:Again("repair")

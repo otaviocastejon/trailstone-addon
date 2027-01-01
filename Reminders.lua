@@ -13,6 +13,7 @@ local ROW = 26
 -- The kinds a player can turn off, and the needs each one covers.
 Reminders.kinds = {
 	{ id = "route", name = "Which route to take next", needs = {} },
+	{ id = "danger", name = "Dangerous creatures close by", needs = { "danger" } },
 	{ id = "gear", name = "Repairs and full bags", needs = { "repair", "bags", "junk" } },
 	{ id = "skills", name = "Skills, talents, and professions", needs = { "skills", "weapon", "ride", "talents", "profession", "pace" } },
 	{ id = "recipes", name = "Recipes for your professions", needs = { "recipe" } },
