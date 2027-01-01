@@ -321,6 +321,124 @@ function Flights:Discovered()
 	end
 end
 
+-- The flight of now. Its time is noted at the landing, for every character, and the next time the card counts down.
+local AIR = 28
+local BOARD = 20
+local flight
+local clock = CreateFrame("Frame")
+clock:Hide()
+
+local function timesKey(from, to)
+	return from.id .. ">" .. to.id
+end
+
+-- Seconds in the air between two flight masters, once flown. The way back takes about as long.
+function Flights:Seconds(from, to)
+	local times = ns.db and ns.db.flightTimes
+	if not times then
+		return nil
+	end
+	local there = times[timesKey(from, to)]
+	return there or times[timesKey(to, from)], there == nil
+end
+
+function Flights:Depart(index)
+	local name = Compat.TaxiName(index)
+	local here = playerPoint()
+	local continent = here and Compat.WorldPos(here.mapId, here.x, here.y)
+	if not name or not continent then
+		return
+	end
+	local from, to, best
+	local nodes = self:Nodes()
+	for i = 1, #nodes do
+		local node = nodes[i]
+		local away = yards(here, node)
+		if away and away <= SAME and (not best or away < best) then
+			from, best = node, away
+		end
+		if node.name == name and world(node) == continent then
+			to = node
+		end
+	end
+	flight = from and to and from ~= to and { from = from, to = to, asked = GetTime() } or nil
+	clock:SetShown(flight ~= nil)
+end
+
+local function clockText(seconds)
+	return ("%d:%02d"):format(math.floor(seconds / 60), seconds % 60)
+end
+
+function Flights:LandingText()
+	if not flight or not flight.start then
+		return nil
+	end
+	local name = self:Name(flight.to)
+	local seconds, guess = self:Seconds(flight.from, flight.to)
+	if not seconds then
+		local straight = yards(flight.from, flight.to)
+		seconds, guess = straight and straight / AIR, true
+	end
+	local left = seconds and seconds - (GetTime() - flight.start)
+	if not left or left < 1 then
+		return L["Landing in %s soon."]:format(name)
+	elseif guess then
+		return L["Landing in %s in about %d min."]:format(name, math.max(1, math.ceil(left / 60)))
+	end
+	return L["Landing in %s in %s."]:format(name, clockText(math.floor(left + 0.5)))
+end
+
+function Flights:LandingNeed()
+	local text = self:LandingText()
+	if text then
+		return { id = "landing", about = "", card = true, quiet = true, icon = "Interface\\Icons\\Ability_Mount_Wyvern_01", text = text, key = "landing" .. flight.to.id }
+	end
+end
+
+-- Only a flight that ends at its goal says how long it takes.
+function Flights:Watch()
+	if not flight then
+		clock:Hide()
+		return
+	end
+	local now = GetTime()
+	if Compat.OnTaxi() then
+		if not flight.start then
+			flight.start = now
+			ns:RequestRefresh()
+		end
+		ns.Card:SetTimeText(self:LandingText(), "landing")
+	elseif flight.start then
+		local done = flight
+		flight = nil
+		clock:Hide()
+		local here = playerPoint()
+		local away = here and yards(here, done.to)
+		if away and away <= SAME and now - done.start > 5 then
+			ns.db.flightTimes = ns.db.flightTimes or {}
+			ns.db.flightTimes[timesKey(done.from, done.to)] = math.floor(now - done.start + 0.5)
+		end
+		ns:RequestRefresh()
+	elseif now - flight.asked > BOARD then
+		flight = nil
+		clock:Hide()
+	end
+end
+
+local waited = 0
+clock:SetScript("OnUpdate", function(_, elapsed)
+	waited = waited + elapsed
+	if waited >= 1 then
+		waited = 0
+		ns.Events.Try(Flights.Watch, Flights)
+	end
+end)
+if hooksecurefunc and TakeTaxiNode then
+	hooksecurefunc("TakeTaxiNode", function(index)
+		ns.Events.Try(Flights.Depart, Flights, index)
+	end)
+end
+
 -- /trailstone flights
 function Flights:Print()
 	local have, missing = {}, {}

@@ -23,9 +23,10 @@ Reminders.kinds = {
 	{ id = "keep", name = "Things to keep for later", needs = { "keep", "sell", "bank" } },
 	{ id = "nearby", name = "Work close by", needs = { "nearby" } },
 	{ id = "flight", name = "Flight masters close by", needs = { "flight" } },
-	{ id = "trips", name = "Flights and hearthstone on a route", needs = { "home" } },
+	{ id = "trips", name = "Flights and hearthstone on a route", needs = { "home", "landing" } },
 	{ id = "dungeon", name = "Dungeons for your level", needs = { "dungeon" } },
 	{ id = "level", name = "Levels and the next map", needs = { "behind", "ahead", "next", "risky" } },
+	{ id = "record", name = "A line in chat at each level", needs = {} },
 	{ id = "quests", name = "Timed quests, failed quests, and a full log", needs = { "timer", "failed", "full" } },
 }
 

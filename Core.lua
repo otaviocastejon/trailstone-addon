@@ -2,7 +2,7 @@
 
 local ADDON, ns = ...
 
-ns.VERSION = "0.79.0"
+ns.VERSION = "0.80.0"
 ns.SCHEMA = 8
 -- Where reports go. The game opens no browser, so the player copies it.
 ns.REPORTS = "github.com/otaviocastejon/trailstone-addon/issues"
@@ -895,7 +895,7 @@ function ns:ApplyScale()
 	if self.Arrow and self.Arrow.frame then
 		self.Arrow.frame:SetScale(scale)
 	end
-	for _, window in ipairs({ self.SkillsWindow, self.Reminders, self.Crossroads }) do
+	for _, window in ipairs({ self.SkillsWindow, self.Reminders, self.Crossroads, self.Record }) do
 		if window.frame then
 			window.frame:SetScale(scale)
 		end
@@ -1275,8 +1275,8 @@ end
 function ns:SetHidden(hidden)
 	self.db.hidden = hidden and true or false
 	if self.db.hidden then
-		local windows = { self.Viewer.frame, self.Config.frame, self.SkillsWindow.frame, self.Reminders.frame, self.Crossroads.frame }
-		for i = 1, 5 do
+		local windows = { self.Viewer.frame, self.Config.frame, self.SkillsWindow.frame, self.Reminders.frame, self.Crossroads.frame, self.Record.frame }
+		for i = 1, 6 do
 			if windows[i] then
 				windows[i]:Hide()
 			end
@@ -1416,6 +1416,8 @@ function ns:HandleSlash(msg)
 		self.Crossroads:Open()
 	elseif cmd == "reminders" then
 		self.Reminders:Toggle()
+	elseif cmd == "record" then
+		self.Record:Toggle()
 	elseif cmd == "flights" or cmd == "flight" then
 		self.Flights:Print()
 	elseif cmd == "speed" then
@@ -1446,6 +1448,7 @@ function ns:HandleSlash(msg)
 		self:Print(L["/trailstone follow | card | hide | report | lock | minimap | config | trainer | profession | professions | repair | vendor | corpse | spirit | skills | dungeons"])
 		self:Print(L["/trailstone routes - the routes that suit you now"])
 		self:Print(L["/trailstone reminders - choose what Trailstone reminds you of"])
+		self:Print(L["/trailstone record - time, XP and deaths of each level"])
 		self:Print(L["/trailstone flights - the flight paths Trailstone knows you have"])
 		self:Print(L["/trailstone text small | text normal | text large"])
 	else

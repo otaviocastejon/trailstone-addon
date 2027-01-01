@@ -631,6 +631,12 @@ function Compat.TaxiMap()
 	return rows
 end
 
+-- The goal the player clicked on the flight map.
+function Compat.TaxiName(index)
+	local name = Compat.Call(TaxiNodeName, index)
+	return type(name) == "string" and not Compat.IsSecret(name) and name or nil
+end
+
 -- The name of the place the hearthstone leads to.
 function Compat.HearthTown()
 	local town = Compat.Call(GetBindLocation)

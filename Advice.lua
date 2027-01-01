@@ -228,6 +228,10 @@ function ns:GetNeeds()
 	if running then
 		add(running)
 	end
+	local landing = self.Flights:LandingNeed()
+	if landing then
+		add(landing)
+	end
 	local failed = self.Setbacks:FailedNeed(self:GetLiveStep())
 	if failed then
 		add(failed)

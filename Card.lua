@@ -781,9 +781,9 @@ local function fingerprint(view)
 end
 
 -- The clock moves every second. Only its own line is written again.
-function Card:SetTimeText(text)
+function Card:SetTimeText(text, id)
 	local need = self.view and self.view.need
-	if self.frame and need and need.id == "timer" then
+	if text and self.frame and need and need.id == (id or "timer") then
 		self.frame.needText:SetText(text)
 	end
 end

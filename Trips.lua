@@ -76,7 +76,7 @@ end
 local function airSeconds(from, to, onFoot, pace)
 	local _, fx, fy = Compat.PlaceWorldPos(from.mapId, from.x, from.y)
 	local _, gx, gy = Compat.PlaceWorldPos(to.mapId, to.x, to.y)
-	return onFoot / pace + BOARDING + away(fx, fy, gx, gy) / AIR
+	return onFoot / pace + BOARDING + (ns.Flights:Seconds(from, to) or away(fx, fy, gx, gy) / AIR)
 end
 
 -- Over land from one place to another on the same continent.

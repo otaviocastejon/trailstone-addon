@@ -49,6 +49,7 @@ and look for errors. `/trailstone report` keeps the first three.
 | `Dungeons.lua`, `DungeonCatalog.lua`, `Inside.lua` | Dungeon quests, trips to fetch them, and the card inside |
 | `ClassQuests.lua` | Trips for class quests |
 | `AutoQuest.lua`, `Party.lua` | Taking quests by itself, and a friend's progress. Both are off at first |
+| `Record.lua` | The leveling record: time, experience, and deaths of each level and map |
 | `Report.lua`, `Speed.lua` | `/trailstone report` and `/trailstone speed` |
 | `Guides/` | The routes, one file each |
 | `Locales/` | Window text, and the steps in other languages |

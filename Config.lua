@@ -72,6 +72,12 @@ function Config:BuildControls(parent)
 		ns.Reminders:Toggle()
 	end)
 	controls.reminders = reminders
+	local record = Skin.TextButton(parent, L["Leveling record"])
+	record:SetPoint("TOPRIGHT", -18, -118)
+	record:SetScript("OnClick", function()
+		ns.Record:Toggle()
+	end)
+	controls.record = record
 
 	addSection(parent, -122, L["Windows"])
 	controls.showCard = addToggle(parent, -146, L["Show step card"], function()

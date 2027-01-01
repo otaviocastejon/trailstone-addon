@@ -97,6 +97,10 @@ local function run(tongue)
 		ns.Crossroads:Open()
 		if ns.Crossroads.frame and ns.Crossroads.frame:IsShown() then look("route window" .. at, ns.Crossroads.frame) ns.Crossroads.frame:Hide() end
 		ns.Reminders:Toggle() look("reminders" .. at, ns.Reminders.frame) ns.Reminders:Toggle()
+		ns.char.record = { levels = {}, maps = {} }
+		for i = 12, 24 do ns.char.record.levels[i] = { time = i * 300, xp = 9000, quests = 6000, deaths = i % 3, part = i == 12 or nil } end
+		for i, map in ipairs({ 1454, 1411, 1413, 1421, 1442 }) do ns.char.record.maps[map] = { time = 4000 * i, xp = 9000 } end
+		ns.Record:Toggle() look("record" .. at, ns.Record.frame) ns.Record:Toggle()
 		ns.Report:Open() look("report" .. at, ns.Report.frame) ns.Report.frame:Hide()
 		ns.Config:Toggle() look("settings" .. at, ns.Config.frame) ns.Config:Toggle()
 		if ns.SkillsWindow.frame then
