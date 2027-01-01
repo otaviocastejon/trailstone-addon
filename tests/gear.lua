@@ -1,4 +1,4 @@
--- Better armor in the bags is worth a word. Weapons, small steps, and things this class cannot wear are not.
+-- Better armor in the bags is worth a word. Weapons of unknown damage, small steps, and things this class cannot wear are not.
 local root = arg and arg[1] or "."
 local Client = dofile(root .. "/tests/client.lua")
 Client.level = 20
@@ -30,7 +30,7 @@ local function best(...)
 end
 check("clearly better boots", best(1) == "Good Boots", best(1))
 check("a small step stays quiet", best(3) == nil)
-check("weapons stay quiet", best(4) == nil)
+check("a weapon the game gives no damage for stays quiet", best(4) == nil)
 check("what the class cannot wear stays quiet", best(5) == nil)
 check("what needs a higher level stays quiet", best(6) == nil)
 check("an empty slot counts", best(7) == "First Cloak")

@@ -50,9 +50,10 @@ local spareGear = {}
 
 local function bagUpgrade(level)
 	if spareGear.level ~= level then
-		spareGear.level, spareGear.name = level, Compat.BagUpgrade()
+		spareGear.level = level
+		spareGear.name, spareGear.weapon = Compat.BagUpgrade()
 	end
-	return spareGear.name
+	return spareGear.name, spareGear.weapon
 end
 
 local function forgetSpareGear()
@@ -342,11 +343,13 @@ function ns:GetNeeds()
 
 	local upgrade = currentUpgrade()
 	if upgrade and upgrade.name then
-		add({ id = "upgrade", card = true, icon = upgrade.texture or ICON .. "INV_Chest_Leather_08", text = L["%s is better than what you wear."]:format(upgrade.name) })
+		add({ id = "upgrade", card = true, icon = upgrade.texture or ICON .. "INV_Chest_Leather_08", text = (upgrade.weapon and L["%s hits harder than your weapon."] or L["%s is better than what you wear."]):format(upgrade.name) })
 	end
 
-	local spare = bagUpgrade(level)
-	if spare then
+	local spare, hitsHarder = bagUpgrade(level)
+	if spare and hitsHarder then
+		add({ id = "bagUpgrade", about = spare, card = calm, icon = ICON .. "INV_Sword_04", text = L["%s in your bags hits harder than your weapon."]:format(spare) })
+	elseif spare then
 		add({ id = "bagUpgrade", text = L["%s in your bags looks better than what you wear."]:format(spare) })
 	end
 

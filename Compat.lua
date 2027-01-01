@@ -1835,7 +1835,78 @@ local function armorGain(info, itemId, level)
 	return gain, slot, worn
 end
 
--- Armor in the bags that the game lets this character wear and that beats the worn piece by a clear step.
+-- The weapon each class fights with while leveling: the hand, or what it shoots with. A druid fights in a form, which has its own claws.
+local FIGHTS_WITH = { warrior = 16, paladin = 16, rogue = 16, shaman = 16, hunter = 18, priest = 18, mage = 18, warlock = 18 }
+local ONE_HAND = { INVTYPE_WEAPON = true, INVTYPE_WEAPONMAINHAND = true }
+local DAGGER = 15
+-- This much more damage is a clear step, and more of it when the new one is of a lower quality.
+local HITS_HARDER, HITS_MUCH_HARDER, AT_LEAST = 1.15, 1.35, 1
+local WEAPON_FIRST = 100
+
+-- Damage per second as the game counts it, or nil.
+local function weaponDamage(link)
+	local getter = C_Item and C_Item.GetItemStats or GetItemStats
+	local stats = getter and link and Compat.Call(getter, link)
+	if type(stats) ~= "table" or Compat.IsSecret(stats) then
+		return nil
+	end
+	local damage = Compat.Number(stats.ITEM_MOD_DAMAGE_PER_SECOND_SHORT)
+	return damage and damage > 0 and damage or nil
+end
+
+local function isDagger(link)
+	local getter = C_Item and C_Item.GetItemInfoInstant or GetItemInfoInstant
+	if not getter or not link then
+		return false
+	end
+	-- The kind is the seventh answer, and Call gives only five.
+	local ok, _, _, _, _, _, _, kind = pcall(getter, link)
+	return ok and Compat.Number(kind) == DAGGER
+end
+
+-- How much harder a weapon hits than the one in use. Only the same way of fighting is compared: one hand with one hand, two with two.
+local function weaponGain(info, itemId, level)
+	local class = (Compat.PlayerClass() or ""):lower()
+	local slot = FIGHTS_WITH[class]
+	local slots = info.equipLoc and EQUIP_SLOTS[info.equipLoc]
+	local canUse = C_PlayerInfo and C_PlayerInfo.CanUseItem
+	if not slot or not slots or slots[1] ~= slot or info.equipLoc == "INVTYPE_THROWN" or not canUse or not itemId
+		or (info.minLevel or 0) > level or not truthy(Compat.Call(canUse, itemId)) then
+		return nil
+	end
+	local damage = weaponDamage(info.link)
+	if not damage then
+		return nil
+	end
+	local worn = Compat.EquippedItem(slot)
+	if not worn then
+		-- The game may still be loading what is in the hand.
+		if Compat.Call(GetInventoryItemLink, "player", slot) then
+			return nil
+		end
+		return WEAPON_FIRST + damage, slot, nil
+	end
+	local now = weaponDamage(worn.link)
+	if not now or (slot == 16 and (ONE_HAND[info.equipLoc] or false) ~= (ONE_HAND[worn.equipLoc] or false))
+		or (class == "rogue" and isDagger(info.link) ~= isDagger(worn.link)) then
+		return nil
+	end
+	local step = (info.quality or 0) < (worn.quality or 0) and HITS_MUCH_HARDER or HITS_HARDER
+	if damage < now * step or damage - now < AT_LEAST then
+		return nil
+	end
+	return WEAPON_FIRST + damage - now, slot, worn
+end
+
+local function gearGain(info, itemId, level)
+	local gain, slot, worn = armorGain(info, itemId, level)
+	if gain then
+		return gain, slot, worn
+	end
+	return weaponGain(info, itemId, level)
+end
+
+-- Gear in the bags that the game lets this character use and that beats the worn piece by a clear step. True when it is a weapon.
 function Compat.BagUpgrade()
 	local level = Compat.PlayerLevel() or 1
 	local best, most
@@ -1843,13 +1914,13 @@ function Compat.BagUpgrade()
 		for slot = 1, containerSlots(bag) do
 			local item = containerItem(bag, slot)
 			local info = item and (item.quality or 0) >= 1 and Compat.ItemInfo(item.link or item.itemId)
-			local gain = info and armorGain(info, item.itemId, level)
+			local gain = info and gearGain(info, item.itemId, level)
 			if gain and gain > (most or 0) then
 				best, most = info.name, gain
 			end
 		end
 	end
-	return best
+	return best, most ~= nil and most >= WEAPON_FIRST
 end
 
 -- The same for the rewards of a quest: the one that helps most.
@@ -1867,10 +1938,10 @@ function Compat.QuestRewardUpgrade(items)
 				requestItemData(reward.itemId)
 			else
 				local itemId = reward.itemId or tonumber(tostring(reward.link):match("item:(%d+)"))
-				local gain, slot, worn = armorGain(info, itemId, level)
+				local gain, slot, worn = gearGain(info, itemId, level)
 				if gain and gain > (most or 0) then
 					most = gain
-					best = { name = info.name or reward.name, slot = slot, empty = worn == nil, choice = reward.choice and true or false }
+					best = { name = info.name or reward.name, slot = slot, weapon = gain >= WEAPON_FIRST, empty = worn == nil, choice = reward.choice and true or false }
 				end
 			end
 		end
