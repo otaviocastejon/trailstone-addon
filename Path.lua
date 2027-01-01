@@ -63,15 +63,16 @@ local function startAt(points)
 	return 1
 end
 
+-- Not "path": that word on a step means it only teaches a flight path.
 local function pathOf(step)
-	if not step.path then
-		step.path = {}
+	if not step.passage then
+		step.passage = {}
 		for i = 1, #step.via do
-			step.path[i] = step.via[i]
+			step.passage[i] = step.via[i]
 		end
-		step.path[#step.path + 1] = step.gotoPoint
+		step.passage[#step.passage + 1] = step.gotoPoint
 	end
-	return step.path
+	return step.passage
 end
 
 local function look(step, now)

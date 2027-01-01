@@ -66,6 +66,20 @@ function ns:IsPlaceDone(step, guide)
 	return place ~= nil and place.targets ~= nil and not step.spots and not hasWork(step, place)
 end
 
+-- A quest given up takes its things along, so having held them once no longer counts.
+ns.Events:On("QUEST_REMOVED", function(_, questId)
+	questId = Compat.Number(questId)
+	for i = 1, ns.char and questId and #ns.guides or 0 do
+		local guide = ns.guides[i]
+		for s = 1, guide.steps and guide.text:find("\ncarry ", 1, true) and #guide.steps or 0 do
+			local step = guide.steps[s]
+			if step.carry and step.quest == questId and not step.confirm then
+				ns:ForgetStep(step, guide)
+			end
+		end
+	end
+end)
+
 -- The quest log says nothing when a thing it does not count is picked up.
 ns.Events:On("BAG_UPDATE_DELAYED", function()
 	local step, guide

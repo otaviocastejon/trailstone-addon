@@ -6980,6 +6980,8 @@ Return the heart to Talo.
 Entregue o coração a Talo.
 Take The Strength of Corruption from Talo Thornhoof.
 Aceite {q4120|The Strength of Corruption} com Talo Thornhoof.
+Keep it in the log until Felwood: twelve Angerclaw Grizzlies and twelve Felpaw Ravagers in the north.
+Deixe no registro de missões até a {a361|Felwood}: doze ursos-pardos Garraivoso e doze devastadores Patavil no norte.
 Kill sprite darters west of Camp Mojache for ten iridescent wings.
 Mate dardejantes a oeste da {a1099|Camp Mojache} até juntar dez asas iridescentes.
 Return the wings to Krueg Skullsplitter.
@@ -7052,10 +7054,6 @@ Bring a group to the hut above the Grimtotem compound and kill Namida Grimtotem.
 Leve um grupo à cabana acima do complexo Temível Totem e mate Namida Grimtotem.
 Return Namida's Hoof to Blaise Montgomery.
 Entregue o casco de Namida a Blaise Montgomery.
-Keep The Strength of Corruption in the log until Felwood.
-Deixe {q4120|The Strength of Corruption} no registro de missões até a {a361|Felwood}.
-Hunt twelve Angerclaw Grizzlies and twelve Felpaw Ravagers in northern Felwood, then return to Talo.
-Cace doze ursos-pardos Garraivoso e doze devastadores Patavil no norte da {a361|Felwood} e depois volte a falar com Talo.
 Feralas is done. Searing Gorge is the next Horde map.
 {a357|Feralas} está concluída. A {a51|Searing Gorge} é o próximo mapa da Horda.
 Fly north from Booty Bay. Go to Thorium Point if the path is known, or ride west from Kargath. Dire Maul sits in the north of Feralas if you want a group run.

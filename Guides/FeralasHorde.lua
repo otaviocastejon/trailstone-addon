@@ -319,6 +319,7 @@ goto 1444 76.10 43.80
 step
 only Horde
 note Take The Strength of Corruption from Talo Thornhoof.
+tip Keep it in the log until Felwood: twelve Angerclaw Grizzlies and twelve Felpaw Ravagers in the north.
 optional
 opens 47
 accept 4120
@@ -669,11 +670,6 @@ only Horde
 note Return the shackle key to Princess Poobah.
 turnin 630
 goto 1434 38.40 80.60
-
-step
-only Horde
-note Keep The Strength of Corruption in the log until Felwood.
-tip Hunt twelve Angerclaw Grizzlies and twelve Felpaw Ravagers in northern Felwood, then return to Talo.
 
 step
 only Horde

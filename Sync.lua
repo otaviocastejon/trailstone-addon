@@ -342,6 +342,55 @@ function ns:IsWayBehind(step, guide, index)
 	return back ~= nil and ahead ~= nil and ahead < back
 end
 
+-- The player left out the work of a quest, so there is nothing to hand in until it gets done after all.
+function ns:IsWorkSkipped(questId, guide)
+	local skipped = false
+	for i = 1, #guide.steps do
+		local step = guide.steps[i]
+		local entries = self:StepQuestEntries(step)
+		for e = 1, #entries do
+			local action = entries[e].action
+			if entries[e].quest == questId and action ~= "accept" and action ~= "talk" and action ~= "turnin" and self:IsStepVisible(step) then
+				if self:IsStepSkipped(step, guide) then
+					skipped = true
+				elseif not self:IsPlaceDone(step, guide) then
+					return false
+				end
+			end
+		end
+	end
+	return skipped
+end
+
+local CROSSINGS = { boat = true, zeppelin = true }
+
+local function continentOf(point)
+	return point and (Compat.PlaceWorldPos(point.mapId, point.x, point.y)) or nil
+end
+
+-- A hearthstone can carry the player back over the sea. Then the crossing before this step is needed once more.
+function ns:CrossingFor(guide, index)
+	local step = guide.steps[index]
+	local mapId = Compat.PlayerMap()
+	-- A quest that opens at a later level is no reason to sail yet.
+	if not step or not step.gotoPoint or not mapId or self:IsTravelStep(step) or self:OpensAt(step) then
+		return index
+	end
+	local here, there = Compat.PlaceWorldPos(mapId, 50, 50), continentOf(step.gotoPoint)
+	if not here or not there or here == there then
+		return index
+	end
+	for i = index - 1, 1, -1 do
+		local way = guide.steps[i]
+		if CROSSINGS[way.action] and self:IsStepVisible(way) and not self:IsStepSkipped(way, guide)
+			and continentOf(way.gotoPoint) == here and continentOf(way.destPoint) == there then
+			self:ForgetStep(way, guide)
+			return i
+		end
+	end
+	return index
+end
+
 function ns:IsStepCompleteForSync(step, guide, index)
 	if not step then
 		return true
@@ -366,7 +415,9 @@ function ns:IsStepCompleteForSync(step, guide, index)
 		if self:IsAcross(step, mapId) then
 			return true
 		end
-		if mapId and guide and guide.steps then
+		-- Where the crossing begins it is never behind, though the route comes back to this map later.
+		local boarding = step.gotoPoint and step.gotoPoint.mapId == mapId and step.destPoint and step.destPoint.mapId ~= mapId
+		if mapId and not boarding and guide and guide.steps then
 			for i = index + 1, #guide.steps do
 				local later = guide.steps[i]
 				local point = later and (later.destPoint or later.gotoPoint)
@@ -385,7 +436,9 @@ function ns:IsStepCompleteForSync(step, guide, index)
 		local entry = entries[i]
 		if not self:QuestActionDone(entry) and not self.Quest:IsTurnedIn(entry.quest) then
 			if self.Quest:IsOnQuest(entry.quest) then
-				return false
+				if entry.action ~= "turnin" or not guide or self.Quest:IsReadyToTurnIn(entry.quest) or not self:IsWorkSkipped(entry.quest, guide) then
+					return false
+				end
 			end
 			-- A hunt or turn-in for a quest this character does not hold has nothing to do.
 			local offer = entry.action == "accept" or entry.action == "talk"
@@ -561,7 +614,8 @@ function ns:IsGuideOutgrown(guide)
 end
 
 function ns:FindSuggestedGuide(reason)
-	local current = self.char and self.guidesById[self.char.currentGuideId]
+	-- A route that is only being read says nothing about the road.
+	local current = self.char and self.guidesById[self.char.previewOnly and self.char.followGuideId or self.char.currentGuideId]
 	if current and current.dungeon then
 		current = self.guidesById[self.char.followGuideId]
 	end
@@ -650,7 +704,7 @@ function ns:SyncProgress(reason)
 		end
 	end
 
-	self.char.currentStep = self:FindSensibleStep(guide)
+	self.char.currentStep = self:CrossingFor(guide, self:FindSensibleStep(guide))
 	self:NoteWaiting(guide)
 	self.char.manualHold = false
 	self.char.previewOnly = false

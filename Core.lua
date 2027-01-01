@@ -2,7 +2,7 @@
 
 local ADDON, ns = ...
 
-ns.VERSION = "0.81.0"
+ns.VERSION = "0.82.0"
 ns.SCHEMA = 8
 -- Where reports go. The game opens no browser, so the player copies it.
 ns.REPORTS = "github.com/otaviocastejon/trailstone-addon/issues"
@@ -668,8 +668,9 @@ function ns:GoToPlanIndex(index)
 	end
 	self.char.currentGuideId = target.guide.id
 	self.char.currentStep = target.step.index
-	self.char.manualHold = true
 	self.lookedBack = self:IsStepComplete(target.step, target.guide) and target.step or nil
+	-- With auto-sync off nothing else moves the card on, so only a finished step is held.
+	self.char.manualHold = self.char.autoSync ~= false or self.lookedBack ~= nil
 	if not target.guide.dungeon and not self:GuideFitsNow(target.guide) then
 		self.char.previewOnly = true
 		if not self.char.followGuideId then
@@ -837,6 +838,9 @@ function ns:ResumeFollow(say)
 	if not self.char.manualHold then
 		self.ClassQuests:Leave()
 	end
+	if self.char.previewOnly and self.guidesById[self.char.followGuideId] then
+		self.char.currentGuideId = self.char.followGuideId
+	end
 	self.char.manualHold = false
 	self.char.previewOnly = false
 	self.Nearby:EndDetour()
@@ -986,6 +990,21 @@ function ns:LoadGuide(id, hold, fresh)
 		end
 	end
 	self:Refresh()
+end
+
+-- A route picked from the list is followed from then on, unless it is only to read.
+function ns:PickGuide(id)
+	self:LoadGuide(id, true)
+	local char = self.char
+	local guide = self.guidesById[char.currentGuideId]
+	if char.manualHold and not char.previewOnly and guide and guide.id == id and not guide.dungeon then
+		char.manualHold = false
+		self:Refresh()
+	end
+end
+
+function ns:ForgetStep(step, guide)
+	self.char.confirmed[confirmKey(guide or self:GetCurrentGuide(), step)] = nil
 end
 
 function ns:RememberStep(step, guide)

@@ -132,7 +132,8 @@ local function walk(guide)
 		if visits[step.index] > 6 then
 			if step.index < #guide.steps then stuck = step end
 			break
-		elseif visits[step.index] > 1 and step.index < #guide.steps then
+		-- A hunt with work left is no dead end, so nobody skips it.
+		elseif visits[step.index] > 1 and step.index < #guide.steps and not ns:IsStickyHunt(step, guide) then
 			skips = skips + 1
 			ns:SkipCurrentStep()
 			step = ns:GetCurrentStep()

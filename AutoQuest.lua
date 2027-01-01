@@ -42,7 +42,7 @@ function AutoQuest:Wanted(questId, action)
 		local entries = ns:StepQuestEntries(step)
 		for e = 1, #entries do
 			if entries[e].quest == questId and entries[e].action == action then
-				if ns:IsStepVisible(step) and not ns:IsStepSkipped(step, guide) then
+				if ns:IsStepVisible(step) and not ns:IsStepSkipped(step, guide) and not (action == "accept" and ns:IsOfferClosed(step)) then
 					local _, choice = ns:GroupQuest(step, guide)
 					local undecided = action == "accept" and choice == nil and ns:GroupQuest(step, guide) ~= nil
 					return not undecided

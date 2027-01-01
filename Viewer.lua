@@ -654,7 +654,7 @@ function Viewer:CreateGuideRow(index)
 	row.title:SetWordWrap(false)
 	row:SetScript("OnClick", function(self)
 		if self.guideId then
-			ns:LoadGuide(self.guideId, true)
+			ns:PickGuide(self.guideId)
 			Viewer:ShowTab("guide")
 		end
 	end)
