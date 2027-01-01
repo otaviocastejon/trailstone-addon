@@ -1,0 +1,109 @@
+-- A dungeon trip from the door to the last hand-in: what starts inside, what is in the bags, and the way home.
+local root = arg and arg[1] or "."
+local Client = dofile(root .. "/tests/client.lua")
+Client.level, Client.faction, Client.race, Client.raceFile = 17, "Horde", "Scourge", "Scourge"
+local ns = Client:Load(root)
+local instance, bag, goals = nil, {}, {}
+function IsInInstance() return instance ~= nil end
+function GetInstanceInfo() if instance then return instance, "party", 1, "Normal", 5, 0, false, 2999 end end
+ns.Compat.BagCounts = function() local c = {} for _, id in ipairs(bag) do c[id] = 1 end return c end
+ns.Compat.BagStarters = function() return {} end
+local names = { [275443] = "Highly Toxic Strain", [280438] = "Abominable Head", [275521] = "Crest of Lordaeron" }
+ns.Compat.ItemName = function(id) return names[id] end
+C_QuestLog.GetQuestObjectives = function(id) return goals[id] end
+Client:Fire("ADDON_LOADED", "Trailstone")
+Client:Fire("PLAYER_LOGIN")
+local failed = 0
+local function check(name, ok, got)
+	print((ok and "ok    " or "FAIL  ") .. name .. ((not ok and got ~= nil) and (" (got " .. tostring(got) .. ")") or ""))
+	if not ok then failed = failed + 1 end
+end
+local function look() ns.Quest.dirty = true ns:Refresh() return ns.Card:Describe() end
+local function carry(...) bag = { ... } Client:Fire("BAG_UPDATE_DELAYED") end
+local D = ns.Dungeons
+for _, id in ipairs({ 356, 99156, 447, 450, 451, 92422 }) do Client.done[id] = true end
+Client:Accept(92401) Client:Accept(92421) Client:Accept(95216)
+goals[95216] = { { type = "item", text = "Highly Toxic Strain: 0/1", numFulfilled = 0, numRequired = 1 } }
+look()
+local home = ns.char.currentGuideId
+D:StartJourney("lordaeron")
+local view = look()
+check("first the door", view.step and view.step.enter == "lordaeron", view.text)
+check("the door is the real one", view.step.gotoPoint.x == 63.4 and view.step.gotoPoint.y == 67.4)
+check("and says what starts inside", view.step.tips[1]:find("97288", 1, true) and not view.step.tips[1]:find("95195", 1, true), view.step.tips[1])
+
+instance = "Ruins of Lordaeron"
+view = look()
+check("inside the quests are listed", view.inside and view.count == "0 of 3", view.count)
+local said = ""
+for _, row in ipairs(view.here) do said = said .. row.note .. "; " end
+check("with who holds the thing", (said .. table.concat(view.objectives, " ")):find("Highly Toxic Strain (Witherfang)", 1, true) ~= nil, said)
+check("and what else starts here", view.next[1] and view.next[1].text == "The Baron: loot Abominable Head", view.next[1] and view.next[1].text)
+check("the crest too", view.next[2] and view.next[2].text:find("Crest of Lordaeron", 1, true) ~= nil, view.next[2] and view.next[2].text)
+carry(280438)
+view = look()
+check("a looted head comes first", view.text:find("Use Abominable Head", 1, true) ~= nil and #view.here == 3, view.text)
+Client:Accept(97288) carry()
+for _, id in ipairs({ 92401, 92421, 95216, 97288 }) do Client:Finish(id) end
+view = look()
+check("with the rest done, the crest in full", view.text:find("Find Crest of Lordaeron", 1, true) ~= nil and view.body:find("shield", 1, true) ~= nil, view.text)
+Client:Accept(95204) Client:Finish(95204)
+check("then out", look().text:find("Hand them in outside", 1, true) ~= nil)
+UnitIsDeadOrGhost = function() return true end
+instance = nil
+look()
+check("a ghost stays on the trip", ns:OnJourney())
+UnitIsDeadOrGhost = function() return false end
+
+local order = {}
+for _ = 1, 8 do
+	view = look()
+	if not ns:OnJourney() then break end
+	local step = view.step
+	if step.action ~= "turnin" then check("only hand-ins are left", false, view.text) break end
+	order[#order + 1] = step.quest
+	Client:TurnIn(step.quest)
+end
+check("every quest is handed in", #order == 5, table.concat(order, ","))
+check("and the route goes on", not ns:OnJourney() and ns.char.currentGuideId and not ns.char.currentGuideId:find("^dungeon"), ns.char.currentGuideId)
+
+-- Without a trip: one line on the card offers the way.
+Client.done[97288], Client.done[95204] = nil, nil
+Client:Accept(97288) Client:Finish(97288)
+look()
+local need
+for _, n in ipairs(ns:GetNeeds()) do if n.action == "dungeonHome" then need = n end end
+check("a hand-in is offered off the trip", need and need.text == "Ruins of Lordaeron: 1 quest to hand in.", need and need.text)
+if need then
+	ns:RunAction(need.action, need.target)
+	view = look()
+	check("and leads there, not to the door", view.step and view.step.quest == 97288, view.text)
+	Client:TurnIn(97288)
+	look()
+	check("then back again", not ns:OnJourney())
+end
+-- A reload in the middle of the way home.
+Client.done[97288] = nil
+Client:Accept(97288) Client:Finish(97288)
+Client:Accept(92415)
+look()
+D:StartJourney("lordaeron")
+check("all done means no door", look().step.quest == 97288, look().text)
+carry(275521)
+need = nil
+for _, n in ipairs(ns:GetNeeds()) do if n.id == "starter" then need = n end end
+check("a crest in the bags is named outside too", need and need.text:find("Crest of Lordaeron", 1, true) ~= nil)
+
+-- The lists hold together.
+local bad = {}
+for _, dungeon in ipairs(D.list) do
+	for _, quest in ipairs(dungeon.quests) do
+		if (quest.drop or quest.inside) and not D.starts[quest.id] and not quest.tip then bad[#bad + 1] = quest.id end
+		if (quest.drop or quest.inside) and D.ends[quest.id] == nil then bad[#bad + 1] = quest.id .. " has no end" end
+		local place = D:EndOf(quest)
+		if place and not (place.mapId and place.x and place.y and place.npc) then bad[#bad + 1] = quest.id .. " place" end
+	end
+end
+check("every quest from inside says how it starts and where it ends", #bad == 0, table.concat(bad, ", "))
+check("no errors", #Client.errors == 0, Client.errors[1])
+os.exit(failed == 0 and 0 or 1)

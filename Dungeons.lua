@@ -69,7 +69,7 @@ Dungeons.list = {
 		maxLevel = 18,
 		side = "Horde",
 		mapId = 1454,
-		x = 52.00,
+		x = 52.60,
 		y = 49.00,
 		place = "Orgrimmar, Cleft of Shadow",
 		quests = {
@@ -158,8 +158,8 @@ Dungeons.list = {
 		minLevel = 15,
 		maxLevel = 20,
 		mapId = 1420,
-		x = 61.80,
-		y = 65.10,
+		x = 63.40,
+		y = 67.40,
 		place = "Tirisfal Glades, above Undercity",
 		quests = {
 			{
@@ -188,7 +188,7 @@ Dungeons.list = {
 				},
 			},
 			{
-				id = 97288, name = "Unending Torment", minLevel = 15,
+				id = 97288, name = "Unending Torment", minLevel = 15, side = "Horde",
 				drop = true,
 				tip = "This starts from a drop off The Baron in King's Alley.",
 			},
@@ -208,12 +208,12 @@ Dungeons.list = {
 				tip = "Captain Truman offers this at the dungeon entrance.",
 			},
 			{
-				id = 95195, name = "Bloodied Insignia", minLevel = 15,
+				id = 95195, name = "Bloodied Insignia", minLevel = 15, side = "Alliance",
 				drop = true,
 				tip = "The insignia drops from undead inside the ruins.",
 			},
 			{
-				id = 92415, name = "Remember That I Love You", minLevel = 15,
+				id = 92415, name = "Remember That I Love You", minLevel = 15, side = "Alliance",
 				drop = true,
 				tip = "The keepsake sits near Rath'mael inside the ruins.",
 			},
@@ -379,8 +379,8 @@ Dungeons.list = {
 		minLevel = 24,
 		maxLevel = 32,
 		mapId = 1440,
-		x = 14.20,
-		y = 14.00,
+		x = 14.50,
+		y = 14.20,
 		place = "Ashenvale, Zoram Strand",
 		quests = {
 			{
@@ -442,8 +442,8 @@ Dungeons.list = {
 		maxLevel = 30,
 		side = "Alliance",
 		mapId = 1453,
-		x = 51.40,
-		y = 69.16,
+		x = 52.40,
+		y = 70.00,
 		place = "Stormwind, the Stockade",
 		quests = {
 			{
@@ -901,6 +901,12 @@ local function addStep(lines, step)
 	if step.tip then
 		addLine(lines, "tip " .. step.tip)
 	end
+	if step.enter then
+		addLine(lines, "enter " .. step.enter)
+	end
+	if step.ready then
+		addLine(lines, "ready")
+	end
 	if step.speak then
 		addLine(lines, "speak")
 	end
@@ -984,6 +990,129 @@ local function addChainSteps(self, lines, quest, only, seen)
 	end
 end
 
+-- Where a quest is handed in, or nil when that is inside.
+function Dungeons:EndOf(quest)
+	local place = self.ends[quest.id]
+	if place == nil then
+		place = quest.start
+	end
+	return place or nil
+end
+
+-- The same by number, for this character.
+function Dungeons:IsOpenInside(questId)
+	local dungeon = self:DungeonForQuest({ id = questId })
+	local quests = self:VisibleQuests(dungeon)
+	for i = 1, #quests do
+		if quests[i].id == questId then
+			return self:StartsInside(quests[i])
+		end
+	end
+	return false
+end
+
+-- A quest that can begin once the character is in there.
+function Dungeons:StartsInside(quest)
+	return self:QuestStatus(quest) == "inside" and ns:PlayerLevel() >= (quest.minLevel or 1)
+end
+
+-- The hand-ins outside, each time the nearest to the one before it, from the entrance on.
+function Dungeons:HandIns(dungeon)
+	local quests = self:VisibleQuests(dungeon)
+	local linked, left, sorted = {}, {}, {}
+	for i = 1, #quests do
+		for l = 1, quests[i].chain and #quests[i].chain or 0 do
+			linked[quests[i].chain[l].id] = true
+		end
+	end
+	for i = 1, #quests do
+		local place = self:EndOf(quests[i])
+		if place and place.mapId and not questDone(quests[i].id) and not linked[quests[i].id] then
+			left[#left + 1] = { quest = quests[i], mapId = place.mapId, x = place.x, y = place.y, npc = place.npc }
+		end
+	end
+	local from = dungeon
+	while #left > 0 do
+		local continent, x, y = Compat.PlaceWorldPos(from.mapId, from.x, from.y)
+		local best, bestYards = 1, math.huge
+		for i = 1, #left do
+			local there, tx, ty = Compat.PlaceWorldPos(left[i].mapId, left[i].x, left[i].y)
+			if x and there == continent then
+				local yards = (tx - x) ^ 2 + (ty - y) ^ 2
+				if yards < bestYards then
+					best, bestYards = i, yards
+				end
+			end
+		end
+		from = table.remove(left, best)
+		sorted[#sorted + 1] = from
+	end
+	return sorted
+end
+
+-- Held quests that are ready to be handed in outside, and held ones that still need the dungeon.
+function Dungeons:Homework(dungeon)
+	local ready, open = {}, 0
+	local quests = self:VisibleQuests(dungeon)
+	for i = 1, #quests do
+		local id = quests[i].id
+		if questHeld(id) then
+			if questReady(id) and self:EndOf(quests[i]) then
+				ready[#ready + 1] = id
+			else
+				open = open + 1
+			end
+		end
+	end
+	return ready, open
+end
+
+-- Everything brought along is done, so the next thing is to hand it in and not to go in.
+function Dungeons:IsFinished(dungeonId)
+	local dungeon = self:ById(dungeonId)
+	if not dungeon then
+		return false
+	end
+	local ready, open = self:Homework(dungeon)
+	return #ready > 0 and open == 0
+end
+
+-- The goals of a quest with who holds each thing: "Highly Toxic Strain (Witherfang): 0/1".
+function Dungeons:GoalLines(quest)
+	local lines = ns.Quest:ObjectiveLines(quest.id) or {}
+	for item, holder in pairs(self.goals[quest.id] or {}) do
+		local name = Compat.ItemName(item)
+		for i = 1, name and #lines or 0 do
+			local from, to = lines[i]:find(name, 1, true)
+			if from then
+				lines[i] = lines[i]:sub(1, to) .. " (" .. holder .. ")" .. lines[i]:sub(to + 1)
+				break
+			end
+		end
+	end
+	return lines
+end
+
+-- What to do in there to get a quest: the whole sentence, a few words for a row, and whether its item is in the bags.
+function Dungeons:HowToStart(quest)
+	local start, title = self.starts[quest.id], self:QuestTitle(quest)
+	if not start then
+		return L["Pick up inside: %s"]:format(title), title, false
+	end
+	if start.npc then
+		return L["Talk to %s. This starts %s."]:format(start.npc, title), L["Talk to %s"]:format(start.npc), false
+	end
+	local name = Compat.ItemName(start.item) or start.name
+	if ns.Drops:Has(start.item) then
+		return L["Use %s from your bags. It starts %s."]:format(name, title), L["Use %s"]:format(name), true
+	end
+	if start.from then
+		return L["Loot %s from %s and use it. It starts %s."]:format(name, start.from, title), L["%s: loot %s"]:format(start.from, name), false, start.hint and L[start.hint] or nil
+	end
+	local text = (start.any and L["Creatures in here drop %s. Use it. It starts %s."] or L["Find %s and use it. It starts %s."]):format(name, title)
+	return text, L["Look for %s"]:format(name), false, start.hint and L[start.hint] or nil
+end
+
 function Dungeons:BuildJourneyText(dungeon)
 	local lines = {
 		"guide " .. L["%s quests"]:format(dungeon.name),
@@ -1009,29 +1138,41 @@ function Dungeons:BuildJourneyText(dungeon)
 					x = quest.start.x,
 					y = quest.start.y,
 				})
-			elseif (quest.drop or quest.inside) and not questHeld(quest.id) then
-				addStep(lines, {
-					only = only,
-					note = L["%s starts inside %s."]:format(self:QuestTitle(quest), dungeon.name),
-					tip = quest.tip or L["Pick this up after you enter."],
-					confirm = true,
-					mapId = dungeon.mapId,
-					x = dungeon.x,
-					y = dungeon.y,
-				})
 			end
 		end
 	end
 
+	local inside = {}
+	for i = 1, #quests do
+		if self:StartsInside(quests[i]) then
+			inside[#inside + 1] = self:QuestTitle(quests[i])
+		end
+	end
+	local tip = dungeon.place and dungeon.place .. "." or ""
 	addStep(lines, {
 		only = only,
 		note = L["Meet your group at %s."]:format(dungeon.name),
-		tip = L["Outdoor pickups should be done. Inside and drop quests start after you enter."] .. " " .. (dungeon.place or ""),
+		tip = #inside > 0 and tip .. " " .. L["Starts inside: %s."]:format(table.concat(inside, ", ")) or tip,
+		enter = dungeon.id,
 		confirm = true,
 		mapId = dungeon.mapId,
 		x = dungeon.x,
 		y = dungeon.y,
 	})
+
+	local home = self:HandIns(dungeon)
+	for i = 1, #home do
+		addStep(lines, {
+			only = only,
+			note = L["Turn in %s to %s."]:format(self:QuestTitle(home[i].quest), home[i].npc or L["the quest giver"]),
+			ready = true,
+			action = "turnin",
+			quest = home[i].quest.id,
+			mapId = home[i].mapId,
+			x = home[i].x,
+			y = home[i].y,
+		})
+	end
 
 	return table.concat(lines, "\n")
 end
@@ -1086,7 +1227,8 @@ function Dungeons:RestoreJourney()
 	return true
 end
 
-function Dungeons:StartJourney(dungeonId)
+-- home: the dungeon is behind, only the hand-ins are left.
+function Dungeons:StartJourney(dungeonId, home)
 	local dungeon = self:ById(dungeonId)
 	if not dungeon then
 		ns:Print(L["Unknown dungeon."])
@@ -1098,6 +1240,12 @@ function Dungeons:StartJourney(dungeonId)
 	end
 	ns.Quest:Scan()
 	local id = self:RegisterJourney(dungeon)
+	local steps = ns:EnsureParsed(ns.guidesById[id]).steps
+	for i = 1, #steps do
+		if steps[i].enter then
+			ns:SetStepConfirmed(steps[i], ns.guidesById[id], home)
+		end
+	end
 	if ns.ClearTrainerNav then
 		ns:ClearTrainerNav()
 	end

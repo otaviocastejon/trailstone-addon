@@ -43,11 +43,23 @@ function Inside:Dungeons()
 	return #list > 0 and list or nil, name
 end
 
+-- Is the character in this very dungeon?
+function Inside:IsIn(dungeonId)
+	local list = self:Dungeons()
+	for i = 1, list and #list or 0 do
+		if list[i].id == dungeonId then
+			return true
+		end
+	end
+	return false
+end
+
 function Inside:Active()
 	return ns.db and not ns.db.hidden and not ns.nav and self:Dungeons() ~= nil
 end
 
--- The card's content in here: the first open quest in full, the others below, then what can still be picked up.
+-- The card's content in here: the first open quest in full, the others below, then what can still start in here.
+-- A thing in the bags that starts a quest comes before all of it.
 function Inside:View()
 	local dungeons, name = self:Dungeons()
 	if not dungeons then
@@ -64,30 +76,32 @@ function Inside:View()
 				ready = ready + 1
 			elseif status == "log" then
 				open[#open + 1] = quest
-			elseif status == "inside" and not quest.drop and ns:PlayerLevel() >= (quest.minLevel or 1) then
-				pickup[#pickup + 1] = quest
+			elseif status == "inside" and ns.Dungeons:StartsInside(quest) then
+				local text, short, held, hint = ns.Dungeons:HowToStart(quest)
+				table.insert(pickup, held and 1 or #pickup + 1, { text = text, short = short, held = held, hint = hint })
 			end
 		end
 	end
 	local total = #open + ready
 	local view = {
 		title = #dungeons == 1 and dungeons[1].name or type(name) == "string" and name or dungeons[1].name,
-		objectives = {}, here = {}, more = math.max(0, #open - 4), next = {}, inside = true,
+		objectives = {}, here = {}, more = 0, next = {}, inside = true,
 		progress = total > 0 and ready / total or 0,
 		count = total > 0 and L["%d of %d"]:format(ready, total) or nil,
 		icon = "Interface\\Icons\\INV_Misc_Bag_10",
 	}
-	if open[1] then
+	local lead = pickup[1] and (pickup[1].held or not open[1]) and table.remove(pickup, 1)
+	local first = lead and 1 or 2
+	view.more = math.max(0, #open - first + 1 - 3)
+	if lead then
+		view.icon = "Interface\\GossipFrame\\AvailableQuestIcon"
+		view.text, view.body = lead.text, lead.hint
+	elseif open[1] then
 		view.icon = "Interface\\Icons\\Ability_DualWield"
 		view.text = ns.Dungeons:QuestTitle(open[1])
-		local lines = ns.Quest:ObjectiveLines(open[1].id) or {}
+		local lines = ns.Dungeons:GoalLines(open[1])
 		for i = 1, math.min(3, #lines) do
 			view.objectives[i] = lines[i]
-		end
-		for i = 2, math.min(4, #open) do
-			local have, need = ns.Quest:Count(open[i].id)
-			local title = ns.Dungeons:QuestTitle(open[i])
-			view.here[i - 1] = { icon = view.icon, note = title, text = need > 0 and ("%s  %d/%d"):format(title, have, need) or title }
 		end
 	elseif ready > 0 then
 		view.icon = "Interface\\GossipFrame\\ActiveQuestIcon"
@@ -95,8 +109,20 @@ function Inside:View()
 	else
 		view.text = L["You carry no quest for this dungeon."]
 	end
-	for i = 1, math.min(2, #pickup) do
-		view.next[i] = { icon = "Interface\\GossipFrame\\AvailableQuestIcon", text = L["Pick up inside: %s"]:format(ns.Dungeons:QuestTitle(pickup[i])) }
+	for i = first, math.min(first + 2, #open) do
+		local have, need = ns.Quest:Count(open[i].id)
+		local title = ns.Dungeons:QuestTitle(open[i])
+		local goals = ns.Dungeons:GoalLines(open[i])
+		view.here[#view.here + 1] = { icon = "Interface\\Icons\\Ability_DualWield", note = title .. (goals[1] and ": " .. table.concat(goals, ", ") or ""), text = need > 0 and ("%s  %d/%d"):format(title, have, need) or title }
+	end
+	-- Something may still start in here, but nobody has to stay for it.
+	if lead and not lead.held and ready > 0 then
+		view.next[1] = { icon = "Interface\\GossipFrame\\ActiveQuestIcon", text = L["Every quest you brought is done. Hand them in outside."] }
+	end
+	local room = 2 - #view.next
+	for i = 1, math.min(room, #pickup) do
+		local text = i == room and #pickup > room and L["%d more quests start in here"]:format(#pickup - i + 1) or pickup[i].short
+		view.next[#view.next + 1] = { icon = "Interface\\GossipFrame\\AvailableQuestIcon", text = text }
 	end
 	return view
 end

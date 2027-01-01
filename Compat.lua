@@ -1751,6 +1751,28 @@ function Compat.BagCounts()
 	return counts
 end
 
+-- Things in the bags that start a quest this character has not taken: item and quest. Empty where the game cannot tell.
+function Compat.BagStarters()
+	local list = {}
+	local getter = C_Container and C_Container.GetContainerItemQuestInfo or GetContainerItemQuestInfo
+	for bag = 0, getter and 4 or -1 do
+		for slot = 1, containerSlots(bag) do
+			local ok, info, quest, active = pcall(getter, bag, slot)
+			if ok and type(info) == "table" and not Compat.IsSecret(info) then
+				quest, active = info.questID, info.isActive
+			end
+			quest = ok and Compat.Number(quest)
+			if quest and quest > 0 and active ~= true then
+				local item = containerItem(bag, slot)
+				if item and item.itemId then
+					list[#list + 1] = { item = item.itemId, quest = quest }
+				end
+			end
+		end
+	end
+	return list
+end
+
 -- The same for the bank, or nil while its slots cannot be seen.
 function Compat.BankCounts()
 	local index = Enum and Enum.BagIndex or {}

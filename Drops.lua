@@ -5,13 +5,35 @@ local ADDON, ns = ...
 ns.Drops = {}
 local Drops = ns.Drops
 local Compat = ns.Compat
+local L = ns.L
 
 -- Counted again only when the bags change.
-local bags
+local bags, starters
 
 function Drops:Has(item)
 	bags = bags or Compat.BagCounts()
 	return (bags[item] or 0) > 0
+end
+
+-- Something in the bags starts a quest nobody took yet. A route that knows the thing has its own step for it.
+function Drops:Need()
+	starters = starters or Compat.BagStarters()
+	local list = starters
+	for quest, start in pairs(ns.Dungeons.starts) do
+		if start.item and self:Has(start.item) and ns.Dungeons:IsOpenInside(quest) then
+			list = { { item = start.item, quest = quest } }
+		end
+	end
+	local step = ns:GetLiveStep()
+	for i = 1, #list do
+		local item, quest = list[i].item, list[i].quest
+		if not ns.Quest:IsAcceptedOrDone(quest) and not (step and step.drop == item) then
+			local name = Compat.ItemName(item) or ns.Dungeons.starts[quest] and ns.Dungeons.starts[quest].name
+			if name then
+				return { id = "starter", about = item, card = true, icon = "Interface\\GossipFrame\\AvailableQuestIcon", text = L["%s in your bags starts a quest. Use it."]:format(name) }
+			end
+		end
+	end
 end
 
 -- The thing is in the bags, so its quest can be taken on the spot.
@@ -55,9 +77,12 @@ function Drops:Loose(guide)
 end
 
 ns.Events:On("BAG_UPDATE_DELAYED", function()
-	bags = nil
+	bags, starters = nil, nil
 	local guide = ns.char and ns:GetLiveGuide()
 	if not guide or not guide.drops then
+		if ns.char then
+			ns:RequestRefresh()
+		end
 		return
 	end
 	local held = 0

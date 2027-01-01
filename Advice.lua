@@ -5,10 +5,38 @@ local ADDON, ns = ...
 local Compat = ns.Compat
 local L = ns.L
 
+-- Quests brought out of a dungeon, when neither a trip nor the route in hand hands them in.
+local function homeNeed()
+	if ns:OnJourney() then
+		return nil
+	end
+	local live, list = ns:GetLiveGuide(), ns.Dungeons:VisibleList()
+	for i = 1, #list do
+		local entry = list[i]
+		local ready, count = ns.Dungeons:Homework(entry), 0
+		for r = 1, #ready do
+			local covered
+			for _, route in ipairs(ns.Carried:TurnIns()[ready[r]] or {}) do
+				covered = covered or route == live
+			end
+			count = count + (covered and 0 or 1)
+		end
+		local need = count > 0 and { id = "dungeon", about = entry.id .. ":home", card = true, quiet = true, icon = ns.Dungeons:DungeonIcon(entry), action = "dungeonHome", target = entry.id, button = L["Hand them in"],
+			text = count == 1 and L["%s: 1 quest to hand in."]:format(entry.name) or L["%s: %d quests to hand in."]:format(entry.name, count) }
+		if need and ns.Reminders:Wanted(need) then
+			return need
+		end
+	end
+end
+
 -- The best fitting dungeon with quests left for this character. One whose quests are held wins, then the current map.
 -- One across the sea is only named when its quests are held.
 -- A dungeon the player waved off makes room for the next one.
 local function dungeonNeed(level)
+	local home = homeNeed()
+	if home then
+		return home
+	end
 	local mapId = Compat.PlayerMap()
 	-- Any point of a map tells its continent.
 	local here = mapId and Compat.PlaceWorldPos(mapId, 50, 50)
@@ -332,6 +360,10 @@ function ns:GetNeeds()
 	if weapon then
 		add(weapon)
 	end
+	local starter = self.Drops:Need()
+	if starter then
+		add(starter)
+	end
 	local home = calm and self.Homes:Need()
 	if home then
 		add(home)
@@ -432,6 +464,7 @@ local ACTIONS = {
 	classQuest = function(id) ns.ClassQuests:Go(id) end,
 	professions = function() ns.Viewer:Open("professions") end,
 	carried = function() ns.Viewer:Open("guide") ns.Viewer:ShowCarried() end,
+	dungeonHome = function(id) ns.Dungeons:StartJourney(id, true) end,
 	dungeon = function(id)
 		ns.Reminders:Hide({ id = "dungeon", about = id })
 		ns.Viewer:OpenDungeon(id)

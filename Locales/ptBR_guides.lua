@@ -4573,8 +4573,6 @@ Turn in
 Entregue
 Meet your group at 
 Encontre seu grupo em
-Outdoor pickups should be done. Inside and drop quests start after you enter. 
-As missões de fora já devem ter sido aceitas. As que começam lá dentro ou com um saque ficam disponíveis depois que você entrar.
 Oben Rageclaw waits inside Ban'ethil Barrow Den.
 Oben Rageclaw espera dentro da {a262|Ban'ethil Barrow Den}.
 This opens after The Sleeping Druid, still inside the den.

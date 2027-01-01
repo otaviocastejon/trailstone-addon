@@ -26,7 +26,11 @@ check("with their counts", view.here[1].text:find("3/10", 1, true) ~= nil, view.
 Client:Finish(962) Client:Finish(1486)
 check("finished quests are ticked off", ns.Card:Describe().count == "2 of 3" and #ns.Card:Describe().here == 0)
 Client:Finish(1487)
-check("then it says so", ns.Card:Describe().text:find("Hand them in outside", 1, true) ~= nil)
+check("then what still starts in here", ns.Card:Describe().text:find("Mutanus", 1, true) ~= nil, ns.Card:Describe().text)
+Client:Accept(6981) Client:TurnIn(6981)
+ns.Quest.dirty = true
+ns:Refresh()
+check("then it says so", ns.Card:Describe().text:find("Hand them in outside", 1, true) ~= nil, ns.Card:Describe().text)
 instance = { "Scarlet Monastery", "party", 189 }
 check("wings share one door", #ns.Inside:Dungeons() == 4 and ns.Card:Describe().title == "Scarlet Monastery")
 check("no quests, plain words", ns.Card:Describe().text == "You carry no quest for this dungeon.")

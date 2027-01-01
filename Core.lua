@@ -2,7 +2,7 @@
 
 local ADDON, ns = ...
 
-ns.VERSION = "0.85.2"
+ns.VERSION = "0.86.0"
 ns.SCHEMA = 8
 -- Where reports go. The game opens no browser, so the player copies it.
 ns.REPORTS = "github.com/otaviocastejon/trailstone-addon/issues"
@@ -232,6 +232,10 @@ function ns:IsStepConfirmed(step, guide)
 	guide = guide or self:GetCurrentGuide()
 	local scoped = confirmKey(guide, step)
 	return self.char.confirmed[scoped] == true
+end
+
+function ns:SetStepConfirmed(step, guide, on)
+	self.char.confirmed[confirmKey(guide, step)] = on and true or nil
 end
 
 ns.groupModes = {
@@ -650,10 +654,33 @@ function ns:OnJourney()
 	return guide and guide.dungeon and self.char.manualHold and not self.char.previewOnly or false
 end
 
+function ns:IsJourneyStepOpen(step, guide)
+	return step and self:IsStepVisible(step) and not self:IsStepComplete(step, guide)
+end
+
 -- A finished step makes room for the next one, unless the player went back to read it.
 function ns:AdvanceJourney()
+	local _, trip = self:GetCurrentStep()
+	for i = 1, trip and #trip.steps or 0 do
+		if trip.steps[i].enter and self.Inside:IsIn(trip.steps[i].enter) then
+			self:SetStepConfirmed(trip.steps[i], trip, true)
+		end
+	end
 	if self:GetCurrentStep() ~= self.lookedBack then
 		self:AdvanceIfComplete()
+		-- At the end of the list: on to whatever was left open before, or back to the route.
+		-- Inside, and on the way back to a corpse, the trip is not over.
+		if trip and not self:IsJourneyStepOpen(self:GetCurrentStep(), trip) and not Compat.InInstance() and not Compat.IsDead() then
+			local open
+			for i = #trip.steps, 1, -1 do
+				open = self:IsJourneyStepOpen(trip.steps[i], trip) and i or open
+			end
+			if not open then
+				self:ResumeFollow()
+				return
+			end
+			self.char.currentStep = open
+		end
 	end
 	-- The trip is written anew after a login, without what is done, so its place is kept by words.
 	local step = self:GetCurrentStep()
@@ -1143,6 +1170,9 @@ function ns:IsStepVisible(step)
 	if step.held and not self.Quest:IsAcceptedOrDone(step.quest) then
 		return false
 	end
+	if step.ready and not self.Quest:IsTurnedIn(step.quest) and not (self.Quest:IsOnQuest(step.quest) and self.Quest:IsReadyToTurnIn(step.quest)) then
+		return false
+	end
 	if not step.only then
 		return true
 	end
@@ -1194,6 +1224,9 @@ function ns:IsStepComplete(step, guide)
 		return true
 	end
 	if step.confirm and self.Homes:IsSet(step) then
+		return true
+	end
+	if step.enter and self.Dungeons:IsFinished(step.enter) then
 		return true
 	end
 	if step.confirm and not self:IsStepConfirmed(step, guide) then

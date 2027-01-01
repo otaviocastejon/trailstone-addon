@@ -201,6 +201,12 @@ function Parser:Parse(text)
 				elseif cmd == "speak" then
 					-- A goal that is met by talking to somebody, so the card shows a talk and not a hunt.
 					current.speak = true
+				elseif cmd == "enter" then
+					-- The door of a dungeon. Done once the character has been in there, or has nothing left to do there.
+					current.enter = rest:match("^(%S+)")
+				elseif cmd == "ready" then
+					-- A hand-in that stays out of sight until the quest is done.
+					current.ready = true
 				elseif cmd == "held" then
 					-- The route does not send anyone for this quest. Whoever took it anyway gets the way.
 					current.held = true
