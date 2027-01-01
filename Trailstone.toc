@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: Trailstone
 ## Notes: Leveling guide viewer that follows your character's level and quests. /trailstone
-## Version: 0.86.1
+## Version: 0.86.2
 ## DefaultState: enabled
 ## Category: Quests
 ## X-License: GPL-3.0-only

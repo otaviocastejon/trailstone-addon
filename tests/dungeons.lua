@@ -91,6 +91,7 @@ local function run(faction, race, tongue)
 	check("every quest fits the panel" .. at, bad == 0, bad)
 	-- The trip: what to do outside is one short line, and it points at every place that holds something.
 	local long, lost = {}, {}
+	Client.level = 60
 	for id in pairs(Client.done) do Client.done[id] = nil end
 	local function scan() ns.Quest.dirty = true ns.Quest:Scan() end
 	scan()

@@ -820,7 +820,7 @@ function Dungeons:LeftOutside(dungeon)
 	local quests = self:VisibleQuests(dungeon)
 	for i = 1, #quests do
 		local quest = quests[i]
-		if not questDone(quest.id) and not questHeld(quest.id) and (quest.start or self:ChainPending(quest)) then
+		if not questDone(quest.id) and not questHeld(quest.id) and (quest.start or self:ChainPending(quest)) and ns:PlayerLevel() >= (quest.minLevel or 1) then
 			return true
 		end
 	end
@@ -1061,6 +1061,33 @@ function Dungeons:HandIns(dungeon)
 	return sorted
 end
 
+-- The quests in the order to fetch them: the far ones first, so the way ends at the door.
+function Dungeons:FarthestFirst(dungeon, quests)
+	local continent, x, y = Compat.PlaceWorldPos(dungeon.mapId, dungeon.x, dungeon.y)
+	local list, rank = {}, {}
+	for i = 1, #quests do
+		local start = quests[i].start
+		local there, sx, sy
+		if start then
+			there, sx, sy = Compat.PlaceWorldPos(start.mapId, start.x, start.y)
+		end
+		local yards = 0
+		if x and there then
+			yards = there == continent and math.sqrt((sx - x) ^ 2 + (sy - y) ^ 2) or 100000
+		end
+		-- Neighbours keep the written order.
+		rank[quests[i]] = { math.floor(yards / 300), i }
+		list[i] = quests[i]
+	end
+	table.sort(list, function(a, b)
+		if rank[a][1] ~= rank[b][1] then
+			return rank[a][1] > rank[b][1]
+		end
+		return rank[a][2] < rank[b][2]
+	end)
+	return list
+end
+
 -- Held quests that are ready to be handed in outside, and held ones that still need the dungeon.
 function Dungeons:Homework(dungeon)
 	local ready, open = {}, 0
@@ -1133,9 +1160,10 @@ function Dungeons:BuildJourneyText(dungeon)
 	local quests = self:VisibleQuests(dungeon)
 	local only = nil
 	local seen = {}
-	for i = 1, #quests do
-		local quest = quests[i]
-		if not questDone(quest.id) then
+	local fetch = self:FarthestFirst(dungeon, quests)
+	for i = 1, #fetch do
+		local quest = fetch[i]
+		if not questDone(quest.id) and (questHeld(quest.id) or ns:PlayerLevel() >= (quest.minLevel or 1)) then
 			addChainSteps(self, lines, quest, only, seen)
 			if quest.start and not questHeld(quest.id) and not self:ChainPending(quest) and not seen[quest.id] then
 				seen[quest.id] = true

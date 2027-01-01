@@ -279,7 +279,8 @@ function ns:IsOfferPassed(step, guide, index)
 	if step.drop then
 		return not self.Drops:Has(step.drop) and "drop"
 	end
-	if self:IsStepWanted(step, guide) then
+	-- A dungeon is picked by hand, so its quests are wanted at any level and in any order.
+	if guide.dungeon or self:IsStepWanted(step, guide) then
 		return false
 	end
 	if guide.maxLevel and self:PlayerLevel() > guide.maxLevel then

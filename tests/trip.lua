@@ -111,6 +111,33 @@ instance = nil
 look()
 check("outside the route goes on", not ns:OnJourney())
 
+-- Above the level of the dungeon: whoever picks it still gets its quests.
+Client.level = 19
+Client:Accept(5725)
+look()
+D:StartJourney("rfc")
+view = look()
+check("a trip at a higher level still fetches the quests", view.step.action == "accept", view.text)
+local rahauro, thrall
+for i, step in ipairs(ns:GetCurrentGuide().steps) do
+	if step.action == "accept" and step.quest == 5723 then rahauro = i elseif step.action == "accept" and step.quest == 5726 then thrall = i end
+end
+check("the far ones first", rahauro and thrall and rahauro < thrall, tostring(rahauro) .. " " .. tostring(thrall))
+local passed = {}
+for level = 8, 60, 4 do
+	Client.level = level
+	for _, dungeon in ipairs(D.list) do
+		if D:LeftOutside(dungeon) then
+			D:StartJourney(dungeon.id)
+			ns.Quest.dirty = true
+			ns:Refresh()
+			local step = ns:GetCurrentStep()
+			if not step or step.enter then passed[#passed + 1] = dungeon.id .. " at " .. level end
+		end
+	end
+end
+check("no trip goes to the door with quests left to fetch", #passed == 0, table.concat(passed, ", "))
+
 -- The lists hold together.
 local bad = {}
 for _, dungeon in ipairs(D.list) do
