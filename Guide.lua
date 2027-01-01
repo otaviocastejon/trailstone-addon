@@ -22,8 +22,12 @@ local function firstNote(step)
 	return step and step.notes and step.notes[1] or nil
 end
 
+local function stepIcon(step)
+	return STEP_ICON[step and (step.speak and "talk" or step.action)]
+end
+
 local function withIcon(step, text)
-	local icon = step and step.action and STEP_ICON[step.action]
+	local icon = stepIcon(step)
 	if icon and text then
 		return "|T" .. icon .. ":14:14|t " .. text
 	end
@@ -145,7 +149,7 @@ function ns:DescribeStep(step)
 		info.headline = L["Confirm this step"]
 	end
 	info.text = info.headline
-	info.icon = step.action and STEP_ICON[step.action] or "Interface\\Icons\\INV_Misc_Map_01"
+	info.icon = stepIcon(step) or "Interface\\Icons\\INV_Misc_Map_01"
 	info.headline = withIcon(step, info.headline)
 
 	if questTitle and note and not lead and not note:find(questTitle, 1, true) then
@@ -172,6 +176,8 @@ function ns:DescribeStep(step)
 	elseif step.quest and self.Quest:IsOnQuest(step.quest) then
 		info.objectives = self.Quest:ObjectiveLines(step.quest)
 	end
+
+	info.objectives = self:GoalsHere(step, info.objectives)
 
 	info.lines[#info.lines + 1] = info.headline
 	if info.detail then

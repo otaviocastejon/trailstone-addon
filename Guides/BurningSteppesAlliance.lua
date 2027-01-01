@@ -253,6 +253,7 @@ goto 1453 80.20 38.40
 step
 only Alliance
 note Ask Lady Prestor for advice in Stormwind Keep.
+speak
 quest 4185
 goto 1453 80.20 38.40
 
@@ -278,6 +279,7 @@ goto 1455 38.60 55.40
 step
 only Alliance
 note Listen to Archesonus tell the history of Thaurissan, then speak again.
+speak
 quest 3702
 goto 1455 38.60 55.40
 
@@ -323,6 +325,7 @@ goto 1428 84.60 68.80
 step
 only Alliance
 note Listen to Ragged John's story in the cave at Flame Crest.
+speak
 quest 4224
 goto 1428 65.10 23.90
 

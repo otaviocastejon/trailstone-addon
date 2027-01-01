@@ -144,6 +144,7 @@ goto 2482 27.50 50.90
 
 step
 note Speak with the veteran and hear his whole story.
+speak
 quest 93567
 goto 2482 27.50 50.90
 

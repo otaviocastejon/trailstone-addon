@@ -477,6 +477,7 @@ goto 2482 49.27 77.13
 
 step
 note Speak with Felflick and hear what he has to say.
+speak
 quest 96322
 goto 2482 49.27 77.13
 
@@ -934,6 +935,7 @@ goto 2482 15.70 54.70
 step
 only Alliance
 note Tell the peasant his job is done.
+speak
 quest 90750
 goto 2482 15.40 52.00
 
@@ -1189,6 +1191,7 @@ goto 2482 21.10 80.20
 
 step
 note Speak with both elders deeper in the burrow.
+speak
 quest 91697
 each
 goto 2482 21.80 79.40 Pinespeaker

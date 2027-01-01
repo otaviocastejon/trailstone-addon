@@ -33,6 +33,7 @@ goto 1427 39.00 39.20
 step
 only Horde
 note Listen to Velarok's story, then speak with him again.
+speak
 quest 3441
 goto 1427 39.00 39.20
 

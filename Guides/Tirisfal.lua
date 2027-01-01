@@ -56,6 +56,7 @@ goto 1420 58.20 51.40
 step
 only Undead
 note Ask Deathguard Dillinger for the report.
+speak
 collect 99141
 goto 1420 58.20 51.45 Dillinger's Report
 
@@ -129,6 +130,7 @@ goto 1420 43.10 54.70
 step
 only Undead
 note Ask Gordo for the report.
+speak
 collect 99141
 goto 1420 43.06 54.69 Gordo's Report
 
@@ -342,6 +344,7 @@ goto 1420 65.43 60.12
 step
 only Undead
 note Ask Deathguard Kristof for the report.
+speak
 collect 99141
 goto 1420 65.25 60.20 Kristof's Report
 

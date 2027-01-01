@@ -828,6 +828,7 @@ goto 2521 66.60 79.90
 step
 only Skyborne Alliance
 note Listen to Elaadrin's briefing, then speak with him again.
+speak
 quest 92709
 goto 2521 66.60 79.90
 
@@ -876,6 +877,7 @@ goto 2521 59.10 79.70
 step
 only Skyborne Horde
 note Listen to Ayessa's briefing, then speak with her again.
+speak
 quest 92708
 goto 2521 59.10 79.70
 
@@ -1454,6 +1456,7 @@ goto 2521 66.20 76.50
 step
 only Skyborne
 note Talk to Talaanis and watch the scene to its end.
+speak
 quest 94568
 goto 2521 66.20 76.50
 
@@ -1870,6 +1873,7 @@ goto 2521 66.60 79.90
 step
 only Skyborne Alliance
 note Tell Talaanis Shadowsong what happened above the shrine.
+speak
 quest 94369
 goto 2521 66.20 76.50
 
@@ -1949,6 +1953,7 @@ goto 2521 59.10 79.70
 step
 only Skyborne Horde
 note Tell Talaanis Shadowsong what happened above the shrine.
+speak
 quest 93836
 goto 2521 66.20 76.50
 

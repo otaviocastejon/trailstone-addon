@@ -437,6 +437,7 @@ goto 2548 27.30 37.00
 step
 only Horde
 note Speak with the ogre miners in the cave and recruit five of them.
+speak
 quest 95432
 goto 2548 26.50 35.60
 

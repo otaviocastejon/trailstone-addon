@@ -450,6 +450,7 @@ goto 2652 35.20 46.60
 
 step
 note Listen to Mordent's story.
+speak
 quest 93016
 goto 2652 35.20 46.60
 

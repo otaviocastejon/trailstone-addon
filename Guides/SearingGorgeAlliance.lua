@@ -33,6 +33,7 @@ goto 1427 39.00 39.20
 step
 only Alliance
 note Listen to Velarok's story, then speak with him again.
+speak
 quest 3441
 goto 1427 39.00 39.20
 
@@ -271,6 +272,7 @@ goto 1427 29.40 26.40
 step
 only Alliance
 note Listen to Zamael's tale, then speak with him again.
+speak
 quest 3377
 goto 1427 29.40 26.40
 

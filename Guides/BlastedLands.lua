@@ -370,6 +370,7 @@ goto 1435 34.20 66.00
 
 step
 note Speak with the Fallen Hero again to hear A Tale of Sorrow.
+speak
 quest 2801
 goto 1435 34.20 66.00
 
@@ -472,6 +473,7 @@ goto 1447 60.80 66.40
 
 step
 note Listen to Loramus's story, then speak with him again.
+speak
 quest 3141
 goto 1447 60.80 66.40
 

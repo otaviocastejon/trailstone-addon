@@ -181,6 +181,7 @@ line `Standing`.
 | `opens 36` | Closed until that level |
 | `unless 123` | Left out when that quest was already taken |
 | `optional` | The quest may not be offered to everyone |
+| `speak` | The goal is met by talking, so the card shows a speech bubble |
 | `held` | The route does not ask for this quest. The step shows only to someone who took it anyway |
 | `group`, `deadly` | Needs a group, or cannot be done without dying |
 | `keep item count` | After `accept`: do not sell this item |

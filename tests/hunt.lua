@@ -65,6 +65,14 @@ local function pass(step, seconds)
 	return point.x
 end
 
+count(9, { { "Ann's Note: 0/1", 0, 1 }, { "Bob's Note: 0/1", 0, 1 } })
+local both = { "Ann's Note: 0/1", "Bob's Note: 0/1" }
+local function goals(x, names) return table.concat(ns:GoalsHere({ quest = 9, gotoPoint = { targets = names }, index = x }, both), " ") end
+check("a stop shows only its own goal", goals(1, { "Bob's Note" }) == "Bob's Note: 0/1", goals(1, { "Bob's Note" }))
+check("a name the game does not know hides nothing", goals(1, { "Cal" }) == table.concat(both, " "))
+check("no names, all goals", goals(1) == table.concat(both, " "))
+check("a talk looks like a talk", ns:DescribeStep({ quest = 9, action = "collect", speak = true, notes = { "Ask." }, tips = {} }).icon:find("Gossip", 1, true) ~= nil)
+
 check("the first place stays the step's own", herbs.gotoPoint.x == 50 and #herbs.spots == 3)
 check("a plain step has no list", single.spots == nil and ns:StepPoint(single) == single.gotoPoint)
 count(1, { { "Okra: 0/5", 0, 5 }, { "Snout: 0/5", 0, 5 } })

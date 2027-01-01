@@ -198,6 +198,9 @@ function Parser:Parse(text)
 				elseif cmd == "drop" then
 					-- The quest starts from this item, which a creature may drop.
 					current.drop = tonumber(rest:match("^(%d+)"))
+				elseif cmd == "speak" then
+					-- A goal that is met by talking to somebody, so the card shows a talk and not a hunt.
+					current.speak = true
 				elseif cmd == "held" then
 					-- The route does not send anyone for this quest. Whoever took it anyway gets the way.
 					current.held = true

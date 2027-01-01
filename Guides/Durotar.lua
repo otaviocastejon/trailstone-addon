@@ -481,6 +481,7 @@ step
 only Orc Troll
 note Get the antidote from Kor'ghan in Orgrimmar.
 held
+speak
 collect 812
 goto 1454 47.24 53.58
 

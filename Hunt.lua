@@ -43,6 +43,30 @@ local function hasWork(step, spot)
 	return false
 end
 
+-- The goals met at this stop. A quest done in several stops counts more than this one can give.
+function ns:GoalsHere(step, lines)
+	local places = step.spots or { step.gotoPoint }
+	local names = {}
+	for i = 1, #places do
+		if not places[i].targets then
+			return lines
+		end
+		for t = 1, #places[i].targets do
+			names[#names + 1] = ns:Say(places[i].targets[t]):lower()
+		end
+	end
+	local here = {}
+	for i = 1, lines and #names > 0 and #lines or 0 do
+		for n = 1, #names do
+			if lines[i]:lower():find(names[n], 1, true) then
+				here[#here + 1] = lines[i]
+				break
+			end
+		end
+	end
+	return #here > 0 and here or lines
+end
+
 -- One place of a quest that has several, each its own step: over when what is named there is done.
 -- "carry" is for things a quest does not count. They get used up, so having held them once is enough.
 function ns:IsPlaceDone(step, guide)
