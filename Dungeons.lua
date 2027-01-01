@@ -804,6 +804,17 @@ function Dungeons:Count(dungeon)
 	return left, held
 end
 
+-- Every quest this character can do for a dungeon is handed in.
+function Dungeons:AllDone(dungeon)
+	local quests = self:VisibleQuests(dungeon)
+	for i = 1, #quests do
+		if not questDone(quests[i].id) then
+			return false
+		end
+	end
+	return #quests > 0
+end
+
 -- Is there a quest to fetch before going in?
 function Dungeons:LeftOutside(dungeon)
 	local quests = self:VisibleQuests(dungeon)
@@ -1151,7 +1162,7 @@ function Dungeons:BuildJourneyText(dungeon)
 	local tip = dungeon.place and dungeon.place .. "." or ""
 	addStep(lines, {
 		only = only,
-		note = L["Meet your group at %s."]:format(dungeon.name),
+		note = (self:AllDone(dungeon) and L["You have done every quest in %s. This is the way to the entrance."] or L["Meet your group at %s."]):format(dungeon.name),
 		tip = #inside > 0 and tip .. " " .. L["Starts inside: %s."]:format(table.concat(inside, ", ")) or tip,
 		enter = dungeon.id,
 		confirm = true,

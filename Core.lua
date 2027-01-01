@@ -2,7 +2,7 @@
 
 local ADDON, ns = ...
 
-ns.VERSION = "0.86.0"
+ns.VERSION = "0.86.1"
 ns.SCHEMA = 8
 -- Where reports go. The game opens no browser, so the player copies it.
 ns.REPORTS = "github.com/otaviocastejon/trailstone-addon/issues"
@@ -662,7 +662,9 @@ end
 function ns:AdvanceJourney()
 	local _, trip = self:GetCurrentStep()
 	for i = 1, trip and #trip.steps or 0 do
-		if trip.steps[i].enter and self.Inside:IsIn(trip.steps[i].enter) then
+		-- Once only the hand-ins are left the door stays shut, also after the last of them.
+		local door = trip.steps[i].enter
+		if door and (self.Inside:IsIn(door) or self.Dungeons:IsFinished(door)) then
 			self:SetStepConfirmed(trip.steps[i], trip, true)
 		end
 	end

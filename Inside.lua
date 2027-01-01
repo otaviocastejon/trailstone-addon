@@ -107,7 +107,11 @@ function Inside:View()
 		view.icon = "Interface\\GossipFrame\\ActiveQuestIcon"
 		view.text = L["Every quest you brought is done. Hand them in outside."]
 	else
-		view.text = L["You carry no quest for this dungeon."]
+		local done = true
+		for d = 1, #dungeons do
+			done = done and ns.Dungeons:AllDone(dungeons[d])
+		end
+		view.text = done and L["You have done every quest in here."] or L["You carry no quest for this dungeon."]
 	end
 	for i = first, math.min(first + 2, #open) do
 		local have, need = ns.Quest:Count(open[i].id)

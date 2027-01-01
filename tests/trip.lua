@@ -94,6 +94,23 @@ need = nil
 for _, n in ipairs(ns:GetNeeds()) do if n.id == "starter" then need = n end end
 check("a crest in the bags is named outside too", need and need.text:find("Crest of Lordaeron", 1, true) ~= nil)
 
+Client:TurnIn(97288) carry()
+look()
+check("the last hand-in does not lead back to the door", not ns:OnJourney(), look().text)
+
+-- Everything done: it says so, and still shows the way in.
+for _, quest in ipairs(D:VisibleQuests(D:ById("lordaeron"))) do if not Client.done[quest.id] then Client:Accept(quest.id) Client:TurnIn(quest.id) end end
+look()
+D:StartJourney("lordaeron")
+view = look()
+check("all done is said", view.text == "You have done every quest in Ruins of Lordaeron. This is the way to the entrance.", view.text)
+check("with the way to the door", ns:OnJourney() and view.step.enter == "lordaeron" and ns:GetWaypoint().x == 63.4)
+instance = "Ruins of Lordaeron"
+check("and said inside", look().text == "You have done every quest in here.", look().text)
+instance = nil
+look()
+check("outside the route goes on", not ns:OnJourney())
+
 -- The lists hold together.
 local bad = {}
 for _, dungeon in ipairs(D.list) do
