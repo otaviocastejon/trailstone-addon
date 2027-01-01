@@ -842,6 +842,21 @@ function Trainers:FindNearest(kind, skill)
 	return self:FindOf(kind, skill, rank)
 end
 
+-- The profession a player typed, in English or in the language of the game.
+function Trainers:SkillNamed(text)
+	local want = text:lower()
+	if want == "gathering" then
+		return "gathering"
+	end
+	for i = 1, #LIST do
+		local skill = LIST[i].skill
+		if skill and (skill:lower() == want or L[skill]:lower() == want) then
+			return skill
+		end
+	end
+	return nil
+end
+
 function Trainers:FindOf(kind, skill, rank)
 	if kind == "class" then
 		return self:FindClass()
@@ -1011,6 +1026,10 @@ end
 
 function ns:UpdateDeathNav()
 	if Compat.IsGhost() and not self:OneLife() then
+		-- The errand of before waits until the player is alive.
+		if self.nav and self.nav.kind ~= "corpse" and self.nav.kind ~= "spirit" then
+			self.navBefore = self.nav
+		end
 		if self.nav and self.nav.kind == "spirit" and self.nav.manual then
 			return
 		end
@@ -1041,13 +1060,14 @@ function ns:UpdateDeathNav()
 		end
 		return
 	end
-	if self.nav and (self.nav.kind == "corpse" or (self.nav.kind == "spirit" and not self.nav.manual)) then
-		self.nav = nil
+	if self.nav and (self.nav.kind == "corpse" or (self.nav.kind == "spirit" and (not self.nav.manual or (self.nav.asGhost and not Compat.IsDead())))) then
+		self.nav = self.navBefore
+		self.navBefore = nil
 	end
 end
 
 function ns:ClearTrainerNav()
-	self.nav = nil
+	self.nav, self.navBefore = nil, nil
 	self:UpdateDeathNav()
 end
 
@@ -1180,6 +1200,7 @@ function ns:GuideToSpiritHealer()
 	self.nav = {
 		kind = "spirit",
 		manual = true,
+		asGhost = Compat.IsDead() or Compat.IsGhost(),
 		name = healer.name,
 		town = healer.town,
 		mapId = healer.mapId,
@@ -1303,6 +1324,27 @@ function ns:DescribeTrainerNav()
 		detail = costText and L["%s. Cost: %s"]:format(self.nav.town, costText) or self.nav.town,
 	}
 end
+
+-- An errand to a vendor or profession trainer is over once the player was there.
+local THERE = 40
+local VENDOR_ERRANDS = { repair = true, vendor = true, reagent = true, poison = true, ammo = true, food = true }
+
+local function visited(kinds)
+	local nav = ns.nav
+	local away = nav and kinds[nav.kind] and ns.Arrow:GetDistance({ mapId = nav.mapId, x = nav.x, y = nav.y })
+	if not away or away > THERE then
+		return
+	end
+	-- Still broken: the money was not enough, or another vendor was open.
+	if nav.kind == "repair" and (Compat.LowestDurabilityPct() or 100) < 35 then
+		return
+	end
+	ns:ClearTrainerNav()
+	ns:RequestRefresh()
+end
+
+ns.Events:On("MERCHANT_CLOSED", function() visited(VENDOR_ERRANDS) end)
+ns.Events:On("TRAINER_CLOSED", function() visited({ profession = true }) end)
 
 -- Another language: towns by the names on the map.
 function Trainers:Translate()

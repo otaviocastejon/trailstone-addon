@@ -2217,7 +2217,7 @@ function Viewer:Update()
 		end
 	end
 
-	if planIndex and planIndex <= 1 then
+	if planIndex and planIndex <= 1 and not ns:FindPreviousGuide(guide) then
 		self.frame.prev:Disable()
 	else
 		self.frame.prev:Enable()
@@ -2227,7 +2227,10 @@ function Viewer:Update()
 	else
 		self.frame.nextBtn:SetText(L["Skip"])
 	end
-	if planIndex and planIndex >= #plan then
+	-- While following, the last step can be skipped like any other.
+	local following = not ns.char.manualHold and ns.char.autoSync ~= false
+	local after = ns.guidesById[ns:GuideNextId(guide) or ""]
+	if planIndex and planIndex >= #plan and not following and not (after and ns:IsGuideVisible(after)) then
 		self.frame.nextBtn:Disable()
 	else
 		self.frame.nextBtn:Enable()

@@ -405,6 +405,8 @@ function Flights:Watch()
 	if Compat.OnTaxi() then
 		if not flight.start then
 			flight.start = now
+			-- Hidden for one flight only.
+			ns.Reminders:Again("landing")
 			ns:RequestRefresh()
 		end
 		ns.Card:SetTimeText(self:LandingText(), "landing")

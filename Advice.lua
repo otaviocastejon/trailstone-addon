@@ -211,6 +211,14 @@ function ns:GetNeeds()
 			add({ id = "spirit", text = text, action = "corpse", button = L["Return to your corpse"] })
 		else
 			add({ id = "errand", text = text, action = "stop", button = L["Back to route"] })
+			-- On an errand the player still walks and flies.
+			local danger, landing = self.Danger:Need(), self.Flights:LandingNeed()
+			if danger then
+				add(danger)
+			end
+			if landing then
+				add(landing)
+			end
 		end
 		return needs
 	end

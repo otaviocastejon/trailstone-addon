@@ -37,7 +37,13 @@ check("a new one is", #sent == 2 and sent[2][2] == "1 5 10")
 local function heard(name)
 	for _, text in ipairs(ns.Card:Describe().objectives) do if text:find(name, 1, true) then return text end end
 end
+local before = #sent
 Client:Fire("CHAT_MSG_ADDON", "Trailstone", "1 7 10", "PARTY", "Lyra-Realm")
+Client:Fire("QUEST_LOG_UPDATE")
+check("someone new hears the count", #sent == before + 1, #sent - before)
+Client:Fire("CHAT_MSG_ADDON", "Trailstone", "1 7 10", "PARTY", "Lyra-Realm")
+Client:Fire("QUEST_LOG_UPDATE")
+check("once", #sent == before + 1, #sent - before)
 check("the card shows a friend", heard("Lyra") == "7/10 Lyra", heard("Lyra"))
 Client:Fire("CHAT_MSG_ADDON", "Trailstone", "1 7 10", "WHISPER", "Stranger-Realm")
 Client:Fire("CHAT_MSG_ADDON", "Trailstone", "1 7 10|cffff0000", "PARTY", "Prank-Realm")

@@ -34,6 +34,7 @@ Client.level = 16
 Client:Fire("PLAYER_LEVEL_UP", 16)
 xp(250)
 Record:Tick(1800)
+clock = clock + 1800
 check("the new level counts on its own", levels()[16] and levels()[16].xp == 150 and not levels()[16].part, levels()[16] and levels()[16].xp)
 check("nothing is counted twice", levels()[15].xp == 700)
 -- The level first, then the experience.

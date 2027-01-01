@@ -31,6 +31,9 @@ end
 
 -- The level the numbers go to. The game can tell the experience of a new level before the level itself.
 local last
+-- The level just finished: the quest that gave it is told a moment later.
+local done
+local MOMENT = 2
 
 local function level()
 	return math.max(ns:PlayerLevel(), last and last.level or 0)
@@ -93,8 +96,15 @@ end
 
 function Record:Gain()
 	local have, need = Compat.LevelXP()
-	if not have or not ns.char then
+	if not ns.char then
 		return
+	end
+	if not have then
+		-- At the top the game counts no more. What the last level still needed was earned.
+		if not last or ns:PlayerLevel() < TOP_LEVEL or last.level >= TOP_LEVEL then
+			return
+		end
+		have, need = 0, 1
 	end
 	local entry, record = current()
 	local before = last
@@ -121,6 +131,7 @@ function Record:Gain()
 		end
 	end
 	if finished then
+		done = { level = finished, at = GetTime() }
 		-- The quest that gave the level may be told a moment later.
 		if C_Timer and C_Timer.After then
 			C_Timer.After(1, function() ns.Events.Try(tellLevel, finished) end)
@@ -131,7 +142,14 @@ end
 
 function Record:Quest(xp)
 	xp = Compat.Number(xp)
-	local entry = xp and xp > 0 and current()
+	local entry, record = nil, nil
+	if xp and xp > 0 then
+		entry, record = current()
+	end
+	if entry and done and GetTime() - done.at <= MOMENT then
+		entry = record.levels[done.level] or entry
+	end
+	done = nil
 	if entry then
 		entry.quests = (entry.quests or 0) + xp
 	end
@@ -336,7 +354,7 @@ function Record:Toggle()
 end
 
 function Record:Forget()
-	last = nil
+	last, done = nil, nil
 end
 
 local waited = 0
@@ -356,6 +374,14 @@ ns.Events:On("PLAYER_XP_UPDATE", function(_, unit)
 	if unit == nil or unit == "player" then
 		Record:Gain()
 	end
+end)
+ns.Events:On("PLAYER_LEVEL_UP", function()
+	-- Only the last level ends without news of its experience.
+	ns.Events.After(1, function()
+		if ns:PlayerLevel() >= TOP_LEVEL then
+			Record:Gain()
+		end
+	end)
 end)
 ns.Events:On("QUEST_TURNED_IN", function(_, _, xp) Record:Quest(xp) end)
 ns.Events:On("PLAYER_DEAD", function() Record:Death() end)

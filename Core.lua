@@ -2,7 +2,7 @@
 
 local ADDON, ns = ...
 
-ns.VERSION = "0.82.0"
+ns.VERSION = "0.83.0"
 ns.SCHEMA = 8
 -- Where reports go. The game opens no browser, so the player copies it.
 ns.REPORTS = "github.com/otaviocastejon/trailstone-addon/issues"
@@ -1294,6 +1294,7 @@ end
 function ns:SetHidden(hidden)
 	self.db.hidden = hidden and true or false
 	if self.db.hidden then
+		self.Combat.reopen = false
 		local windows = { self.Viewer.frame, self.Config.frame, self.SkillsWindow.frame, self.Reminders.frame, self.Crossroads.frame, self.Record.frame }
 		for i = 1, 6 do
 			if windows[i] then
@@ -1422,12 +1423,19 @@ function ns:HandleSlash(msg)
 	elseif cmd == "spirit" or cmd == "healer" then
 		self:GuideToSpiritHealer()
 	elseif cmd == "skills" then
-		if ns.SkillsWindow then
+		if ns.Skills:Count() == 0 then
+			self:Print(L["Nothing new to train right now."])
+		elseif ns.SkillsWindow then
 			ns.SkillsWindow:ShowNow()
 		end
 	elseif cmd == "profession" or cmd == "professions" then
 		if rest ~= "" then
-			self:GuideToProfessionTrainer(rest)
+			local skill = self.Trainers:SkillNamed(rest)
+			if skill then
+				self:GuideToProfessionTrainer(skill)
+			else
+				self:Print(L["No profession is called %s."]:format(rest))
+			end
 		elseif self.Viewer then
 			self.Viewer:Open("professions")
 		end
@@ -1645,6 +1653,8 @@ local function onPlayerLogin()
 				ns.char.arrived = "now"
 			end
 		end
+		-- What a trainer showed at a lower level is old news.
+		ns.Skills:ClearLive()
 		ns:SyncProgress("level")
 		ns:RequestRefresh()
 	end)

@@ -118,8 +118,8 @@ function Card:Describe()
 			view.icon = "Interface\\Icons\\INV_Misc_Map_01"
 			view.button, view.action = L["Back to route"], "follow"
 		end
-		-- The errand may be the very vendor that must not get everything.
-		view.need = ns.Keep:VendorNeed()
+		-- The errand may be the very vendor that must not get everything, and the way there can be dangerous.
+		view.need = ns:GetNeed(true)
 		return view
 	end
 	if Compat.IsDead() then
@@ -822,6 +822,11 @@ function Card:Update()
 		if self.tooltip then
 			self:ShowTooltip()
 		end
+	end
+	-- The same words can come to mean another place.
+	local need = view.need
+	if need then
+		frame.needGo.action, frame.needGo.target = need.action, need.target
 	end
 	frame.undo:SetShown(ns.undo ~= nil)
 	frame.title:SetWidth(WIDTH - (ns.undo and 156 or 112))

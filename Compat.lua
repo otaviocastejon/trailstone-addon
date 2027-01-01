@@ -1368,8 +1368,9 @@ function Compat.OpenTrainerServices()
 	end
 	if ExpandTrainerSkillLine then
 		for i = count, 1, -1 do
-			local ok, name, _, category = pcall(GetTrainerServiceInfo, i)
-			if ok and category == "header" then
+			-- Opening an open one again would only make the game announce the list anew.
+			local ok, _, _, category, expanded = pcall(GetTrainerServiceInfo, i)
+			if ok and category == "header" and not expanded then
 				pcall(ExpandTrainerSkillLine, i)
 			end
 		end

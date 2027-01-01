@@ -205,52 +205,60 @@ end
 -- Our own routes know best when they send the character here.
 local function routeComesHere(mapId)
 	local step = ns:GetLiveStep()
-	return step and step.gotoPoint and step.gotoPoint.mapId == mapId or false
+	local from, to = step and step.gotoPoint, step and step.destPoint
+	return (from and from.mapId == mapId) or (to and to.mapId == mapId) or false
 end
 
--- What is near right now and worth a word, the hardest first.
+-- Everything near right now that is worth a word.
 function Danger:Find()
+	local near = {}
 	if not ns.char or ns.db.showAdvice == false or Compat.OnTaxi() or Compat.IsDead() or Compat.InInstance() then
-		return nil
+		return near
 	end
 	local mapId = Compat.PlayerMap()
 	local places, lowest = PLACES[mapId], MAP_LEVEL[mapId]
 	if not places and not lowest then
-		return nil
+		return near
 	end
 	local level, once = ns:PlayerLevel(), ns:OneLife()
-	local best
 	if places then
 		local x, y = Compat.PlayerMapPos(mapId)
 		local below = once and BELOW_ONE_LIFE or BELOW
 		for i = 1, x and #places or 0 do
 			local place = places[i]
-			if place.level >= level - below and (not best or place.level > best.level) and isNear(place, mapId, x * 100, y * 100) and not stepSaysIt(place) then
-				best = place
+			if place.level >= level - below and isNear(place, mapId, x * 100, y * 100) and not stepSaysIt(place) then
+				near[#near + 1] = place
 			end
 		end
 	end
-	if not best and lowest and lowest >= level + (once and MAP_ABOVE_ONE_LIFE or MAP_ABOVE) and not routeComesHere(mapId) then
+	if #near == 0 and lowest and lowest >= level + (once and MAP_ABOVE_ONE_LIFE or MAP_ABOVE) and not routeComesHere(mapId) then
 		self.maps = self.maps or {}
-		best = self.maps[mapId] or { map = mapId, level = lowest }
-		self.maps[mapId] = best
+		self.maps[mapId] = self.maps[mapId] or { map = mapId, level = lowest }
+		near[1] = self.maps[mapId]
 	end
-	return best
+	return near
 end
 
--- Said for a moment at each visit. Staying near keeps it from coming back.
+-- Said for a moment at each visit, the hardest first. Staying near keeps it from coming back.
+-- One that waits behind a harder one gets its moment after it.
 function Danger:Look()
 	local now = GetTime()
-	local place = self:Find()
+	local near = self:Find()
 	local say
-	if place then
+	for i = 1, #near do
+		local place = near[i]
 		local heard = self.heard[place]
 		if not heard or now - heard.near > AGAIN then
-			heard = { since = now }
+			heard = {}
 			self.heard[place] = heard
 		end
 		heard.near = now
-		say = now - heard.since < SAY and place or nil
+		if (not heard.since or now - heard.since < SAY) and (not say or place.level > say.level) then
+			say = place
+		end
+	end
+	if say then
+		self.heard[say].since = self.heard[say].since or now
 	end
 	if say ~= self.now then
 		self.now = say

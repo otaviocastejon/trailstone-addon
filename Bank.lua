@@ -85,7 +85,7 @@ function Bank:Need()
 			return nil
 		end
 		return {
-			id = "bank", about = "open", card = true, urgent = true, icon = ICON,
+			id = "bank", about = "", card = true, urgent = true, icon = ICON,
 			text = out and L["Take out of the bank: %s."]:format(out) or L["Leave in the bank for later: %s."]:format(away),
 		}
 	end
@@ -109,6 +109,8 @@ ns.Events:On("BANKFRAME_OPENED", function()
 end)
 ns.Events:On("BANKFRAME_CLOSED", function()
 	Bank.open = false
+	-- Hidden for this visit only.
+	ns.Reminders:Again("bank")
 	ns:RequestRefresh()
 end)
 ns.Events:On("PLAYERBANKSLOTS_CHANGED", changed)

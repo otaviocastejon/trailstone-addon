@@ -61,6 +61,11 @@ function Party:Receive(prefix, text, channel, sender)
 	if not quest or not name or name == Compat.Call(UnitName, "player") then
 		return
 	end
+	-- Someone new to the line has not heard this count yet.
+	if not self.friends[name] then
+		self.sent = nil
+		self:Note()
+	end
 	self.friends[name] = { quest = tonumber(quest), have = tonumber(have), need = tonumber(need) }
 	ns:RequestRefresh()
 end
