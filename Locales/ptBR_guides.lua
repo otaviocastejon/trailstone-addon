@@ -5090,10 +5090,6 @@ Make the Kharanos inn your home with Innkeeper Belm.
 Faça da estalagem de {a131|Kharanos} a sua casa com Innkeeper Belm.
 Set your hearth here. Dun Morogh roads all come back to this inn.
 Defina o regresso aqui. Todas as estradas de {a1|Dun Morogh} voltam a esta estalagem.
-Accept Tools for Steelgrill from Tharek Blackstone.
-Aceite {q400|Tools for Steelgrill} com Tharek Blackstone.
-Deliver the tools to Beldin Steelgrill at Steelgrill's Depot.
-Entregue as ferramentas a Beldin Steelgrill em {a189|Steelgrill's Depot}.
 Accept Ammo for Rumbleshot from Loslor Rudge.
 Aceite {q5541|Ammo for Rumbleshot} com Loslor Rudge.
 Accept Stocking Jetsteam from Pilot Bellowfiz.
@@ -5114,34 +5110,10 @@ Return Ammo for Rumbleshot to Hegnar Rumbleshot on the road to Anvilmar.
 Entregue {q5541|Ammo for Rumbleshot} a Hegnar Rumbleshot na estrada para {a77|Anvilmar}.
 Return Stocking Jetsteam to Pilot Bellowfiz.
 Entregue {q317|Stocking Jetsteam} a Pilot Bellowfiz.
-Accept Evershine from Pilot Bellowfiz.
-Aceite {q318|Evershine} com Pilot Bellowfiz.
 Collect wendigo manes in the Grizzled Den west of the depot.
 Colete jubas de wendigo no {a136|The Grizzled Den}, a oeste do depósito.
 Return The Grizzled Den to Pilot Stonegear.
 Entregue {q313|The Grizzled Den} a Pilot Stonegear.
-Take Evershine to Rejold Barleybrew in Brewnall Village.
-Leve {q318|Evershine} a Rejold Barleybrew na {a137|Brewnall Village}.
-Accept A Favor for Evershine from Rejold Barleybrew.
-Aceite {q319|A Favor for Evershine} com Rejold Barleybrew.
-Hunt Ice Claw Bears, Elder Crag Boars, and Snow Leopards for Rejold.
-Cace ursos garra de gelo, javalis-dos-penhascos anciões e leopardos-das-neves para Rejold.
-Return A Favor for Evershine to Rejold Barleybrew.
-Entregue {q319|A Favor for Evershine} a Rejold Barleybrew.
-Take Rejold's shipment back to Pilot Bellowfiz.
-Leve a remessa de Rejold de volta a Pilot Bellowfiz.
-Deliver Return to Bellowfiz at Steelgrill's Depot.
-Entregue {q320|Return to Bellowfiz} em {a189|Steelgrill's Depot}.
-Speak with Marleth Barleybrew about the Thunder Ale rivalry.
-Fale com Marleth Barleybrew sobre a rivalidade com a Cerveja do Trovão.
-Leave Marleth's scalder at the unguarded Thunder Ale barrel in the Kharanos cellar.
-Deixe o escaldador de Marleth no barril de Cerveja do Trovão sem vigia, na adega de {a131|Kharanos}.
-Swap the kegs at the unguarded Thunder Ale barrel in the Thunderbrew cellar.
-Troque os barris no barril de Cerveja do Trovão sem vigia, na adega Thunderbrew.
-The deed is done. Take the walk back to Marleth from the same barrel.
-Está feito. No mesmo barril, aceite a missão que leva você de volta a Marleth.
-Return the Thunder Ale barrel to Marleth Barleybrew.
-Entregue o barril de Cerveja do Trovão a Marleth Barleybrew.
 Accept Beer Basted Boar Ribs from Ragnar Thunderbrew.
 Aceite {q384|Beer Basted Boar Ribs} com Ragnar Thunderbrew.
 Buy Rhapsody Malt from Innkeeper Belm inside the inn.
@@ -5150,12 +5122,6 @@ Hunt Crag Boars around Kharanos for ribs.
 Cace javalis-dos-penhascos ao redor de {a131|Kharanos} para conseguir costelas.
 Return Beer Basted Boar Ribs to Ragnar Thunderbrew.
 Entregue {q384|Beer Basted Boar Ribs} a Ragnar Thunderbrew.
-Accept Operation Recombobulation from Razzle Sprysprocket.
-Aceite {q412|Operation Recombobulation} com Razzle Sprysprocket.
-Collect restabilization cogs and gyromechanic gears from leper gnomes outside Gnomeregan.
-Colete rodas dentadas de reestabilização e engrenagens giromecânicas com os gnomos leprosos fora de {a133|Gnomeregan}.
-Return the gnome parts to Razzle Sprysprocket.
-Entregue as peças gnômicas a Razzle Sprysprocket.
 Accept Frostmane Hold from Senir Whitebeard.
 Aceite {q287|Frostmane Hold} com Senir Whitebeard.
 Explore Frostmane Hold southwest of Brewnall and kill Frostmane Headhunters.
@@ -5174,16 +5140,6 @@ Kill Vagash above Amberstill Ranch and take his fang.
 Mate Vagash acima do {a803|Amberstill Ranch} e pegue a presa dele.
 Return Vagash's fang to Rudra Amberstill.
 Entregue a presa de Vagash a Rudra Amberstill.
-Accept The Lost Pilot from Pilot Hammerfoot at the northern outpost.
-Aceite {q419|The Lost Pilot} com Pilot Hammerfoot no posto avançado do norte.
-Find Mori Hildelve's corpse in the hills.
-Encontre o cadáver de Mori Hildelve nas colinas.
-Take A Pilot's Revenge from Mori Hildelve's remains.
-Aceite {q417|A Pilot's Revenge} nos restos mortais de Mori Hildelve.
-Kill Mangeclaw and take his claw.
-Mate Mangeclaw e pegue a garra dele.
-Return A Pilot's Revenge to Pilot Hammerfoot.
-Entregue {q417|A Pilot's Revenge} a Pilot Hammerfoot.
 Accept Those Blasted Troggs from Foreman Stonebrow in Gol'Bolar Quarry.
 Aceite a missão dos malditos troggs com Foreman Stonebrow na {a134|Gol'Bolar Quarry}.
 Accept The Public Servant from Senator Mehr Stonehallow.
@@ -5204,10 +5160,6 @@ Return The Perfect Stout to Rejold Barleybrew.
 Entregue {q315|The Perfect Stout} a Rejold Barleybrew.
 Take Shimmer Stout from Rejold Barleybrew.
 Aceite {q413|Shimmer Stout} com Rejold Barleybrew.
-Take Rejold's New Brew from Pilot Bellowfiz.
-Aceite {q415|Rejold's New Brew} com Pilot Bellowfiz.
-Take Rejold's New Brew back to Rejold Barleybrew.
-Leve {q415|Rejold's New Brew} de volta a Rejold Barleybrew.
 Take the Shimmer Stout to Mountaineer Barleybrew at the South Gate tower.
 Leve {q413|Shimmer Stout} a Mountaineer Barleybrew na torre do Portão Sul.
 Take Stout to Kadrell from Mountaineer Barleybrew.
@@ -5228,6 +5180,58 @@ Dun Morogh is done for now.
 {a1|Dun Morogh} está concluído por enquanto.
 Loch Modan is the next Dwarf and Gnome map. Carry Kadrell's stout through the South Gate tunnel.
 {a38|Loch Modan} é o próximo mapa dos anões e gnomos. Leve a cerveja de Kadrell pelo túnel do Portão Sul.
+Take Secure the Mountain from Senir Whitebeard.
+Aceite {q98322|Secure the Mountain} com Senir Whitebeard.
+Take Flintfire's Shipment from Tognus Flintfire.
+Aceite {q98321|Flintfire's Shipment} com Tognus Flintfire.
+Find Mountaineer Gretchen west of Kharanos.
+Encontre Mountaineer Gretchen a oeste de {a131|Kharanos}.
+Take the next Secure the Mountain from Gretchen.
+Aceite a próxima {q98319|Secure the Mountain} com Gretchen.
+Find Mountaineer Cornelius in the Grizzled Den.
+Encontre Mountaineer Cornelius no {a136|The Grizzled Den}.
+Pick up 8 Flintfire Shipments in the Grizzled Den.
+Pegue 8 remessas de Flintfire no {a136|The Grizzled Den}.
+Tell Gretchen about Cornelius.
+Conte a Gretchen sobre Cornelius.
+Take Gretchen's report.
+Pegue o relatório de Gretchen.
+Bring Gretchen's report to Senir.
+Leve o relatório de Gretchen a Senir.
+Return the shipments to Tognus Flintfire.
+Devolva as remessas a Tognus Flintfire.
+Take A Visitor to Dun Morogh from Beldin Steelgrill.
+Aceite {q96408|A Visitor to Dun Morogh} com Beldin Steelgrill.
+Take Never Saddle on Quality from Rudra Amberstill.
+Aceite {q95212|Never Saddle on Quality} com Rudra Amberstill.
+Find Earthseer Farsen on the hill above Gol'Bolar Quarry.
+Encontre Earthseer Farsen na colina acima da {a134|Gol'Bolar Quarry}.
+Take Farsen's Watch from Earthseer Farsen.
+Aceite {q96392|Farsen's Watch} com Earthseer Farsen.
+Ask Farsen for his far sight and watch until it ends.
+Peça a visão distante a Farsen e observe até o fim.
+Speak with Farsen again.
+Fale com Farsen outra vez.
+Take Nip 'Em in the Bud from Farsen.
+Aceite {q96390|Nip 'Em in the Bud} com Farsen.
+Use the Empty Powder Keg in your bags to start Stolen Blasting Powder.
+Use o barril de pólvora vazio da sua bolsa para iniciar {q95213|Stolen Blasting Powder}.
+Show the empty keg to Quarrymaster Thesten.
+Mostre o barril vazio a Quarrymaster Thesten.
+Take the next Stolen Blasting Powder from Thesten.
+Aceite a próxima {q95214|Stolen Blasting Powder} com Thesten.
+Kill troggs east of the quarry for 16 Stolen Blasting Powder.
+Mate troggs a leste da pedreira para obter 16 pólvoras roubadas.
+Kill Elder Snow Leopards for 6 pristine pelts.
+Mate leopardos-da-neve anciãos para obter 6 peles perfeitas.
+Kill 10 Dark Iron Spies.
+Mate 10 Dark Iron Spies.
+Return the blasting powder to Thesten.
+Devolva a pólvora a Thesten.
+Tell Farsen the spies are dead.
+Conte a Farsen que os espiões morreram.
+Bring the pelts to Rudra Amberstill.
+Leve as peles a Rudra Amberstill.
 ]])
 
 ns:RegisterWords("durotar-orc", [[
@@ -5239,30 +5243,20 @@ Accept Minshina's Skull from Master Gadrin.
 Aceite {q808|Minshina's Skull} com Master Gadrin.
 Accept Zalazane from Master Gadrin.
 Aceite {q826|Zalazane} com Master Gadrin.
-Accept Practical Prey from Vel'rin Fang.
-Aceite {q817|Practical Prey} com Vel'rin Fang.
-Accept Legging It from Vel'rin Fang.
-Aceite {q96821|Legging It} com Vel'rin Fang.
 Accept A Solvent Spirit from Master Vornal.
 Aceite {q818|A Solvent Spirit} com Master Vornal.
 Accept Thwarting Kolkar Aggression from Lar Prowltusk west of Sen'jin.
 Aceite {q786|Thwarting Kolkar Aggression} com Lar Prowltusk, a oeste de {a367|Sen'jin Village}.
-Cross to the Echo Isles and gather tiger furs, makrura eyes, and crawler mucus.
-Atravesse para as {a368|Echo Isles} e junte peles de tigre, olhos de makrura e muco de rastejador.
 Collect Intact Makrura Eyes and Crawler Mucus along the coast.
 Colete olhos intactos de makrura e muco de rastejador ao longo da costa.
 Take Minshina's Skull from the circle on the largest Echo Isle.
 Pegue {q808|Minshina's Skull} no círculo da maior das ilhas.
 Kill Hexed Trolls, Voodoo Trolls, and Zalazane on the Echo Isles.
 Mate trolls enfeitiçados, trolls vodu e Zalazane nas {a368|Echo Isles}.
-Hunt Ridgeshade creepers and lurkers near Sen'jin.
-Cace rastejadores e espreitadores Ridgeshade perto de {a367|Sen'jin Village}.
 Enter Kolkar Crag and destroy the three attack plans.
 Entre no {a366|Kolkar Crag} e destrua os três planos de ataque.
 Check every plan objective before leaving the crag.
 Confira todos os objetivos dos planos antes de sair do penedo.
-Return the tiger furs to Vel'rin Fang.
-Entregue as peles de tigre a Vel'rin Fang.
 Return the solvent reagents to Master Vornal.
 Entregue os reagentes do solvente a Master Vornal.
 Return Minshina's Skull to Master Gadrin.
@@ -5275,16 +5269,10 @@ Deliver Ukor's Burden to Innkeeper Grosk in Razor Hill.
 Entregue o fardo de Ukor a Innkeeper Grosk em {a362|Razor Hill}.
 Report to Orgnil Soulscar in Razor Hill.
 Entregue {q823|Report to Orgnil} a Orgnil Soulscar em {a362|Razor Hill}.
-Report the Ridgeshade hunt to Gar'Thok.
-Informe Gar'Thok sobre a caçada aos Ridgeshade.
 Accept Vanquish the Betrayers from Gar'Thok.
 Aceite {q784|Vanquish the Betrayers} com Gar'Thok.
 Accept Carry Your Weight from Furl Scornbrow in the watchtower.
 Aceite {q791|Carry Your Weight} com Furl Scornbrow na torre de vigia.
-Accept Break a Few Eggs from Cook Torka.
-Aceite {q815|Break a Few Eggs} com Cook Torka.
-Accept This Fruit Could Bite Back from Cook Torka.
-Aceite {q96825|This Fruit Could Bite Back} com Cook Torka.
 Accept Dark Storms from Orgnil Soulscar.
 Aceite {q806|Dark Storms} com Orgnil Soulscar.
 Accept Encroachment from Gar'Thok.
@@ -5295,22 +5283,8 @@ Gather Canvas Scraps from the keep and nearby camps.
 Junte retalhos de lona na bastilha e nos acampamentos próximos.
 Accept From The Wreckage from Gar'Thok after the keep assault.
 Aceite a missão dos destroços com Gar'Thok depois do ataque à bastilha.
-Accept the wreckage recovery.
-Aceite a recuperação dos destroços.
-Swim through the wreckage east of Tiragarde and recover Gnomish Tools.
-Nade entre os destroços a leste de Tiragarde e recupere ferramentas gnômicas.
-Return the tools and canvas scraps in Razor Hill.
-Entregue as ferramentas e os retalhos de lona em {a362|Razor Hill}.
 Turn Carry Your Weight in to Furl Scornbrow.
 Entregue {q791|Carry Your Weight} a Furl Scornbrow.
-Collect Taillasher Eggs on the Echo Isles if you still need them.
-Colete ovos de açoitacauda nas {a368|Echo Isles} se ainda precisar deles.
-Gather Prickly Pear Fruit around Durotar.
-Junte figos-da-índia por {a14|Durotar}.
-Return Cook Torka's eggs and fruit.
-Entregue os ovos e as frutas de Cook Torka.
-Hand the prickly pears to Cook Torka.
-Entregue os figos-da-índia a Cook Torka.
 Hunt Razormane quilboar west of Razor Hill.
 Cace javatuscos Crinavalha a oeste de {a362|Razor Hill}.
 Return Encroachment to Gar'Thok.
@@ -5357,6 +5331,44 @@ Durotar is done for now.
 {a14|Durotar}: tudo concluído por enquanto.
 Silverpine Forest is next. Take the zeppelin from the tower outside Orgrimmar to Undercity, then the road southwest to the Sepulcher. Keep Conscript of the Horde: it is handed in on the way to the Barrens later.
 A {a130|Silverpine Forest} vem a seguir. Pegue o zepelim na torre fora de {a1637|Orgrimmar} até {a1497|Undercity}, depois a estrada para o sudoeste até {a228|The Sepulcher}. Guarde {q840|Conscript of the Horde}: ela é entregue mais tarde, no caminho para os {a17|The Barrens}.
+Take Forgotten Loa Idols from Master Vornal.
+Aceite {q97225|Forgotten Loa Idols} com Master Vornal.
+Take Bloodtalon Matriarch from Xar'Ti.
+Aceite {q97223|Bloodtalon Matriarch} com Xar'Ti.
+Pick up 8 Forgotten Loa Idols on the Echo Isles.
+Pegue 8 ídolos esquecidos dos loas nas {a368|Echo Isles}.
+Kill the Bloodtalon Matriarch on the northern isle and take her eggs.
+Mate a Bloodtalon Matriarch na ilha do norte e pegue os ovos.
+Take Lost in the Shadows from Pal'juh in Kolkar Crag.
+Aceite {q99123|Lost in the Shadows} com Pal'juh no {a366|Kolkar Crag}.
+The walk starts at once. Rest first.
+Pal'juh começa a andar na hora. Descanse antes.
+Lead Pal'juh out of Kolkar Crag.
+Leve Pal'juh para fora do {a366|Kolkar Crag}.
+Stay close to Pal'juh.
+Fique perto de Pal'juh.
+Tell Master Vornal that Pal'juh is safe.
+Conte a Master Vornal que Pal'juh está a salvo.
+Bring the eggs to Xar'Ti.
+Leve os ovos a Xar'Ti.
+Hand the idols to Master Gadrin.
+Entregue os ídolos a Master Gadrin.
+Take For Honor from Turroc in Razor Hill.
+Aceite {q96822|For Honor} com Turroc em {a362|Razor Hill}.
+Pick up the Raider's Bow, Battleaxe, and Shield outside Tiragarde Keep.
+Pegue o arco, o machado e o escudo de saqueador fora da {a372|Tiragarde Keep}.
+Return the raider's weapons to Turroc.
+Entregue as armas do saqueador a Turroc.
+Use the Dull Storm Orb in your bags to start A Simmering Storm.
+Use o Dull Storm Orb da sua bolsa para iniciar {q97281|A Simmering Storm}.
+Show the storm orb to Rezlak.
+Mostre o orbe a Rezlak.
+Take Stormy Potential from Rezlak.
+Aceite {q97282|Stormy Potential} com Rezlak.
+Kill Thunder Lizards and Lightning Hides for 5 charged organs.
+Mate lagartos-trovão e Lightning Hides para obter 5 órgãos carregados.
+Bring the charged organs to Rezlak.
+Leve os órgãos carregados a Rezlak.
 ]])
 
 ns:RegisterWords("duskwood-alliance", [[
@@ -6068,18 +6080,6 @@ Deliver the pie to Billy Maclure.
 Entregue a torta a Billy Maclure.
 Take Goldtooth from Billy Maclure.
 Aceite {q87|Goldtooth} com Billy Maclure.
-Speak with Maybell Maclure at the Maclure farm.
-Fale com Maybell Maclure na fazenda dos Maclure.
-Carry Maybell's message to Tommy Joe Stonefield.
-Leve a mensagem de Maybell a Tommy Joe Stonefield.
-Take Tommy's letter from Tommy Joe Stonefield.
-Pegue a carta de Tommy com Tommy Joe Stonefield.
-Ask Gramma Stonefield for help.
-Peça ajuda a Gramma Stonefield.
-Take Note to William from Gramma Stonefield.
-Aceite {q107|Note to William} com Gramma Stonefield.
-Take Princess Must Die from Ma Stonefield.
-Aceite com Ma Stonefield a missão de matar Princess.
 Collect Kobold Candles in Fargodeep Mine south of Goldshire.
 Colete velas para {q60|Kobold Candles} na {a57|Fargodeep Mine}, ao sul de {a87|Goldshire}.
 Fargodeep Mine
@@ -6094,14 +6094,8 @@ Nimsy in Fargodeep holds the stolen library books.
 Nimsy, em {a57|Fargodeep Mine}, está com os livros roubados da biblioteca.
 Return Bernice's necklace to Bernice Stonefield.
 Entregue o colar de Bernice a Bernice Stonefield.
-Give Gramma's note to William Pestle.
-Entregue o bilhete de Gramma a William Pestle.
-Take Collecting Kelp from William Pestle.
-Aceite {q112|Collecting Kelp} com William Pestle.
 Return Kobold Candles to William Pestle.
 Entregue {q60|Kobold Candles} a William Pestle.
-Take Shipment to Stormwind from William Pestle.
-Aceite {q61|Shipment to Stormwind} com William Pestle.
 Return Gold Dust to Remy Two Times.
 Entregue o pó de ouro a Remy Two Times.
 Take A Fishy Peril from Remy Two Times.
@@ -6118,28 +6112,14 @@ Return recovered library books to Marshal Dughan.
 Entregue os livros recuperados da biblioteca a Marshal Dughan.
 Take Rare Books from Marshal Dughan.
 Aceite {q91777|Rare Books} com Marshal Dughan.
-Collect Crystal Kelp from murlocs at Crystal Lake.
-Colete algas de cristal dos murlocs no {a18|Crystal Lake}.
 Scout Jasperlode Mine north of the Tower of Azora road.
 Explore a {a54|Jasperlode Mine}, ao norte da estrada da {a91|Tower of Azora}.
 Geosculptor Yip and Mother Fang in Jasperlode drop the two rare library books. Skip if those books are not needed.
 Geosculptor Yip e Mother Fang, em Jasperlode, deixam cair os dois livros raros da biblioteca. Pule se não precisar deles.
-Return the kelp to William Pestle.
-Entregue as algas a William Pestle.
-Take The Escape from William Pestle.
-Aceite {q114|The Escape} com William Pestle.
-Take the invisibility liquor to Maybell Maclure.
-Leve o licor de invisibilidade a Maybell Maclure.
-Hunt Princess at the Brackwell Pumpkin Patch.
-Cace Princess na {a62|Brackwell Pumpkin Patch}.
-Return Princess's collar to Ma Stonefield.
-Entregue a coleira de Princess a Ma Stonefield.
 Report Jasperlode to Marshal Dughan.
 Informe Marshal Dughan sobre Jasperlode.
 Take Westbrook Garrison Needs Help! from Marshal Dughan.
 Aceite {q239|Westbrook Garrison Needs Help!} com Marshal Dughan.
-Carry William's shipment to Morgan Pestle in Stormwind's Trade District.
-Leve a remessa de William a Morgan Pestle no Trade District de {a1519|Stormwind City}.
 Speak with Guard Thomas at the eastern bridge.
 Fale com Guard Thomas na ponte do leste.
 Take Find the Lost Guards from Guard Thomas.
@@ -6162,32 +6142,14 @@ Return Protect the Frontier to Guard Thomas.
 Entregue {q52|Protect the Frontier} a Guard Thomas.
 Take Deliver Thomas' Report from Guard Thomas.
 Aceite {q39|Deliver Thomas' Report} com Guard Thomas.
-Take Red Linen Goods from Sara Timberlain.
-Aceite {q83|Red Linen Goods} com Sara Timberlain.
 Take A Bundle of Trouble from Supervisor Raelen.
 Aceite {q5545|A Bundle of Trouble} com Supervisor Raelen.
 Recover bundles of wood north of Eastvale.
 Recupere feixes de madeira ao norte de {a88|Eastvale Logging Camp}.
-Collect red linen bandanas from Elwynn's Defias camps.
-Colete bandanas vermelhas de linho nos acampamentos Défias da {a12|Elwynn Forest}.
 Return the wood to Supervisor Raelen.
 Entregue a madeira a Supervisor Raelen.
-Return Red Linen Goods to Sara Timberlain.
-Entregue {q83|Red Linen Goods} a Sara Timberlain.
 Deliver Thomas' report to Marshal Dughan.
 Entregue o relatório de Thomas a Marshal Dughan.
-Take Cloth and Leather Armor from Marshal Dughan.
-Aceite {q59|Cloth and Leather Armor} com Marshal Dughan.
-Give the Stormwind Armor Marker to Sara Timberlain.
-Entregue o vale de armadura de {a1519|Stormwind City} a Sara Timberlain.
-Take Bounty on Murlocs from Guard Thomas.
-Aceite {q46|Bounty on Murlocs} com Guard Thomas.
-Collect torn murloc fins along the eastern shore.
-Colete barbatanas rasgadas de murloc ao longo da margem leste.
-Return the murloc bounty to Guard Thomas.
-Entregue a Guard Thomas o que a recompensa pelos murlocs pede.
-Return the rare books to Brother Paxton in Northshire.
-Entregue os livros raros a Brother Paxton em {a9|Northshire Valley}.
 Report to Deputy Rainer at Westbrook Garrison.
 Apresente-se a Deputy Rainer na {a120|Westbrook Garrison}.
 Take Riverpaw Gnoll Bounty from Deputy Rainer.
@@ -6196,16 +6158,6 @@ Read the wanted poster for Hogger.
 Leia o cartaz de procurado de Hogger.
 Hunt Riverpaw gnolls west of Goldshire.
 Cace gnolls Pata Molhada a oeste de {a87|Goldshire}.
-Use the Gold Pickup Schedule in your bags to start The Collector.
-Use o item {i1307|Gold Pickup Schedule} das suas bolsas para começar {q123|The Collector}.
-Take The Collector's schedule to Marshal Dughan.
-Leve o cronograma do coletor a Marshal Dughan.
-Take Manhunt from Marshal Dughan.
-Aceite {q147|Manhunt} com Marshal Dughan.
-Hunt Morgan the Collector at the Brackwell Pumpkin Patch.
-Cace Morgan the Collector na {a62|Brackwell Pumpkin Patch}.
-Return Morgan's ring to Marshal Dughan.
-Entregue o anel de Morgan a Marshal Dughan.
 Find Hogger in the southwestern woods. Bring help if you can.
 Encontre Hogger na mata a sudoeste. Leve ajuda se puder.
 Hogger hits hard. A second player makes this much safer.
@@ -6220,6 +6172,62 @@ Elwynn is done for now.
 {a12|Elwynn Forest}: concluída por enquanto.
 Westfall is the next Alliance map. Follow the west road to Sentinel Hill.
 {a40|Westfall} é o próximo mapa da Aliança. Siga a estrada do oeste até o {a108|Sentinel Hill}.
+Take A Net Disaster from Jason Mathers at Crystal Lake.
+Aceite {q99127|A Net Disaster} com Jason Mathers no {a18|Crystal Lake}.
+Take Bottles and Baubles from Lee Brown.
+Aceite {q99143|Bottles and Baubles} com Lee Brown.
+Check the fishing traps in the lake.
+Confira as armadilhas de pesca no lago.
+Show Jason the half-eaten fish.
+Mostre a Jason os peixes meio comidos.
+Take Slimy Menace from Jason Mathers.
+Aceite {q99128|Slimy Menace} com Jason Mathers.
+Pick up 6 pieces of shiny junk in the murloc camp.
+Pegue 6 tralhas brilhantes no acampamento dos murlocs.
+Kill 7 Murlocs and 4 Murloc Streamrunners along the lake.
+Mate 7 Murlocs e 4 Murloc Streamrunners à beira do lago.
+Bring the shiny junk to Lee Brown.
+Leve as tralhas brilhantes a Lee Brown.
+Tell Jason the murlocs are beaten.
+Conte a Jason que os murlocs foram vencidos.
+Take A Man About a Murloc from Jason Mathers.
+Aceite {q99129|A Man About a Murloc} com Jason Mathers.
+Ask Remy "Two Times" about the murlocs.
+Pergunte a Remy "Two Times" sobre os murlocs.
+Take An Enticing Offer from Remy.
+Aceite {q99130|An Enticing Offer} com Remy.
+Pick duskweed petals, and kill boars and young bears for their blood.
+Colha pétalas de duskweed e mate javalis e ursos jovens para obter o sangue.
+Bring the bait to Remy.
+Leve a isca a Remy.
+Take Baited for Success from Remy.
+Aceite {q99131|Baited for Success} com Remy.
+Bring the murloc bait to Jason Mathers.
+Leve a isca para murlocs a Jason Mathers.
+Take Delicate Instruments from Hamish Bergwort in the Tower of Azora.
+Aceite {q91723|Delicate Instruments} com Hamish Bergwort na {a91|Tower of Azora}.
+Take Stolen Enchanting Supplies from Blixie Fitzwink near the tower.
+Aceite {q91725|Stolen Enchanting Supplies} com Blixie Fitzwink perto da torre.
+Kill 8 Kobold Geomancers in Jasperlode Mine.
+Mate 8 Kobold Geomancers na {a54|Jasperlode Mine}.
+Take back 5 enchanting supplies from the gnoll camps by Stone Cairn Lake.
+Recupere 5 suprimentos de encantamento nos acampamentos de gnolls perto do {a86|Stone Cairn Lake}.
+Tell Hamish the geomancers are dead.
+Conte a Hamish que os geomantes morreram.
+Take the second Delicate Instruments from Hamish.
+Aceite a segunda {q91724|Delicate Instruments} com Hamish.
+Return the supplies to Blixie Fitzwink.
+Devolva os suprimentos a Blixie Fitzwink.
+Kill 8 Defias Rogue Wizards at Stone Cairn Lake.
+Mate 8 Defias Rogue Wizards no {a86|Stone Cairn Lake}.
+Take Downstream from Ormin Pelford in Eastvale.
+Aceite {q91733|Downstream} com Ormin Pelford em {a88|Eastvale Logging Camp}.
+Pick up the axe, the saw, and the toolbox along the stream south of the camp.
+Pegue o machado, a serra e a caixa de ferramentas ao longo do riacho, ao sul do acampamento.
+Return the tools to Ormin Pelford.
+Devolva as ferramentas a Ormin Pelford.
+Tell Hamish the wizards are dead.
+Conte a Hamish que os magos morreram.
 ]])
 
 ns:RegisterWords("felwood-alliance", [[
@@ -8949,16 +8957,12 @@ Accept Poison Water from Mull Thunderhorn.
 Aceite {q748|Poison Water} com Mull Thunderhorn.
 Accept Sharing the Land from Baine Bloodhoof.
 Aceite {q745|Sharing the Land} com Baine Bloodhoof.
-Accept Swoop Hunting from Harken Windtotem.
-Aceite {q761|Swoop Hunting} com Harken Windtotem.
 Accept Mazzranache from Maur Raincaller if he offers the bite remedy.
 Aceite {q766|Mazzranache} com Maur Raincaller se ele oferecer o remédio para mordidas.
 Collect Well Stones near the village wells and Ambercorn under the trees.
 Colete pedras de poço perto dos poços da aldeia e milho-âmbar embaixo das árvores.
 Hunt Palemane gnolls around Palemane Rock.
 Cace gnolls Jubalba ao redor do {a818|Palemane Rock}.
-Hunt Wiry Swoops and loot trophy quills.
-Cace rapineiros magros e saqueie penas de troféu.
 Collect prairie wolf paws and plainstrider talons for Mull's first totem.
 Colete patas de lobo da pradaria e garras de pinote para o primeiro totem de Mull.
 Collect the heart, femur, scale, and gizzard Maur needs for the Mazzranache remedy.
@@ -8967,8 +8971,6 @@ Return the vision reagents to Zarlman Two-Moons.
 Entregue os reagentes da visão a Zarlman Two-Moons.
 Return Sharing the Land to Baine Bloodhoof.
 Entregue {q745|Sharing the Land} a Baine Bloodhoof.
-Return Swoop Hunting to Harken Windtotem.
-Entregue {q761|Swoop Hunting} a Harken Windtotem.
 Return Poison Water to Mull Thunderhorn.
 Entregue {q748|Poison Water} a Mull Thunderhorn.
 Return the remedy parts to Maur Raincaller.
@@ -8987,8 +8989,6 @@ Take Rite of Wisdom from Seer Wiserunner.
 Aceite {q773|Rite of Wisdom} com Seer Wiserunner.
 Accept Dangers of the Windfury from Ruul Eagletalon.
 Aceite {q743|Dangers of the Windfury} com Ruul Eagletalon.
-Accept Dwarven Digging from Baine Bloodhoof.
-Aceite {q746|Dwarven Digging} com Baine Bloodhoof.
 Collect stalker claws and flatland cougar claws for Mull's totem.
 Colete garras de espreitador e garras de puma das planícies para o totem de Mull.
 Return Thunderhorn Totem to Mull Thunderhorn.
@@ -8999,28 +8999,10 @@ Cleanse the Thunderhorn well with the new totem.
 Purifique o poço Thunderhorn com o novo totem.
 Return Thunderhorn Cleansing to Mull Thunderhorn.
 Entregue {q758|Thunderhorn Cleansing} a Mull Thunderhorn.
-Take Wildmane Totem from Mull Thunderhorn.
-Aceite {q759|Wildmane Totem} com Mull Thunderhorn.
-Collect prairie wolf alpha teeth north toward Thunder Bluff.
-Colete dentes de lobo alfa da pradaria ao norte, na direção do {a1638|Thunder Bluff}.
-Return the alpha teeth to Mull Thunderhorn.
-Entregue os dentes de alfa a Mull Thunderhorn.
-Take Wildmane Cleansing from Mull Thunderhorn.
-Aceite {q760|Wildmane Cleansing} com Mull Thunderhorn.
-Cleanse the Wildmane well north of Thunder Bluff.
-Purifique o poço Wildmane ao norte do {a1638|Thunder Bluff}.
-Return Wildmane Cleansing to Mull Thunderhorn.
-Entregue {q760|Wildmane Cleansing} a Mull Thunderhorn.
 Hunt Windfury harpies on Windfury Ridge.
 Cace harpias Ventofúria na {a819|Windfury Ridge}.
 Return Dangers of the Windfury to Ruul Eagletalon.
 Entregue {q743|Dangers of the Windfury} a Ruul Eagletalon.
-Collect prospector's picks at the Bael'dun dig.
-Colete picaretas de prospector na escavação de Bael'dun.
-Smash the picks at the Bael'dun camp forge.
-Quebre as picaretas na forja do acampamento de Bael'dun.
-Return Dwarven Digging to Baine Bloodhoof.
-Entregue {q746|Dwarven Digging} a Baine Bloodhoof.
 Speak with Morin Cloudstalker on the road east of Bloodhoof.
 Fale com Morin Cloudstalker na estrada a leste de Casco Sangrento.
 Search the sealed supply crate at the ravaged caravan.
@@ -9075,6 +9057,56 @@ Mulgore is done for now.
 {a215|Mulgore} está concluído por enquanto.
 The Barrens are next. Take the east road out of Mulgore to Camp Taurajo, then the road north to the Crossroads. Thork receives the Tauren referral there.
 Os {a17|The Barrens} vêm a seguir. Pegue a estrada para o leste, saindo de {a215|Mulgore}, até {a378|Camp Taurajo}, depois a estrada para o norte até {a380|The Crossroads}. Lá, Thork recebe o encaminhamento dos taurens.
+Take Sparring Match from Krang Stonehoof.
+Aceite {q99108|Sparring Match} com Krang Stonehoof.
+Win 3 duels against the Novice Warriors beside Krang.
+Vença 3 duelos contra os Novice Warriors ao lado de Krang.
+Tell Krang you won.
+Conte a Krang que você venceu.
+Take Kyle's Gone Missing! from Ahab Wheathoof.
+Aceite {q99411|Kyle's Gone Missing!} com Ahab Wheathoof.
+Take The Longwalkers from Perith Stormhoof in Palemane Rock.
+Aceite {q98430|The Longwalkers} com Perith Stormhoof no {a818|Palemane Rock}.
+The walk starts at once. Clear the cave and rest first.
+Perith começa a andar na hora. Limpe a caverna em volta e descanse antes.
+Lead Perith out of Palemane Rock.
+Leve Perith para fora do {a818|Palemane Rock}.
+Stay close to Perith.
+Fique perto de Perith.
+Get Tender Strider Meat from plainstriders, then use it beside Kyle, who runs around the village.
+Pegue carne macia de moas e use ao lado de Kyle, que corre em volta da vila.
+Tell Ahab that Kyle is fed.
+Conte a Ahab que Kyle comeu.
+Take Longwalker Malah from Brave Wildrunner.
+Aceite {q99079|Longwalker Malah} com Brave Wildrunner.
+Find Malah Longwind east of the village.
+Encontre Malah Longwind a leste da vila.
+Take Grim Tidings from Malah Longwind.
+Aceite {q99081|Grim Tidings} com Malah Longwind.
+Bring Malah's report to Brave Wildrunner.
+Leve o relatório de Malah a Brave Wildrunner.
+Take Our Ancient Enemy from Brave Wildrunner.
+Aceite {q99101|Our Ancient Enemy} com Brave Wildrunner.
+Take the report to Baine Bloodhoof.
+Leve o relatório a Baine Bloodhoof.
+Take Drive Them Out from Baine Bloodhoof.
+Aceite {q99080|Drive Them Out} com Baine Bloodhoof.
+Kill the Galak centaurs near the east edge, and Herak the Pillager.
+Mate os centauros Galak perto da borda leste e Herak the Pillager.
+Use the Mulgore Expansion Plans in your bags to start Fizsprocket's Notes.
+Use os planos de expansão da sua bolsa para iniciar {q98424|Fizsprocket's Notes}.
+Pick up the other three pages inside the mine.
+Pegue as outras três páginas dentro da mina.
+Hand all of Fizsprocket's pages to Morin Cloudstalker.
+Entregue todas as páginas de Fizsprocket a Morin Cloudstalker.
+Bring Herak's head to Baine Bloodhoof.
+Leve a cabeça de Herak a Baine Bloodhoof.
+Take The High Chieftain from Baine Bloodhoof.
+Aceite {q99082|The High Chieftain} com Baine Bloodhoof.
+Bring Baine's news to Cairne Bloodhoof.
+Leve as notícias de Baine a Cairne Bloodhoof.
+Tell Cairne that Perith is safe.
+Conte a Cairne que Perith está a salvo.
 ]])
 
 ns:RegisterWords("northshire-human", [[
@@ -14162,26 +14194,12 @@ Return the Jade Phial to Corithras Moonrage.
 Entregue o frasco de jade a Corithras Moonrage.
 Accept Denalan's Earth from Syral Bladeleaf.
 Aceite {q997|Denalan's Earth} com Syral Bladeleaf.
-Accept Zenn's Bidding from Zenn Foulhoof east of Dolanaar.
-Aceite {q488|Zenn's Bidding} com Zenn Foulhoof a leste de {a186|Dolanaar}.
 Accept A Troubling Breeze from Athridas Bearmantle.
 Aceite {q475|A Troubling Breeze} com Athridas Bearmantle.
 Accept The Emerald Dreamcatcher from Tallonkai Swiftroot.
 Aceite {q2438|The Emerald Dreamcatcher} com Tallonkai Swiftroot.
 Accept The Road to Darnassus from Moon Priestess Amara.
 Aceite {q487|The Road to Darnassus} com Moon Priestess Amara.
-Accept Bounty: Gnarlpine Furbolg from Sentinel Shayla Nightbreeze.
-Aceite {q490|Bounty: Gnarlpine Furbolg} com Sentinel Shayla Nightbreeze.
-Hunt nightsabers, sprites, and grell for Zenn Foulhoof.
-Cace sabres-da-noite, duendes e grells para Zenn Foulhoof.
-Return Zenn's Bidding to Zenn Foulhoof.
-Entregue {q488|Zenn's Bidding} a Zenn Foulhoof.
-Take Seek Redemption from Syral Bladeleaf in Dolanaar. Skip if Zenn is not cursed.
-Aceite a missão de redenção com Syral Bladeleaf em {a186|Dolanaar}. Pule se Zenn não estiver amaldiçoado.
-Collect smoking Fel Cones beneath the trees.
-Colete cones vis fumegantes embaixo das árvores.
-Return the Fel Cones to Zenn Foulhoof.
-Entregue os cones vis a Zenn Foulhoof.
 Seek Gaerolas Talvethren in Starbreeze Village.
 Procure Gaerolas Talvethren no {a260|Starbreeze Village}.
 Accept Gnarlpine Corruption from Gaerolas.
@@ -14190,12 +14208,8 @@ Return to Athridas Bearmantle with Gaerolas's warning.
 Volte a falar com Athridas Bearmantle e leve o aviso de Gaerolas.
 Kill Gnarlpine Ambushers below Amara's road vantage.
 Mate emboscadores Masca-pinho abaixo do ponto de vigia de Amara na estrada.
-Collect Gnarlpine fangs around Ban'ethil and Starbreeze.
-Colete presas Masca-pinho ao redor de Ban'ethil e Brisastral.
 Return the ambusher hunt to Amara.
 Informe Amara sobre a caçada aos emboscadores.
-Return the Gnarlpine fangs to Sentinel Shayla Nightbreeze.
-Entregue as presas Masca-pinho a Sentinel Shayla Nightbreeze.
 Recover Tallonkai's dresser from Starbreeze Village.
 Recupere o que está na cômoda de Tallonkai no {a260|Starbreeze Village}.
 Bring the Emerald Dreamcatcher back to Tallonkai Swiftroot.
@@ -14298,10 +14312,6 @@ Return the glowing fruit to Denalan.
 Entregue o fruto brilhante a Denalan.
 Return the shimmering frond to Denalan.
 Entregue a fronde cintilante a Denalan.
-Check the sprouted frond beside Denalan's planter after the frond return.
-Depois de entregar a fronde, examine a fronde brotada ao lado da jardineira de Denalan.
-Return the sprouted frond to Denalan.
-Entregue a fronde brotada a Denalan.
 Accept Ursal the Mauler from Athridas Bearmantle.
 Aceite {q486|Ursal the Mauler} com Athridas Bearmantle.
 Kill Ursal the Mauler in the western Gnarlpine hold.
@@ -14350,6 +14360,38 @@ Teldrassil is done for now.
 {a141|Teldrassil} está concluído por enquanto.
 Darkshore is the next Night Elf map. Take Nessa's bounty in Rut'theran and fly to Auberdine.
 {a148|Darkshore} é o próximo mapa dos elfos noturnos. Aceite a coleta de Nessa em Rut'theran e voe para {a442|Auberdine}.
+Take Soft Saber Pelts from Aldia.
+Aceite {q87288|Soft Saber Pelts} com Aldia.
+Kill Nightsabers west of Dolanaar for 6 soft pelts.
+Mate Nightsabers a oeste de {a186|Dolanaar} para obter 6 peles macias.
+Bring the pelts to Aldia.
+Leve as peles a Aldia.
+Take Escaping Ban'ethil from Sentinel Lynessa Duskblossom.
+Aceite {q99053|Escaping Ban'ethil} com Sentinel Lynessa Duskblossom.
+The walk starts at once. Rest first.
+Lynessa começa a andar na hora. Descanse antes.
+Lead Lynessa out of the barrow den.
+Leve Lynessa para fora da gruta.
+Stay close to Lynessa.
+Fique perto de Lynessa.
+Tell Sentinel Kyra Starsong in Dolanaar that Lynessa is safe.
+Conte a Sentinel Kyra Starsong em {a186|Dolanaar} que Lynessa está a salvo.
+Take The Lost Runner from Kyra.
+Aceite {q99046|The Lost Runner} com Kyra.
+Find Sentinel Eralya Leafshadow on the road to the Oracle Glade.
+Encontre Sentinel Eralya Leafshadow na estrada para a Oracle Glade.
+Take Not Dead Yet from Eralya.
+Aceite {q99047|Not Dead Yet} com Eralya.
+Ask Byancie in Dolanaar for help.
+Peça ajuda a Byancie em {a186|Dolanaar}.
+Take The Great Tree Provides from Byancie.
+Aceite {q99050|The Great Tree Provides} com Byancie.
+Buy an Empty Vial and a Refreshing Spring Water in Dolanaar before you leave.
+Compre um frasco vazio e uma água de nascente em {a186|Dolanaar} antes de sair.
+Kill lashers near Lake Al'Ameth for 6 dewy fronds.
+Mate açoitadores perto do Lago Al'Ameth para obter 6 folhas orvalhadas.
+Bring the fronds, the vial, and the water to Byancie.
+Leve as folhas, o frasco e a água a Byancie.
 ]])
 
 ns:RegisterWords("thousand-needles-horde", [[
@@ -14548,8 +14590,6 @@ If you skipped Calvin on the road, take his letter now.
 Se você pulou Calvin na estrada, pegue a carta agora.
 Deliver Calvin's letter to Innkeeper Renee in Brill.
 Entregue a carta de Calvin a Innkeeper Renee em {a159|Brill}.
-Accept At War With The Scarlet Crusade from Executor Zygand.
-Aceite {q427|At War With The Scarlet Crusade} com Executor Zygand.
 Accept A Putrid Task from Deathguard Dillinger.
 Aceite {q404|A Putrid Task} com Deathguard Dillinger.
 Accept Graverobbers from Magistrate Sevren.
@@ -14560,14 +14600,6 @@ Accept Gordo's Task from Gordo on the road.
 Aceite {q5481|Gordo's Task} com Gordo na estrada.
 Collect Tirisfal Pumpkins at Solliden Farmstead.
 Colete abóboras de {a85|Tirisfal Glades} na {a156|Solliden Farmstead}.
-Return to Calvin Montague on the Deathknell road and take his duel.
-Volte a falar com Calvin Montague na estrada de {a154|Deathknell} e aceite o duelo.
-Defeat Calvin Montague. Let him surrender and do not kill him.
-Derrote Calvin Montague. Deixe que se renda e não mate Calvin.
-Attacking him flags you for PvP. Stop when he yields.
-Atacar Calvin ativa o seu JxJ. Pare quando ele se render.
-Collect Calvin's payment after the duel.
-Receba o pagamento de Calvin depois do duelo.
 Gather Gloom Weed near the road for Gordo's delivery.
 Junte ervas das trevas perto da estrada para a entrega de Gordo.
 Deliver the gloom weed to Junior Apothecary Holland in the Brill graveyard.
@@ -14590,38 +14622,10 @@ Take Johaan's Laced Pumpkin to the captured zealot in the tavern cellar.
 Leve a abóbora adulterada de Johaan ao zelote capturado no porão da taverna.
 Deliver the laced pumpkin in the Gallows End cellar.
 Entregue a abóbora adulterada no porão de Gallows End.
-Kill Scarlet Warriors at the tower west of Solliden.
-Mate guerreiros Escarlates na torre a oeste dos Solliden.
 Collect Putrid Claws from the undead west of Brill.
 Colete garras pútridas dos mortos-vivos a oeste de {a159|Brill}.
 Clear Rot Hide gnolls and collect Embalming Ichor at the mass graves.
 Elimine os gnolls Putricouro e colete icor de embalsamar nas valas comuns.
-Return the first Scarlet patrol to Zygand.
-Informe Zygand sobre a primeira patrulha Escarlate.
-Accept Proof of Demise from Deathguard Burgess.
-Aceite {q374|Proof of Demise} com Deathguard Burgess.
-Burgess only offers this after the first Scarlet patrol is turned in.
-Burgess só oferece isto depois que a primeira patrulha Escarlate for entregue.
-Collect Scarlet Insignia Rings from Crusaders around Tirisfal.
-Colete anéis de insígnia Escarlate dos cruzados pelas {a85|Tirisfal Glades}.
-Accept the next Scarlet patrol from Zygand.
-Aceite a próxima patrulha Escarlate com Zygand.
-Kill Captain Perrine and his escort at the ruined tower southwest of Brill.
-Mate Captain Perrine e sua escolta na torre em ruínas a sudoeste de {a159|Brill}.
-Return to Zygand.
-Volte a falar com Zygand.
-Accept the Balnir tower patrol.
-Aceite a patrulha da torre dos Balnir.
-Kill Captain Vachon and the friars at the southeastern tower.
-Mate Captain Vachon e os frades na torre do sudeste.
-Accept the northern tower patrol.
-Aceite a patrulha da torre do norte.
-Kill Captain Melrache and his bodyguards past Faol's Rest.
-Mate Captain Melrache e seus guarda-costas, depois de {a173|Faol's Rest}.
-Return the last patrol to Zygand.
-Entregue a última patrulha a Zygand.
-Turn Proof of Demise in to Deathguard Burgess.
-Entregue {q374|Proof of Demise} a Deathguard Burgess.
 Return the putrid claws to Dillinger.
 Entregue as garras pútridas a Dillinger.
 Accept The Mills Overrun from Dillinger.
@@ -14650,16 +14654,6 @@ Deliver Linnea's report to Sevren.
 Entregue o relatório de Linnea a Sevren.
 Take Sevren's orders to Bethor Iceshard in Undercity.
 Leve as ordens de Sevren a Bethor Iceshard na {a1497|Undercity}.
-Accept The Lich's Identity from Bethor.
-Aceite {q357|The Lich's Identity} com Bethor.
-Recover the stolen spellbook from the island camp on Brightwater Lake.
-Recupere o grimório roubado no acampamento da ilha do {a162|Brightwater Lake}.
-Return the spellbook to Bethor.
-Entregue o grimório a Bethor.
-Accept Return the Book from Bethor.
-Aceite {q366|Return the Book} com Bethor.
-Deliver Gunther's Spellbook to Gunther Arcanus on the island.
-Entregue o grimório de Gunther a Gunther Arcanus na ilha.
 Accept A New Plague from Apothecary Johaan.
 Aceite {q367|A New Plague} com Apothecary Johaan.
 Collect Darkhound Blood west of Brill.
@@ -14672,16 +14666,6 @@ Collect Vile Fin Scales from murlocs on the coast.
 Colete escamas de barbatana vil dos murlocs na costa.
 Return the scales to Johaan.
 Entregue as escamas a Johaan.
-Accept the venom sample.
-Aceite a amostra de peçonha.
-Collect Vicious Night Web Spider Venom in eastern Tirisfal.
-Colete peçonha de aranha teia-da-noite cruel no leste das {a85|Tirisfal Glades}.
-Return the venom to Johaan.
-Entregue a peçonha a Johaan.
-Take Johaan's Special Drink to the captured mountaineer in the tavern cellar.
-Leve a bebida especial de Johaan ao montanhês capturado no porão da taverna.
-Deliver the drink in the Gallows End cellar.
-Entregue a bebida no porão de Gallows End.
 Accept The Chill of Death from Gretchen Dedmar.
 Aceite {q375|The Chill of Death} com Gretchen Dedmar.
 Collect Duskbat Pelts. Buy Coarse Thread from a vendor if needed.
@@ -14724,6 +14708,58 @@ Tirisfal is done for now.
 {a85|Tirisfal Glades}: tudo concluído por enquanto.
 Silverpine Forest is the next Undead map. Follow the road south of Undercity.
 {a130|Silverpine Forest} é o próximo mapa dos mortos-vivos. Siga a estrada ao sul da {a1497|Undercity}.
+Take Hides for the Forsaken from Shelene Rhobart.
+Aceite {q97558|Hides for the Forsaken} com Shelene Rhobart.
+Take Prompt Potion Runner from Alessandro Luca in Undercity.
+Aceite {q97891|Prompt Potion Runner} com Alessandro Luca em {a1497|Undercity}.
+The time runs from the moment you take it. Go straight to the Apothecarium.
+O tempo corre assim que você aceita. Vá direto ao Apothecarium.
+Bring the potion to Doctor Martin Felben in the Apothecarium.
+Leve a poção a Doctor Martin Felben no Apothecarium.
+Take That Shadowvale Green Elixir from Carolai Anise in Brill.
+Aceite {q95314|That Shadowvale Green Elixir} com Carolai Anise em {a159|Brill}.
+Kill Vile Fin murlocs, duskbats, and darkhounds for their hides.
+Mate murlocs Vile Fin, morcegos e cães negros para obter os couros.
+Take The Argent Emissary from Deathguard Terrence.
+Aceite {q96895|The Argent Emissary} com Deathguard Terrence.
+Bring the hides to Shelene Rhobart.
+Leve os couros a Shelene Rhobart.
+Meet Hadric Harlson near the entrance of Undercity.
+Encontre Hadric Harlson perto da entrada de {a1497|Undercity}.
+Take The Cult of the Damned from Hadric Harlson.
+Aceite {q96897|The Cult of the Damned} com Hadric Harlson.
+Take Remnants of War from Hadric Harlson.
+Aceite {q96898|Remnants of War} com Hadric Harlson.
+Kill Dark Neophytes and Dark Enforcers, and take their crystal fragments.
+Mate Dark Neophytes e Dark Enforcers e pegue os fragmentos de cristal.
+Tell Hadric the cult is beaten.
+Conte a Hadric que o culto foi vencido.
+Hand the crystal fragments to Hadric.
+Entregue os fragmentos de cristal a Hadric.
+Take Bandarion Keep from Hadric Harlson.
+Aceite {q96899|Bandarion Keep} com Hadric Harlson.
+Meet Leonid Barthalomew at Bandarion Keep, in the far west.
+Encontre Leonid Barthalomew em Bandarion Keep, no extremo oeste.
+Take A Righteous Cause from Leonid.
+Aceite {q96896|A Righteous Cause} com Leonid.
+Listen to Leonid and Danitha Morr, then speak with Leonid again.
+Ouça Leonid e Danitha Morr e fale com Leonid outra vez.
+Take As Above, So Below from Hilda the Breaker.
+Aceite {q99152|As Above, So Below} com Hilda the Breaker.
+Take The One That Got Away from Ephram Barbaro.
+Aceite {q99153|The One That Got Away} com Ephram Barbaro.
+Pick up 8 Bottles of Whispering Elixir in Shadowvale.
+Pegue 8 garrafas de elixir em Shadowvale.
+Kill the undead of Shadowvale for 6 glowing bones.
+Mate os mortos-vivos de Shadowvale para obter 6 ossos brilhantes.
+Find the hidden crystal fragment beneath Shadowvale.
+Encontre o fragmento de cristal escondido sob Shadowvale.
+Bring the crystal to Ephram Barbaro.
+Leve o cristal a Ephram Barbaro.
+Bring the bones to Hilda the Breaker.
+Leve os ossos a Hilda the Breaker.
+Bring the elixir bottles to Carolai Anise.
+Leve as garrafas de elixir a Carolai Anise.
 ]])
 
 ns:RegisterWords("ungoro", [[

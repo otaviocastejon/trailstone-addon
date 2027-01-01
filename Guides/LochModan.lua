@@ -14,7 +14,7 @@ ns:RegisterGuide({
 # Original Trailstone route for every Alliance race at 12 to 18.
 guide Loch Modan
 level 10 20
-fits 12
+fits 11
 only Alliance
 next wetlands-alliance
 

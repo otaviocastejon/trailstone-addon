@@ -62,12 +62,6 @@ goto 1438 56.08 57.72
 
 step
 only NightElf
-note Accept Zenn's Bidding from Zenn Foulhoof east of Dolanaar.
-accept 488
-goto 1438 60.45 56.25
-
-step
-only NightElf
 note Accept A Troubling Breeze from Athridas Bearmantle.
 accept 475
 goto 1438 55.70 57.28
@@ -80,46 +74,15 @@ goto 1438 55.57 56.95
 
 step
 only NightElf
+note Take Soft Saber Pelts from Aldia.
+accept 87288
+goto 1438 55.51 57.15
+
+step
+only NightElf
 note Accept The Road to Darnassus from Moon Priestess Amara.
 accept 487
 goto 1438 54.30 58.30
-
-step
-only NightElf
-note Accept Bounty: Gnarlpine Furbolg from Sentinel Shayla Nightbreeze.
-accept 490
-goto 1438 41.30 50.80
-
-step
-only NightElf
-note Hunt nightsabers, sprites, and grell for Zenn Foulhoof.
-collect 488
-goto 1438 60.80 52.40
-
-step
-only NightElf
-note Return Zenn's Bidding to Zenn Foulhoof.
-turnin 488
-goto 1438 60.45 56.25
-
-step
-only NightElf
-note Take Seek Redemption from Syral Bladeleaf in Dolanaar. Skip if Zenn is not cursed.
-after 488
-accept 489
-goto 1438 56.08 57.72
-
-step
-only NightElf
-note Collect smoking Fel Cones beneath the trees.
-collect 489
-goto 1438 54.00 65.30
-
-step
-only NightElf
-note Return the Fel Cones to Zenn Foulhoof.
-turnin 489
-goto 1438 60.45 56.25
 
 step
 only NightElf
@@ -136,9 +99,28 @@ goto 1438 66.26 58.52
 
 step
 only NightElf
+note Recover Tallonkai's dresser from Starbreeze Village.
+collect 2438
+goto 1438 68.00 59.70
+
+step
+only NightElf
 note Return to Athridas Bearmantle with Gaerolas's warning.
 turnin 476
 goto 1438 55.70 57.28
+
+step
+only NightElf
+note Bring the Emerald Dreamcatcher back to Tallonkai Swiftroot.
+turnin 2438
+goto 1438 55.57 56.95
+
+step
+only NightElf
+note Kill Nightsabers west of Dolanaar for 6 soft pelts.
+collect 87288
+goto 1438 51.50 60.20
+also 1438 49.70 52.40
 
 step
 only NightElf
@@ -148,33 +130,15 @@ goto 1438 47.10 54.40
 
 step
 only NightElf
-note Collect Gnarlpine fangs around Ban'ethil and Starbreeze.
-collect 490
-goto 1438 51.10 60.80
-
-step
-only NightElf
 note Return the ambusher hunt to Amara.
 turnin 487
 goto 1438 54.30 58.30
 
 step
 only NightElf
-note Return the Gnarlpine fangs to Sentinel Shayla Nightbreeze.
-turnin 490
-goto 1438 41.30 50.80
-
-step
-only NightElf
-note Recover Tallonkai's dresser from Starbreeze Village.
-collect 2438
-goto 1438 68.00 59.70
-
-step
-only NightElf
-note Bring the Emerald Dreamcatcher back to Tallonkai Swiftroot.
-turnin 2438
-goto 1438 55.57 56.95
+note Bring the pelts to Aldia.
+turnin 87288
+goto 1438 55.51 57.15
 
 step
 only NightElf
@@ -259,9 +223,36 @@ goto 1438 44.90 61.60
 
 step
 only NightElf
+note Take Escaping Ban'ethil from Sentinel Lynessa Duskblossom.
+tip The walk starts at once. Rest first.
+accept 99053
+goto 1438 44.68 58.91
+
+step
+only NightElf
+note Lead Lynessa out of the barrow den.
+tip Stay close to Lynessa.
+quest 99053
+goto 1438 43.08 51.65
+
+step
+only NightElf
 note Return the Relics of Wakening to Athridas Bearmantle.
 turnin 483
 goto 1438 55.70 57.28
+
+step
+only NightElf
+note Tell Sentinel Kyra Starsong in Dolanaar that Lynessa is safe.
+turnin 99053
+goto 1438 56.00 59.52
+
+step
+only NightElf
+note Take The Lost Runner from Kyra.
+accept 99046
+unless 99047
+goto 1438 56.00 59.52
 
 step
 only NightElf
@@ -421,6 +412,18 @@ each
 
 step
 only NightElf
+note Find Sentinel Eralya Leafshadow on the road to the Oracle Glade.
+turnin 99046
+goto 1438 37.54 36.81
+
+step
+only NightElf
+note Take Not Dead Yet from Eralya.
+accept 99047
+goto 1438 37.54 36.81
+
+step
+only NightElf
 note Return the amulets to Sentinel Arynia Cloudsbreak.
 turnin 98392
 goto 1438 38.30 34.50
@@ -487,6 +490,20 @@ goto 1438 56.14 61.71
 
 step
 only NightElf
+note Ask Byancie in Dolanaar for help.
+turnin 99047
+goto 1438 55.29 56.82
+
+step
+only NightElf
+note Take The Great Tree Provides from Byancie.
+after 99047
+tip Buy an Empty Vial and a Refreshing Spring Water in Dolanaar before you leave.
+accept 99050
+goto 1438 55.29 56.82
+
+step
+only NightElf
 note Take the Filled Vessel from Corithras Moonrage if he offers the last Crown of the Earth.
 after 7383
 accept 935
@@ -535,6 +552,13 @@ only NightElf
 note Return to Denalan at Lake Al'Ameth.
 turnin 2498
 goto 1438 60.90 68.49
+
+step
+only NightElf
+note Kill lashers near Lake Al'Ameth for 6 dewy fronds.
+collect 99050
+goto 1438 57.60 69.50
+also 1438 53.00 70.70
 
 step
 only NightElf
@@ -596,17 +620,9 @@ goto 1438 60.90 68.49
 
 step
 only NightElf
-note Check the sprouted frond beside Denalan's planter after the frond return.
-after 931
-optional
-accept 2399
-goto 1438 60.80 68.60
-
-step
-only NightElf
-note Return the sprouted frond to Denalan.
-turnin 2399
-goto 1438 60.90 68.49
+note Bring the fronds, the vial, and the water to Byancie.
+turnin 99050
+goto 1438 55.29 56.82
 
 step
 only NightElf

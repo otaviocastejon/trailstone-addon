@@ -63,21 +63,39 @@ goto 1412 47.52 63.58
 
 step
 only Tauren
+note Take Sparring Match from Krang Stonehoof.
+accept 99108
+goto 1412 48.35 63.74
+
+step
+only Tauren
+note Win 3 duels against the Novice Warriors beside Krang.
+kill 99108
+goto 1412 48.54 63.99
+
+step
+only Tauren
+note Tell Krang you won.
+turnin 99108
+goto 1412 48.35 63.74
+
+step
+only Tauren
 note Accept Sharing the Land from Baine Bloodhoof.
 accept 745
 goto 1412 46.67 63.38
 
 step
 only Tauren
-note Accept Swoop Hunting from Harken Windtotem.
-accept 761
-goto 1412 47.67 62.68
-
-step
-only Tauren
 note Accept Mazzranache from Maur Raincaller if he offers the bite remedy.
 accept 766
 goto 1412 46.30 60.80
+
+step
+only Tauren
+note Take Kyle's Gone Missing! from Ahab Wheathoof.
+accept 99411
+goto 1412 47.28 57.63
 
 step
 only Tauren
@@ -95,11 +113,17 @@ goto 1412 34.80 62.40
 
 step
 only Tauren
-note Hunt Wiry Swoops and loot trophy quills.
-collect 761
-goto 1412 52.60 70.20
-also 1412 56.90 63.03
-also 1412 50.22 46.84
+note Take The Longwalkers from Perith Stormhoof in Palemane Rock.
+tip The walk starts at once. Clear the cave and rest first.
+accept 98430
+goto 1412 33.12 65.92
+
+step
+only Tauren
+note Lead Perith out of Palemane Rock.
+tip Stay close to Perith.
+quest 98430
+goto 1412 37.19 64.62
 
 step
 only Tauren
@@ -117,21 +141,27 @@ also 1412 38.37 65.41 Swoop Gizzard, Plainstrider Scale, Prairie Wolf Heart
 
 step
 only Tauren
+note Get Tender Strider Meat from plainstriders, then use it beside Kyle, who runs around the village.
+kill 99411
+goto 1412 46.28 62.34
+
+step
+only Tauren
 note Return the vision reagents to Zarlman Two-Moons.
 turnin 771
 goto 1412 46.88 61.19
 
 step
 only Tauren
-note Return Sharing the Land to Baine Bloodhoof.
-turnin 745
-goto 1412 46.67 63.38
+note Tell Ahab that Kyle is fed.
+turnin 99411
+goto 1412 47.28 57.63
 
 step
 only Tauren
-note Return Swoop Hunting to Harken Windtotem.
-turnin 761
-goto 1412 47.67 62.68
+note Return Sharing the Land to Baine Bloodhoof.
+turnin 745
+goto 1412 46.67 63.38
 
 step
 only Tauren
@@ -199,10 +229,9 @@ goto 1412 46.54 64.94
 
 step
 only Tauren
-note Accept Dwarven Digging from Baine Bloodhoof.
-opens 6
-accept 746
-goto 1412 46.67 63.38
+note Take Longwalker Malah from Brave Wildrunner.
+accept 99079
+goto 1412 46.68 63.83
 
 step
 only Tauren
@@ -238,41 +267,16 @@ goto 1412 47.52 63.58
 
 step
 only Tauren
-note Take Wildmane Totem from Mull Thunderhorn.
-after 758
-accept 759
-goto 1412 47.52 63.58
+note Find Malah Longwind east of the village.
+turnin 99079
+goto 1412 57.62 63.18
 
 step
 only Tauren
-note Collect prairie wolf alpha teeth north toward Thunder Bluff.
-collect 759
-goto 1412 47.90 32.10
-
-step
-only Tauren
-note Return the alpha teeth to Mull Thunderhorn.
-turnin 759
-goto 1412 47.52 63.58
-
-step
-only Tauren
-note Take Wildmane Cleansing from Mull Thunderhorn.
-after 759
-accept 760
-goto 1412 47.52 63.58
-
-step
-only Tauren
-note Cleanse the Wildmane well north of Thunder Bluff.
-quest 760
-goto 1412 42.70 24.80
-
-step
-only Tauren
-note Return Wildmane Cleansing to Mull Thunderhorn.
-turnin 760
-goto 1412 47.52 63.58
+note Take Grim Tidings from Malah Longwind.
+after 99079
+accept 99081
+goto 1412 57.62 63.18
 
 step
 only Tauren
@@ -288,20 +292,28 @@ goto 1412 46.54 64.94
 
 step
 only Tauren
-note Collect prospector's picks at the Bael'dun dig.
-collect 746
-goto 1412 33.11 54.79
+note Bring Malah's report to Brave Wildrunner.
+turnin 99081
+goto 1412 46.68 63.83
 
 step
 only Tauren
-note Smash the picks at the Bael'dun camp forge.
-quest 746
-goto 1412 33.11 54.79
+note Take Our Ancient Enemy from Brave Wildrunner.
+after 99081
+accept 99101
+goto 1412 46.68 63.83
 
 step
 only Tauren
-note Return Dwarven Digging to Baine Bloodhoof.
-turnin 746
+note Take the report to Baine Bloodhoof.
+turnin 99101
+goto 1412 46.67 63.38
+
+step
+only Tauren
+note Take Drive Them Out from Baine Bloodhoof.
+after 99101
+accept 99080
 goto 1412 46.67 63.38
 
 step
@@ -345,6 +357,13 @@ goto 1412 54.76 64.27
 
 step
 only Tauren
+note Kill the Galak centaurs near the east edge, and Herak the Pillager.
+kill 99080
+goto 1412 62.92 60.80 Galak Centaur, Galak Outrunner
+also 1412 59.64 60.72 Herak's Head
+
+step
+only Tauren
 note Kill Venture Co. workers and supervisors at the mine.
 kill 764
 goto 1412 61.20 47.20
@@ -357,6 +376,21 @@ goto 1412 61.02 49.22
 
 step
 only Tauren
+note Use the Mulgore Expansion Plans in your bags to start Fizsprocket's Notes.
+drop 281031
+accept 98424
+
+step
+only Tauren
+note Pick up the other three pages inside the mine.
+collect 98424
+goto 1412 61.67 47.31 Barrens Operations Best Practices
+also 1412 58.63 47.31 Shredder Operation Instructions
+also 1412 59.02 46.41 One "Gerenzo", of Stonetalon
+each
+
+step
+only Tauren
 note Return The Venture Co. to Morin Cloudstalker.
 turnin 764
 goto 1412 54.76 64.27
@@ -366,6 +400,25 @@ only Tauren
 note Return Supervisor Fizsprocket to Morin Cloudstalker.
 turnin 765
 goto 1412 54.76 64.27
+
+step
+only Tauren
+note Hand all of Fizsprocket's pages to Morin Cloudstalker.
+turnin 98424
+goto 1412 54.76 64.27
+
+step
+only Tauren
+note Bring Herak's head to Baine Bloodhoof.
+turnin 99080
+goto 1412 46.67 63.38
+
+step
+only Tauren
+note Take The High Chieftain from Baine Bloodhoof.
+after 99080
+accept 99082
+goto 1412 46.67 63.38
 
 step
 only Tauren
@@ -404,6 +457,18 @@ only Tauren
 note Report to Cairne Bloodhoof atop Thunder Bluff's highest mesa.
 turnin 775
 goto 1456 60.00 51.70
+
+step
+only Tauren
+note Bring Baine's news to Cairne Bloodhoof.
+turnin 99082
+goto 1456 60.30 51.68
+
+step
+only Tauren
+note Tell Cairne that Perith is safe.
+turnin 98430
+goto 1456 60.30 51.68
 
 step
 only Tauren

@@ -82,6 +82,82 @@ goto 1429 42.14 67.26
 
 step
 only Human
+note Take A Net Disaster from Jason Mathers at Crystal Lake.
+accept 99127
+goto 1429 47.46 62.18
+
+step
+only Human
+note Take Bottles and Baubles from Lee Brown.
+accept 99143
+goto 1429 47.61 62.32
+
+step
+only Human
+note Check the fishing traps in the lake.
+collect 99127
+goto 1429 47.80 63.90
+
+step
+only Human
+note Show Jason the half-eaten fish.
+turnin 99127
+goto 1429 47.46 62.18
+
+step
+only Human
+note Take Slimy Menace from Jason Mathers.
+after 99127
+accept 99128
+goto 1429 47.46 62.18
+
+step
+only Human
+note Pick up 6 pieces of shiny junk in the murloc camp.
+collect 99143
+goto 1429 54.00 66.60
+
+step
+only Human
+note Kill 7 Murlocs and 4 Murloc Streamrunners along the lake.
+kill 99128
+goto 1429 53.70 66.76 Murloc
+also 1429 51.98 66.25 Murloc Streamrunner
+
+step
+only Human
+note Bring the shiny junk to Lee Brown.
+turnin 99143
+goto 1429 47.61 62.32
+
+step
+only Human
+note Tell Jason the murlocs are beaten.
+turnin 99128
+goto 1429 47.46 62.18
+
+step
+only Human
+note Take A Man About a Murloc from Jason Mathers.
+after 99128
+accept 99129
+goto 1429 47.46 62.18
+
+step
+only Human
+note Ask Remy "Two Times" about the murlocs.
+turnin 99129
+goto 1429 42.14 67.26
+
+step
+only Human
+note Take An Enticing Offer from Remy.
+after 99129
+accept 99130
+goto 1429 42.14 67.26
+
+step
+only Human
 note Speak with "Auntie" Bernice Stonefield about Billy's missing necklace.
 accept 85
 goto 1429 34.50 84.20
@@ -134,45 +210,6 @@ goto 1429 43.10 85.70
 
 step
 only Human
-note Speak with Maybell Maclure at the Maclure farm.
-accept 106
-goto 1429 43.15 89.62
-
-step
-only Human
-note Carry Maybell's message to Tommy Joe Stonefield.
-turnin 106
-goto 1429 29.84 86.00
-
-step
-only Human
-note Take Tommy's letter from Tommy Joe Stonefield.
-after 106
-accept 111
-goto 1429 29.84 86.00
-
-step
-only Human
-note Ask Gramma Stonefield for help.
-turnin 111
-goto 1429 34.94 83.86
-
-step
-only Human
-note Take Note to William from Gramma Stonefield.
-after 111
-accept 107
-goto 1429 34.94 83.86
-
-step
-only Human
-note Take Princess Must Die from Ma Stonefield.
-opens 6
-accept 88
-goto 1429 34.70 84.50
-
-step
-only Human
 note Collect Kobold Candles in Fargodeep Mine south of Goldshire.
 collect 60
 via 1429 38.97 82.33 Fargodeep Mine
@@ -208,34 +245,21 @@ goto 1429 41.60 79.90
 
 step
 only Human
+note Pick duskweed petals, and kill boars and young bears for their blood.
+collect 99130
+goto 1429 40.10 86.40 Duskweed Petal, Vial of Animal Blood
+also 1429 31.90 84.60 Duskweed Petal, Vial of Animal Blood
+
+step
+only Human
 note Return Bernice's necklace to Bernice Stonefield.
 turnin 87
 goto 1429 34.50 84.20
 
 step
 only Human
-note Give Gramma's note to William Pestle.
-turnin 107
-goto 1429 43.32 65.70
-
-step
-only Human
-note Take Collecting Kelp from William Pestle.
-after 107
-accept 112
-goto 1429 43.32 65.70
-
-step
-only Human
 note Return Kobold Candles to William Pestle.
 turnin 60
-goto 1429 43.32 65.70
-
-step
-only Human
-note Take Shipment to Stormwind from William Pestle.
-after 60
-accept 61
 goto 1429 43.32 65.70
 
 step
@@ -249,6 +273,19 @@ only Human
 note Take A Fishy Peril from Remy Two Times.
 opens 7
 accept 40
+goto 1429 42.14 67.26
+
+step
+only Human
+note Bring the bait to Remy.
+turnin 99130
+goto 1429 42.14 67.26
+
+step
+only Human
+note Take Baited for Success from Remy.
+after 99130
+accept 99131
 goto 1429 42.14 67.26
 
 step
@@ -293,9 +330,23 @@ goto 1429 42.11 65.93
 
 step
 only Human
-note Collect Crystal Kelp from murlocs at Crystal Lake.
-collect 112
-goto 1429 54.90 66.80
+note Bring the murloc bait to Jason Mathers.
+turnin 99131
+goto 1429 47.46 62.18
+
+step
+only Human
+note Take Delicate Instruments from Hamish Bergwort in the Tower of Azora.
+opens 6
+accept 91723
+goto 1429 65.10 69.84
+
+step
+only Human
+note Take Stolen Enchanting Supplies from Blixie Fitzwink near the tower.
+opens 7
+accept 91725
+goto 1429 63.20 72.60
 
 step
 only Human
@@ -305,61 +356,43 @@ goto 1429 61.50 53.30
 
 step
 only Human
+note Kill 8 Kobold Geomancers in Jasperlode Mine.
+kill 91723
+goto 1429 61.50 52.50
+also 1429 64.80 56.90
+
+step
+only Human
 note Geosculptor Yip and Mother Fang in Jasperlode drop the two rare library books. Skip if those books are not needed.
 collect 91777
 goto 1429 61.40 48.90
 
 step
 only Human
-note Return the kelp to William Pestle.
-turnin 112
-goto 1429 43.32 65.70
+note Take back 5 enchanting supplies from the gnoll camps by Stone Cairn Lake.
+collect 91725
+goto 1429 68.00 41.50
+also 1429 67.90 49.50
 
 step
 only Human
-note Take The Escape from William Pestle.
-after 112
-accept 114
-goto 1429 43.32 65.70
+note Tell Hamish the geomancers are dead.
+turnin 91723
+goto 1429 65.10 69.84
 
 step
 only Human
-note Take the invisibility liquor to Maybell Maclure.
-turnin 114
-goto 1429 43.15 89.62
+note Take the second Delicate Instruments from Hamish.
+after 91723
+opens 7
+accept 91724
+goto 1429 65.10 69.84
 
 step
 only Human
-note Hunt Princess at the Brackwell Pumpkin Patch.
-kill 88
-goto 1429 69.70 79.20
-
-step
-only Human
-note Return Princess's collar to Ma Stonefield.
-turnin 88
-goto 1429 34.70 84.50
-
-step
-only Human
-note Report Jasperlode to Marshal Dughan.
-turnin 76
-goto 1429 42.11 65.93
-
-step
-only Human
-note Take Westbrook Garrison Needs Help! from Marshal Dughan.
-opens 6
-after 76
-accept 239
-unless 11
-goto 1429 42.11 65.93
-
-step
-only Human
-note Carry William's shipment to Morgan Pestle in Stormwind's Trade District.
-turnin 61
-goto 1453 63.20 74.40
+note Return the supplies to Blixie Fitzwink.
+turnin 91725
+goto 1429 63.20 72.60
 
 step
 only Human
@@ -398,6 +431,12 @@ goto 1429 72.70 60.30
 
 step
 only Human
+note Kill 8 Defias Rogue Wizards at Stone Cairn Lake.
+kill 91724
+goto 1429 74.20 50.90
+
+step
+only Human
 note Search the murloc village for Rolf.
 turnin 45
 goto 1429 79.80 55.50
@@ -415,6 +454,46 @@ only Human
 note Protect the frontier by hunting bears and wolves near Eastvale.
 kill 52
 goto 1429 79.50 62.00
+
+step
+only Human
+note Take A Bundle of Trouble from Supervisor Raelen.
+accept 5545
+goto 1429 81.40 66.10
+
+step
+only Human
+note Recover bundles of wood north of Eastvale.
+collect 5545
+goto 1429 80.20 60.00
+
+step
+only Human
+note Return the wood to Supervisor Raelen.
+turnin 5545
+goto 1429 81.40 66.10
+
+step
+only Human
+note Take Downstream from Ormin Pelford in Eastvale.
+opens 7
+accept 91733
+goto 1429 76.54 71.92
+
+step
+only Human
+note Pick up the axe, the saw, and the toolbox along the stream south of the camp.
+collect 91733
+goto 1429 76.71 82.42 Waterlogged Axe
+also 1429 77.29 86.77 Waterlogged Toolbox
+also 1429 74.25 76.34 Waterlogged Saw
+each
+
+step
+only Human
+note Return the tools to Ormin Pelford.
+turnin 91733
+goto 1429 76.54 71.92
 
 step
 only Human
@@ -438,39 +517,15 @@ goto 1429 73.97 72.18
 
 step
 only Human
-note Take Red Linen Goods from Sara Timberlain.
-accept 83
-goto 1429 79.50 68.80
+note Tell Hamish the wizards are dead.
+turnin 91724
+goto 1429 65.10 69.84
 
 step
 only Human
-note Take A Bundle of Trouble from Supervisor Raelen.
-accept 5545
-goto 1429 81.40 66.10
-
-step
-only Human
-note Recover bundles of wood north of Eastvale.
-collect 5545
-goto 1429 80.20 60.00
-
-step
-only Human
-note Collect red linen bandanas from Elwynn's Defias camps.
-collect 83
-goto 1429 48.20 87.40
-
-step
-only Human
-note Return the wood to Supervisor Raelen.
-turnin 5545
-goto 1429 81.40 66.10
-
-step
-only Human
-note Return Red Linen Goods to Sara Timberlain.
-turnin 83
-goto 1429 79.50 68.80
+note Report Jasperlode to Marshal Dughan.
+turnin 76
+goto 1429 42.11 65.93
 
 step
 only Human
@@ -480,43 +535,19 @@ goto 1429 42.11 65.93
 
 step
 only Human
-note Take Cloth and Leather Armor from Marshal Dughan.
-opens 7
-after 39
-accept 59
+note Ask Marshal Dughan for the Westfall assignment.
+opens 9
+accept 109
 goto 1429 42.11 65.93
 
 step
 only Human
-note Give the Stormwind Armor Marker to Sara Timberlain.
-turnin 59
-goto 1429 79.50 68.80
-
-step
-only Human
-note Take Bounty on Murlocs from Guard Thomas.
-after 39
-opens 7
-accept 46
-goto 1429 73.97 72.18
-
-step
-only Human
-note Collect torn murloc fins along the eastern shore.
-collect 46
-goto 1429 78.80 62.40
-
-step
-only Human
-note Return the murloc bounty to Guard Thomas.
-turnin 46
-goto 1429 73.97 72.18
-
-step
-only Human
-note Return the rare books to Brother Paxton in Northshire.
-turnin 91777
-goto 1429 49.50 40.40
+note Take Westbrook Garrison Needs Help! from Marshal Dughan.
+opens 6
+after 76
+accept 239
+unless 11
+goto 1429 42.11 65.93
 
 step
 only Human
@@ -547,37 +578,9 @@ goto 1429 26.40 88.40
 
 step
 only Human
-note Use the Gold Pickup Schedule in your bags to start The Collector.
-opens 7
-drop 1307
-accept 123
-
-step
-only Human
-note Take The Collector's schedule to Marshal Dughan.
-turnin 123
-goto 1429 42.11 65.93
-
-step
-only Human
-note Take Manhunt from Marshal Dughan.
-after 123
-optional
-opens 7
-accept 147
-goto 1429 42.11 65.93
-
-step
-only Human
-note Hunt Morgan the Collector at the Brackwell Pumpkin Patch.
-collect 147
-goto 1429 71.10 80.70
-
-step
-only Human
-note Return Morgan's ring to Marshal Dughan.
-turnin 147
-goto 1429 42.11 65.93
+note Return the gnoll bounty to Deputy Rainer.
+turnin 11
+goto 1429 24.23 74.45
 
 step
 only Human
@@ -588,21 +591,8 @@ goto 1429 25.00 92.90
 
 step
 only Human
-note Return the gnoll bounty to Deputy Rainer.
-turnin 11
-goto 1429 24.23 74.45
-
-step
-only Human
 note Take Hogger's defeat to Marshal Dughan.
 turnin 176
-goto 1429 42.11 65.93
-
-step
-only Human
-note Ask Marshal Dughan for the Westfall assignment.
-opens 9
-accept 109
 goto 1429 42.11 65.93
 
 step

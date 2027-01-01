@@ -31,12 +31,6 @@ goto 1420 60.96 51.52
 
 step
 only Undead
-note Accept At War With The Scarlet Crusade from Executor Zygand.
-accept 427
-goto 1420 60.60 51.80
-
-step
-only Undead
 note Accept A Putrid Task from Deathguard Dillinger.
 accept 404
 goto 1420 58.20 51.40
@@ -64,27 +58,6 @@ only Undead
 note Collect Tirisfal Pumpkins at Solliden Farmstead.
 collect 365
 goto 1420 37.80 51.60
-
-step
-only Undead
-note Return to Calvin Montague on the Deathknell road and take his duel.
-after 8
-accept 590
-goto 1420 38.20 56.80
-
-step
-only Undead
-note Defeat Calvin Montague. Let him surrender and do not kill him.
-tip Attacking him flags you for PvP. Stop when he yields.
-kill 590
-confirm
-goto 1420 38.20 56.80
-
-step
-only Undead
-note Collect Calvin's payment after the duel.
-turnin 590
-goto 1420 38.20 56.80
 
 step
 only Undead
@@ -156,12 +129,6 @@ goto 1420 61.00 50.80
 
 step
 only Undead
-note Kill Scarlet Warriors at the tower west of Solliden.
-kill 427
-goto 1420 34.14 51.40
-
-step
-only Undead
 note Collect Putrid Claws from the undead west of Brill.
 collect 404
 goto 1420 52.40 54.60
@@ -172,89 +139,6 @@ note Clear Rot Hide gnolls and collect Embalming Ichor at the mass graves.
 kill 358
 goto 1420 54.80 42.60 Rot Hide Graverobber, Embalming Ichor
 also 1420 59.35 33.69 Rot Hide Mongrel, Embalming Ichor
-
-step
-only Undead
-note Return the first Scarlet patrol to Zygand.
-turnin 427
-goto 1420 60.60 51.80
-
-step
-only Undead
-note Accept Proof of Demise from Deathguard Burgess.
-tip Burgess only offers this after the first Scarlet patrol is turned in.
-after 427
-accept 374
-goto 1420 60.90 52.00
-
-step
-only Undead
-note Collect Scarlet Insignia Rings from Crusaders around Tirisfal.
-collect 374
-goto 1420 51.40 67.40
-
-step
-only Undead
-note Accept the next Scarlet patrol from Zygand.
-after 427
-accept 370
-goto 1420 60.60 51.80
-
-step
-only Undead
-note Kill Captain Perrine and his escort at the ruined tower southwest of Brill.
-kill 370
-goto 1420 51.80 67.60
-
-step
-only Undead
-note Return to Zygand.
-turnin 370
-goto 1420 60.60 51.80
-
-step
-only Undead
-note Accept the Balnir tower patrol.
-after 370
-accept 371
-goto 1420 60.60 51.80
-
-step
-only Undead
-note Kill Captain Vachon and the friars at the southeastern tower.
-kill 371
-goto 1420 78.80 56.20
-
-step
-only Undead
-note Return to Zygand.
-turnin 371
-goto 1420 60.60 51.80
-
-step
-only Undead
-note Accept the northern tower patrol.
-after 371
-accept 372
-goto 1420 60.60 51.80
-
-step
-only Undead
-note Kill Captain Melrache and his bodyguards past Faol's Rest.
-kill 372
-goto 1420 79.20 25.40
-
-step
-only Undead
-note Return the last patrol to Zygand.
-turnin 372
-goto 1420 60.60 51.80
-
-step
-only Undead
-note Turn Proof of Demise in to Deathguard Burgess.
-turnin 374
-goto 1420 60.90 52.00
 
 step
 only Undead
@@ -326,6 +210,13 @@ goto 1420 65.50 60.30
 
 step
 only Undead
+note Take Hides for the Forsaken from Shelene Rhobart.
+opens 6
+accept 97558
+goto 1420 65.43 60.12
+
+step
+only Undead
 note Hunt Bleeding Horrors and Wandering Spirits around Balnir Farmstead.
 kill 356
 goto 1420 76.40 61.20
@@ -350,35 +241,17 @@ goto 1458 84.00 17.50
 
 step
 only Undead
-note Accept The Lich's Identity from Bethor.
-after 405
-accept 357
-goto 1458 84.00 17.50
+note Take Prompt Potion Runner from Alessandro Luca in Undercity.
+tip The time runs from the moment you take it. Go straight to the Apothecarium.
+opens 9
+accept 97891
+goto 1458 58.61 54.68
 
 step
 only Undead
-note Recover the stolen spellbook from the island camp on Brightwater Lake.
-collect 357
-goto 1420 68.20 41.90
-
-step
-only Undead
-note Return the spellbook to Bethor.
-turnin 357
-goto 1458 84.00 17.50
-
-step
-only Undead
-note Accept Return the Book from Bethor.
-after 357
-accept 366
-goto 1458 84.00 17.50
-
-step
-only Undead
-note Deliver Gunther's Spellbook to Gunther Arcanus on the island.
-turnin 366
-goto 1420 68.20 41.90
+note Bring the potion to Doctor Martin Felben in the Apothecarium.
+turnin 97891
+goto 1458 46.61 74.09
 
 step
 only Undead
@@ -386,6 +259,13 @@ note Accept A New Plague from Apothecary Johaan.
 opens 6
 accept 367
 goto 1420 59.40 52.40
+
+step
+only Undead
+note Take That Shadowvale Green Elixir from Carolai Anise in Brill.
+opens 7
+accept 95314
+goto 1420 59.43 52.19
 
 step
 only Undead
@@ -415,43 +295,19 @@ goto 1420 58.80 32.40
 
 step
 only Undead
+note Kill Vile Fin murlocs, duskbats, and darkhounds for their hides.
+collect 97558
+goto 1420 60.90 27.20 Vile Fin Murloc Skin
+also 1420 62.30 43.90 Duskbat Wing Membrane
+also 1420 63.60 41.70 Darkhound Hide
+also 1420 65.10 54.60 Duskbat Wing Membrane
+also 1420 66.10 55.60 Darkhound Hide
+
+step
+only Undead
 note Return the scales to Johaan.
 turnin 368
 goto 1420 59.40 52.40
-
-step
-only Undead
-note Accept the venom sample.
-opens 6
-after 368
-accept 369
-goto 1420 59.40 52.40
-
-step
-only Undead
-note Collect Vicious Night Web Spider Venom in eastern Tirisfal.
-collect 369
-goto 1420 82.40 54.60
-
-step
-only Undead
-note Return the venom to Johaan.
-turnin 369
-goto 1420 59.40 52.40
-
-step
-only Undead
-note Take Johaan's Special Drink to the captured mountaineer in the tavern cellar.
-opens 6
-after 369
-accept 492
-goto 1420 59.40 52.40
-
-step
-only Undead
-note Deliver the drink in the Gallows End cellar.
-turnin 492
-goto 1420 61.20 50.90
 
 step
 only Undead
@@ -564,6 +420,140 @@ only Undead
 note Return Dargol's skull to Sevren.
 turnin 408
 goto 1420 61.30 50.80
+
+step
+only Undead
+note Take The Argent Emissary from Deathguard Terrence.
+opens 10
+accept 96895
+goto 1420 61.50 53.50
+
+step
+only Undead
+note Bring the hides to Shelene Rhobart.
+turnin 97558
+goto 1420 65.43 60.12
+
+step
+only Undead
+note Meet Hadric Harlson near the entrance of Undercity.
+turnin 96895
+goto 1420 65.93 61.13
+
+step
+only Undead
+note Take The Cult of the Damned from Hadric Harlson.
+after 96895
+opens 10
+accept 96897
+goto 1420 65.93 61.13
+
+step
+only Undead
+note Take Remnants of War from Hadric Harlson.
+after 96895
+opens 10
+accept 96898
+goto 1420 65.93 61.13
+
+step
+only Undead
+note Kill Dark Neophytes and Dark Enforcers, and take their crystal fragments.
+kill 96897
+collect 96898
+goto 1420 67.60 64.00
+
+step
+only Undead
+note Tell Hadric the cult is beaten.
+turnin 96897
+goto 1420 65.93 61.13
+
+step
+only Undead
+note Hand the crystal fragments to Hadric.
+turnin 96898
+goto 1420 65.93 61.13
+
+step
+only Undead
+note Take Bandarion Keep from Hadric Harlson.
+after 96897 96898
+opens 10
+accept 96899
+goto 1420 65.93 61.13
+
+step
+only Undead
+note Meet Leonid Barthalomew at Bandarion Keep, in the far west.
+turnin 96899
+goto 1420 22.03 44.73
+
+step
+only Undead
+note Take A Righteous Cause from Leonid.
+after 96899
+opens 10
+accept 96896
+goto 1420 22.03 44.73
+
+step
+only Undead
+note Listen to Leonid and Danitha Morr, then speak with Leonid again.
+turnin 96896
+goto 1420 22.03 44.73
+
+step
+only Undead
+note Take As Above, So Below from Hilda the Breaker.
+after 96896
+opens 10
+accept 99152
+goto 1420 21.96 47.25
+
+step
+only Undead
+note Take The One That Got Away from Ephram Barbaro.
+after 96896
+opens 10
+accept 99153
+goto 1420 20.17 46.49
+
+step
+only Undead
+note Pick up 8 Bottles of Whispering Elixir in Shadowvale.
+collect 95314
+goto 1420 8.90 64.80
+
+step
+only Undead
+note Kill the undead of Shadowvale for 6 glowing bones.
+collect 99152
+goto 1420 10.30 65.80
+
+step
+only Undead
+note Find the hidden crystal fragment beneath Shadowvale.
+collect 99153
+goto 1420 9.74 69.43
+
+step
+only Undead
+note Bring the crystal to Ephram Barbaro.
+turnin 99153
+goto 1420 20.17 46.49
+
+step
+only Undead
+note Bring the bones to Hilda the Breaker.
+turnin 99152
+goto 1420 21.96 47.25
+
+step
+only Undead
+note Bring the elixir bottles to Carolai Anise.
+turnin 95314
+goto 1420 59.43 52.19
 
 step
 only Undead

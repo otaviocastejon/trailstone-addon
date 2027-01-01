@@ -43,21 +43,21 @@ goto 1411 55.95 74.72
 
 step
 only Orc Troll
-note Accept Practical Prey from Vel'rin Fang.
-accept 817
-goto 1411 55.80 74.00
-
-step
-only Orc Troll
-note Accept Legging It from Vel'rin Fang.
-accept 96821
-goto 1411 55.80 74.00
-
-step
-only Orc Troll
 note Accept A Solvent Spirit from Master Vornal.
 accept 818
 goto 1411 55.80 74.40
+
+step
+only Orc Troll
+note Take Forgotten Loa Idols from Master Vornal.
+accept 97225
+goto 1411 55.94 74.39
+
+step
+only Orc Troll
+note Take Bloodtalon Matriarch from Xar'Ti.
+accept 97223
+goto 1411 55.28 75.49
 
 step
 only Orc Troll
@@ -67,15 +67,15 @@ goto 1411 54.20 73.20
 
 step
 only Orc Troll
-note Cross to the Echo Isles and gather tiger furs, makrura eyes, and crawler mucus.
-collect 817
-goto 1411 67.20 86.40
-
-step
-only Orc Troll
 note Collect Intact Makrura Eyes and Crawler Mucus along the coast.
 collect 818
 goto 1411 60.40 82.10
+
+step
+only Orc Troll
+note Pick up 8 Forgotten Loa Idols on the Echo Isles.
+collect 97225
+goto 1411 65.60 84.70
 
 step
 only Orc Troll
@@ -91,9 +91,9 @@ goto 1411 67.40 87.10
 
 step
 only Orc Troll
-note Hunt Ridgeshade creepers and lurkers near Sen'jin.
-kill 96821
-goto 1411 52.23 67.00
+note Kill the Bloodtalon Matriarch on the northern isle and take her eggs.
+collect 97223
+goto 1411 68.80 71.80
 
 step
 only Orc Troll
@@ -105,9 +105,35 @@ goto 1411 49.20 81.20
 
 step
 only Orc Troll
-note Return the tiger furs to Vel'rin Fang.
-turnin 817
-goto 1411 55.80 74.00
+note Take Lost in the Shadows from Pal'juh in Kolkar Crag.
+tip The walk starts at once. Rest first.
+accept 99123
+goto 1411 46.30 78.64
+
+step
+only Orc Troll
+note Lead Pal'juh out of Kolkar Crag.
+tip Stay close to Pal'juh.
+quest 99123
+goto 1411 51.41 79.29
+
+step
+only Orc Troll
+note Tell Master Vornal that Pal'juh is safe.
+turnin 99123
+goto 1411 55.94 74.39
+
+step
+only Orc Troll
+note Bring the eggs to Xar'Ti.
+turnin 97223
+goto 1411 55.28 75.49
+
+step
+only Orc Troll
+note Hand the idols to Master Gadrin.
+turnin 97225
+goto 1411 55.95 74.72
 
 step
 only Orc Troll
@@ -147,34 +173,21 @@ goto 1411 52.20 43.20
 
 step
 only Orc Troll
-note Report the Ridgeshade hunt to Gar'Thok.
-turnin 96821
-goto 1411 51.95 43.50
-
-step
-only Orc Troll
 note Accept Vanquish the Betrayers from Gar'Thok.
 accept 784
 goto 1411 51.95 43.50
 
 step
 only Orc Troll
+note Take For Honor from Turroc in Razor Hill.
+accept 96822
+goto 1411 53.95 42.59
+
+step
+only Orc Troll
 note Accept Carry Your Weight from Furl Scornbrow in the watchtower.
 accept 791
 goto 1411 49.80 40.40
-
-step
-only Orc Troll
-note Accept Break a Few Eggs from Cook Torka.
-opens 6
-accept 815
-goto 1411 51.10 42.40
-
-step
-only Orc Troll
-note Accept This Fruit Could Bite Back from Cook Torka.
-accept 96825
-goto 1411 51.20 42.40
 
 step
 only Orc Troll
@@ -204,59 +217,30 @@ goto 1411 58.40 56.80
 
 step
 only Orc Troll
+note Pick up the Raider's Bow, Battleaxe, and Shield outside Tiragarde Keep.
+collect 96822
+goto 1411 59.39 56.41 Raider's Bow
+also 1411 57.37 56.43 Raider's Battleaxe
+also 1411 56.54 53.00 Raider's Shield
+each
+
+step
+only Orc Troll
 note Accept From The Wreckage from Gar'Thok after the keep assault.
 turnin 784
 goto 1411 51.95 43.50
 
 step
 only Orc Troll
-note Accept the wreckage recovery.
-after 784
-accept 825
-goto 1411 51.95 43.50
-
-step
-only Orc Troll
-note Swim through the wreckage east of Tiragarde and recover Gnomish Tools.
-collect 825
-goto 1411 62.40 56.10
-
-step
-only Orc Troll
-note Return the tools and canvas scraps in Razor Hill.
-turnin 825
-goto 1411 51.95 43.50
+note Return the raider's weapons to Turroc.
+turnin 96822
+goto 1411 53.95 42.59
 
 step
 only Orc Troll
 note Turn Carry Your Weight in to Furl Scornbrow.
 turnin 791
 goto 1411 49.80 40.40
-
-step
-only Orc Troll
-note Collect Taillasher Eggs on the Echo Isles if you still need them.
-collect 815
-goto 1411 68.10 83.50
-also 1411 68.38 71.88
-
-step
-only Orc Troll
-note Gather Prickly Pear Fruit around Durotar.
-collect 96825
-goto 1411 47.60 49.20
-
-step
-only Orc Troll
-note Return Cook Torka's eggs and fruit.
-turnin 815
-goto 1411 51.10 42.40
-
-step
-only Orc Troll
-note Hand the prickly pears to Cook Torka.
-turnin 96825
-goto 1411 51.20 42.40
 
 step
 only Orc Troll
@@ -364,9 +348,30 @@ goto 1411 53.40 24.80
 
 step
 only Orc Troll
+note Use the Dull Storm Orb in your bags to start A Simmering Storm.
+drop 277661
+opens 7
+accept 97281
+
+step
+only Orc Troll
 note Return to Rezlak after the harpy hunt.
 turnin 835
 goto 1411 46.40 23.00
+
+step
+only Orc Troll
+note Show the storm orb to Rezlak.
+turnin 97281
+goto 1411 46.37 22.94
+
+step
+only Orc Troll
+note Take Stormy Potential from Rezlak.
+after 97281
+opens 6
+accept 97282
+goto 1411 46.37 22.94
 
 step
 only Orc Troll
@@ -374,6 +379,12 @@ note Accept Lost But Not Forgotten from Misha Tor'kren.
 opens 8
 accept 816
 goto 1411 43.00 30.20
+
+step
+only Orc Troll
+note Kill Thunder Lizards and Lightning Hides for 5 charged organs.
+collect 97282
+goto 1411 39.20 26.60
 
 step
 only Orc Troll
@@ -388,6 +399,12 @@ only Orc Troll
 note Return the amulet to Misha.
 turnin 816
 goto 1411 43.00 30.20
+
+step
+only Orc Troll
+note Bring the charged organs to Rezlak.
+turnin 97282
+goto 1411 46.37 22.94
 
 step
 only Orc Troll
