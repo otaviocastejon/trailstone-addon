@@ -405,9 +405,29 @@ goto 1421 65.80 24.60
 
 step
 only Horde
+note Kill Grimson the Pale in the Deep Elem Mine and take his head.
+collect 424
+goto 1421 58.58 44.86
+
+step
+only Horde
 note Return Rot Hide Ichor to Apothecary Renferrel.
 turnin 443
 goto 1421 42.80 40.90
+
+step
+only Horde
+note Bring Grimson's head to Dalar Dawnweaver.
+turnin 424
+goto 1421 44.20 39.80
+
+step
+only Horde
+note Take the next Arugal's Folly from Dalar Dawnweaver.
+after 424
+optional
+accept 99
+goto 1421 44.20 39.80
 
 step
 only Horde
@@ -523,6 +543,14 @@ goto 1421 42.98 73.18
 
 step
 only Horde
+note Kill the villagers of Pyrewood for their shackles.
+group
+tip Every villager is elite. Bring friends.
+collect 99
+goto 1421 44.60 72.80
+
+step
+only Horde
 note Find Valdred near the Greymane Wall and collect his hands.
 collect 530
 goto 1421 45.20 83.90
@@ -539,6 +567,26 @@ only Horde
 note Return Ambermill Investigations to Allister.
 turnin 479
 goto 1421 44.00 40.90
+
+step
+only Horde
+note Bring the Pyrewood shackles to Dalar Dawnweaver.
+turnin 99
+goto 1421 44.20 39.80
+
+step
+only Horde
+note Take Arugal's Folly from Dalar Dawnweaver.
+after 99
+accept 98298
+goto 1421 44.20 39.80
+
+step
+only Horde
+note Take Stop the Spread from Dalar Dawnweaver.
+after 99
+accept 98299
+goto 1421 44.20 39.80
 
 step
 only Horde
@@ -570,11 +618,15 @@ goto 1421 63.40 64.30
 
 step
 only Horde
-note Finish Dalar's later Arugal work. The last step wants a group.
-tip Bring friends for the Pyrewood shackles.
-group
-collect 424
-goto 1421 58.58 44.86
+note Kill Moonrage Bloodhowlers for 6 worgen bits.
+collect 98298
+goto 1421 50.80 77.00
+
+step
+only Horde
+note Kill 5 Sickly and 5 Haggard Refugees by the Greymane Wall.
+kill 98299
+goto 1421 44.40 84.50
 
 step
 only Horde
@@ -584,16 +636,9 @@ goto 1421 44.00 40.90
 
 step
 only Horde
-note Return the later Arugal work to Dalar.
-turnin 424
-goto 1421 44.20 39.80
-
-step
-only Horde
-note Take Arugal Must Die from Dalar Dawnweaver.
-after 424
-optional
-accept 99
+note Report to Dalar Dawnweaver.
+turnin 98298
+turnin 98299
 goto 1421 44.20 39.80
 
 step

@@ -180,6 +180,18 @@ goto 1436 54.00 52.80
 
 step
 only Alliance
+note Take Testing the Wells from Alba Fairmoon at Sentinel Hill.
+accept 92742
+goto 1436 52.48 52.97
+
+step
+only Alliance
+note Take Murloc Gills from Alba Fairmoon.
+accept 92744
+goto 1436 52.48 52.97
+
+step
+only Alliance
 note Hunt Defias trappers and smugglers around Jangolode and the northern farms.
 kill 12
 goto 1436 48.20 46.60 Defias Trapper, Defias Smuggler
@@ -188,9 +200,21 @@ also 1436 31.41 33.82 Defias Trapper
 
 step
 only Alliance
+note Fill a sample at the Molsen Farm well.
+collect 92742
+goto 1436 46.08 38.14 Molsen Farm Water Sample
+
+step
+only Alliance
 note Collect gnoll paws from the camps north of Jangolode Mine.
 collect 102
 goto 1436 43.00 14.00
+
+step
+only Alliance
+note Fill a sample at the Jansen Stead well.
+collect 92742
+goto 1436 56.62 18.69 Jansen Stead Water Sample
 
 step
 only Alliance
@@ -210,6 +234,12 @@ only Alliance
 note Return the gnoll paws to Captain Danuvin.
 turnin 102
 goto 1436 56.40 47.60
+
+step
+only Alliance
+note Bring the water samples to Alba Fairmoon.
+turnin 92742
+goto 1436 52.48 52.97
 
 step
 only Alliance
@@ -268,6 +298,12 @@ also 1436 40.79 39.81 Goretusk Snout, Stringy Vulture Meat, Okra
 
 step
 only Alliance
+note Kill murlocs along the shore for 7 gills.
+collect 92744
+goto 1436 34.70 18.40
+
+step
+only Alliance
 note Return Westfall Stew to Salma Saldean.
 turnin 38
 goto 1436 56.40 30.60
@@ -286,10 +322,9 @@ goto 1436 56.00 31.20
 
 step
 only Alliance
-note Take Keeper of the Flame from Captain Grayson at the lighthouse.
-accept 103
-keep 814 5
-goto 1436 30.00 86.00
+note Bring the gills to Alba Fairmoon.
+turnin 92744
+goto 1436 52.48 52.97
 
 step
 only Alliance
@@ -306,18 +341,6 @@ also 1436 44.47 8.75 Murloc Coastrunner
 also 1436 27.11 72.74 Murloc Tidehunter, Murloc Oracle
 also 1436 26.97 55.34 Murloc Oracle, Murloc Warrior
 also 1436 24.99 48.88 Murloc Oracle, Murloc Warrior
-
-step
-only Alliance
-note Loot five flasks of oil from the Harvest Watchers in the fields.
-collect 103
-goto 1436 40.00 51.00
-
-step
-only Alliance
-note Bring the harvest oil to Captain Grayson.
-turnin 103
-goto 1436 30.00 86.00
 
 step
 only Alliance

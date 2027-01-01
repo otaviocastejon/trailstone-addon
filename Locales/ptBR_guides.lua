@@ -2879,12 +2879,6 @@ Gather the Stormstout ingredients Drohn asked for.
 Junte os ingredientes da Malte do Trovão que Drohn pediu.
 Return the Stormstout brew to Drohn.
 Entregue a cerveja Malte do Trovão a Drohn.
-Take the next Chen keg if Drohn offers Trogg Brew.
-Aceite o próximo barril de Chen se Drohn oferecer a cerveja trogg.
-Gather the Trogg Brew ingredients.
-Junte os ingredientes da cerveja trogg.
-Return Trogg Brew to Drohn.
-Entregue a cerveja trogg a Drohn.
 If Margoz sent you with a collar, take it to Neeru Fireblade.
 Se Margoz mandou você com uma coleira, leve-a a Neeru Fireblade.
 Take Ak'Zeloth from Neeru Fireblade if the collar chain is open.
@@ -2909,14 +2903,16 @@ Look over Wailing Caverns west of the Crossroads.
 Dê uma olhada na {a718|Wailing Caverns}, a oeste de {a380|The Crossroads}.
 Around level 16, Wailing Caverns is a good dungeon if you have a group.
 Por volta do nível 16, {a718|Wailing Caverns} é uma boa masmorra se você tiver um grupo.
-Take Report to Kadrak from Thork.
-Aceite {q6541|Report to Kadrak} com Thork.
-Deliver Report to Kadrak at the north watch tower.
-Entregue {q6541|Report to Kadrak} na torre de vigia do norte.
 The northern Barrens route is done for now.
 A rota do norte dos {a17|The Barrens} está concluída por enquanto.
 Stonetalon Mountains is the next Horde map. Take the west road to Seereth Stonebreak. Jorn Skyseer waits at Camp Taurajo for the southern hunts.
 {a406|Stonetalon Mountains} é o próximo mapa da Horda. Siga a estrada do oeste até Seereth Stonebreak. Jorn Skyseer espera no {a378|Camp Taurajo} para as caçadas do sul: {q3261|Jorn Skyseer}.
+Take Parts and Pieces from Wrenix the Wretched in Ratchet.
+Aceite {q97253|Parts and Pieces} com Wrenix the Wretched em {a392|Ratchet}.
+Pick up 5 handfuls of parts from the piles in the upper pirate camp.
+Pegue 5 punhados de peças nas pilhas do acampamento pirata de cima.
+Hand the parts to Wrenix the Wretched.
+Entregue as peças a Wrenix the Wretched.
 ]])
 
 ns:RegisterWords("blasted", [[
@@ -3659,12 +3655,6 @@ Collect the satyr seal from Bashal'Aran for Asterion.
 Colete o selo do sátiro em {a446|Bashal'Aran} para Asterion.
 Return the seal to Asterion.
 Entregue o selo a Asterion.
-Take Bashal'Aran's last step from Asterion.
-Aceite a última etapa de {a446|Bashal'Aran} com Asterion.
-Destroy the Ancient Moonstone Seal in Ameth'Aran for Asterion.
-Destrua o selo antigo de pedra da lua em {a447|Ameth'Aran} para Asterion.
-Return to Asterion after the seal breaks.
-Volte a falar com Asterion depois que o selo se quebrar.
 Hunt Jai'vhanel north of Ameth'Aran, near the mountain wall.
 Cace Jai'vhanel ao norte de {a447|Ameth'Aran}, perto da encosta da montanha.
 Skirt the ruins. The owl fights alone.
@@ -3799,22 +3789,6 @@ Collect fine moonstalker pelts in southern Darkshore for Terenthis.
 Colete peles finas de espreitador-lunar no sul da {a148|Darkshore} para Terenthis.
 Return A Lost Master to Terenthis.
 Entregue {q986|A Lost Master} a Terenthis.
-Take the next A Lost Master from Terenthis. He hands you the Enchanted Moonstalker Cloak.
-Aceite a próxima {q993|A Lost Master} com Terenthis. Ele entrega a você o manto encantado de espreitador-lunar.
-Wave to Grimclaw on the southern road, then deliver the cloak to Volcor in the cave south of Blackwood Den.
-Acene para Grimclaw na estrada do sul e depois entregue o manto a Volcor na caverna ao sul do {a455|Blackwood Den}.
-Take Escape Through Stealth if you can use the cloak and sneak Volcor out. Skip if you would rather fight him to the road.
-Aceite {q995|Escape Through Stealth} se puder usar o manto e tirar Volcor de lá às escondidas. Pule se preferir lutar com ele até a estrada.
-Sneak Volcor out of the furbolg cave. Skip if Escape Through Stealth is not open.
-Tire Volcor da caverna dos furbolgs às escondidas. Pule se {q995|Escape Through Stealth} não estiver aberta.
-Report the stealth escape to Terenthis in Auberdine.
-Informe Terenthis, em {a442|Auberdine}, sobre a fuga furtiva.
-Take Escape Through Force if stealth is not the plan. Skip if Escape Through Stealth already finished.
-Aceite {q994|Escape Through Force} se a furtividade não for o plano. Pule se {q995|Escape Through Stealth} já foi concluída.
-Fight Volcor down to the southern road. Skip if Escape Through Force is not open.
-Abra caminho com Volcor até a estrada do sul. Pule se {q994|Escape Through Force} não estiver aberta.
-Report the force escape to Terenthis.
-Informe Terenthis sobre a fuga à força.
 Kill Murkdeep at the southern murloc camp when you are ready for the bounty.
 Mate Murkdeep no acampamento murloc do sul quando estiver pronto para a recompensa.
 This is a tougher shoreline fight. Bring help if the camp overwhelms you.
@@ -3859,6 +3833,20 @@ Find the large red crystal at the foot of the eastern mountains.
 Encontre o grande cristal vermelho ao pé das montanhas do leste.
 Redridge Mountains is next. Take the Auberdine boat to Menethil Harbor. From there the road leads through Loch Modan to Ironforge, and the tram to Stormwind.
 As {a44|Redridge Mountains} vêm a seguir. Pegue o barco de {a442|Auberdine} até {a150|Menethil Harbor}. De lá, a estrada passa por {a38|Loch Modan} até {a1537|Ironforge}, e o metrô leva a {a1519|Stormwind City}.
+Take It's All Fun and Games Until... from the Twilight Tome in the camp.
+Aceite {q98042|It's All Fun and Games Until...} no Twilight Tome do acampamento.
+Kill Twilight Disciples and Thugs until one drops a Peerless Eye.
+Mate Twilight Disciples e Thugs até um deles largar um Peerless Eye.
+Take Swelling Forces from Arbal at the Grove of the Ancients.
+Aceite {q98013|Swelling Forces} com Arbal no {a448|Grove of the Ancients}.
+Show the Peerless Eye to Thundris Windweaver.
+Mostre o Peerless Eye a Thundris Windweaver.
+Kill Stormscale Myrmidons, Sorceresses, and Warriors on the northern shore.
+Mate Stormscale Myrmidons, Sorceresses e Warriors na costa norte.
+The Warriors stand further east.
+Os Warriors ficam mais a leste.
+Report the naga losses to Arbal.
+Conte a Arbal as baixas das nagas.
 ]])
 
 ns:RegisterWords("deathknell-undead", [[
@@ -8716,8 +8704,6 @@ Accept Rat Catching from Mountaineer Kadrell.
 Aceite {q416|Rat Catching} com Mountaineer Kadrell.
 Accept Thelsamar Blood Sausages from Vidra Hearthstove.
 Aceite {q418|Thelsamar Blood Sausages} com Vidra Hearthstove.
-Accept Snowbound from Grenhild Darktalon.
-Aceite {q86667|Snowbound} com Grenhild Darktalon.
 Accept Mercenaries from Magistrate Bluntnose.
 Aceite {q255|Mercenaries} com Magistrate Bluntnose.
 Hunt Tunnel Rat kobolds west of Thelsamar for their ears.
@@ -8730,10 +8716,6 @@ Gather bear meat, boar intestines, and spider ichor around Thelsamar.
 Junte carne de urso, intestinos de javali e icor de aranha ao redor de {a144|Thelsamar}.
 Return Thelsamar Blood Sausages to Vidra Hearthstove.
 Entregue {q418|Thelsamar Blood Sausages} a Vidra Hearthstove.
-Collect a jar of snow near the South Gate pass.
-Colete um pote de neve perto da passagem do Portão Sul.
-Carry the snow to Norric Lochthane on the northwest shore.
-Leve a neve a Norric Lochthane na margem noroeste.
 Accept The Trogg Threat from Captain Rugelfuss in the southern tower.
 Aceite {q267|The Trogg Threat} com Captain Rugelfuss na torre do sul.
 Collect trogg stone teeth around Stonesplinter Valley.
@@ -8848,22 +8830,6 @@ Hunt the lodge beasts before Daryl's timer ends.
 Cace as feras do pavilhão antes que o tempo de Daryl acabe.
 Return Hunter's Boast to Daryl the Youngling.
 Entregue a bravata do caçador a Daryl the Youngling.
-Take Hunter's Challenge from Daryl the Youngling.
-Aceite o desafio do caçador com Daryl the Youngling.
-Hunt elder boars north of the lodge before the second timer ends.
-Cace javalis anciões ao norte do pavilhão antes que o segundo tempo acabe.
-Return Hunter's Challenge to Daryl the Youngling.
-Entregue o desafio do caçador a Daryl the Youngling.
-Speak with Vyrin Swiftwind at Farstrider Lodge.
-Fale com Vyrin Swiftwind no {a147|The Farstrider Lodge}.
-Find Ol' Sooty in the hills west of the loch.
-Encontre Ol' Sooty nas colinas a oeste do lago.
-Daryl the Youngling at the Farstrider Lodge takes the bear's hide.
-Daryl the Youngling, no {a147|The Farstrider Lodge}, recebe o couro do urso.
-Take the last word of the hunt from Daryl the Youngling.
-Aceite a última parte da caçada com Daryl the Youngling.
-Return the last Vyrin work at the lodge.
-Entregue a última missão de Vyrin no pavilhão.
 Take Find Bingles from Gnoarn in Ironforge's Tinker Town, near the tram.
 Aceite {q2039|Find Bingles} com Gnoarn em {a1537|Ironforge}, perto do metrô.
 Speak with Bingles Blastenheimer on the island.
@@ -8936,6 +8902,16 @@ Finish Resupplying the Excavation with Huldar.
 Conclua {q273|Resupplying the Excavation} com Huldar.
 Raise Ironforge's standard, then kill the trogg Headsplitter who answers it.
 Erga o estandarte de {a1537|Ironforge} e mate o trogg Headsplitter que aparecer.
+Take Twisting the Knife from Marek Ironheart.
+Aceite {q86758|Twisting the Knife} com Marek Ironheart.
+Find Daggerfang on the island shores and take back Marek's knife.
+Encontre Daggerfang nas margens da ilha e recupere a faca de Marek.
+Return the knife to Marek Ironheart.
+Devolva a faca a Marek Ironheart.
+Open the discarded fishing toolbox by the water and take Silver of the Waves.
+Abra a caixa de pesca abandonada perto da água e aceite {q86614|Silver of the Waves}.
+Return the silver hair clip to Khara Deepwater.
+Devolva a presilha de prata a Khara Deepwater.
 ]])
 
 ns:RegisterWords("mulgore-tauren", [[
@@ -11627,18 +11603,10 @@ Take Wand to Bethor from the Dusty Shelf.
 Aceite {q491|Wand to Bethor} na prateleira empoeirada.
 Carry the wand to Bethor Iceshard in Undercity.
 Leve a varinha a Bethor Iceshard na {a1497|Undercity}.
-Finish Dalar's later Arugal work. The last step wants a group.
-Termine o trabalho seguinte de Dalar sobre Arugal. A última etapa pede um grupo.
-Bring friends for the Pyrewood shackles.
-Leve amigos para conseguir os grilhões de {a204|Pyrewood Village}.
 Hearth to the Sepulcher if the stone is bound there.
 Use a pedra de regresso para voltar a {a228|The Sepulcher} se ela estiver definida lá.
 If the stone is cooling down or bound elsewhere, take the road north.
 Se a pedra estiver em recarga ou definida em outro lugar, siga a estrada para o norte.
-Return the later Arugal work to Dalar.
-Entregue o trabalho seguinte sobre Arugal a Dalar.
-Take Arugal Must Die from Dalar Dawnweaver.
-Aceite a missão de matar Arugal com Dalar Dawnweaver.
 Take the Undercity zeppelin to Orgrimmar.
 Pegue o zepelim da {a1497|Undercity} para {a1637|Orgrimmar}.
 Climb the tower between Brill and Undercity. The Orgrimmar zeppelin leaves from the west platform.
@@ -11649,6 +11617,26 @@ Sample for Helbrim is the Kalimdor handoff. Take the zeppelin from Undercity.
 {q1358|Sample for Helbrim} leva você a Kalimdor. Pegue o zepelim da {a1497|Undercity}.
 Silverpine is done for now.
 {a130|Silverpine Forest}: concluída por enquanto.
+Kill Grimson the Pale in the Deep Elem Mine and take his head.
+Mate Grimson the Pale na {a213|Deep Elem Mine} e pegue a cabeça dele.
+Bring Grimson's head to Dalar Dawnweaver.
+Leve a cabeça de Grimson a Dalar Dawnweaver.
+Take the next Arugal's Folly from Dalar Dawnweaver.
+Aceite a próxima Arugal's Folly com Dalar Dawnweaver.
+Kill the villagers of Pyrewood for their shackles.
+Mate os moradores de {a204|Pyrewood Village} para pegar as algemas.
+Every villager is elite. Bring friends.
+Todos os moradores são elite. Leve amigos.
+Bring the Pyrewood shackles to Dalar Dawnweaver.
+Leve as algemas de {a204|Pyrewood Village} a Dalar Dawnweaver.
+Take Stop the Spread from Dalar Dawnweaver.
+Aceite {q98299|Stop the Spread} com Dalar Dawnweaver.
+Kill Moonrage Bloodhowlers for 6 worgen bits.
+Mate Moonrage Bloodhowlers para obter 6 pedaços de worgen.
+Kill 5 Sickly and 5 Haggard Refugees by the Greymane Wall.
+Mate 5 Sickly Refugees e 5 Haggard Refugees perto da {a230|The Greymane Wall}.
+Report to Dalar Dawnweaver.
+Fale com Dalar Dawnweaver.
 ]])
 
 ns:RegisterWords("skyborne-zephras", [[
@@ -15341,14 +15329,10 @@ Return Goretusk Liver Pie to Salma Saldean.
 Entregue {q22|Goretusk Liver Pie} a Salma Saldean.
 Return The Killing Fields to Farmer Saldean.
 Entregue {q9|The Killing Fields} a Farmer Saldean.
-Take Keeper of the Flame from Captain Grayson at the lighthouse.
-Aceite {q103|Keeper of the Flame} com Captain Grayson no farol.
 Take The Coast Isn't Clear from Captain Grayson.
 Aceite {q152|The Coast Isn't Clear} com Captain Grayson.
 Clear the murloc camps along the western shore.
 Limpe os acampamentos dos murlocs ao longo da costa oeste.
-Bring the harvest oil to Captain Grayson.
-Leve o óleo da colheita a Captain Grayson.
 Return the coastal report to Captain Grayson.
 Entregue o relatório da costa a Captain Grayson.
 Take The Coastal Menace from Captain Grayson.
@@ -15415,8 +15399,6 @@ Redridge Mountains is the next Alliance map. Follow the east road through Elwynn
 {a44|Redridge Mountains} é o próximo mapa da Aliança. Siga a estrada do leste pela {a12|Elwynn Forest} até {a69|Lakeshire}.
 From level 15 on, follow the east road through Elwynn to Lakeshire in the Redridge Mountains. Below 15, Loch Modan comes first: go to Stormwind and take the tram.
 A partir do nível 15, siga a estrada leste por {a12|Elwynn Forest} até {a69|Lakeshire}, em {a44|Redridge Mountains}. Abaixo do 15, {a38|Loch Modan} vem primeiro: vá a {a1519|Stormwind City} e pegue o metrô.
-Loot five flasks of oil from the Harvest Watchers in the fields.
-Saqueie cinco frascos de óleo dos vigias da colheita nos campos.
 Kill the Defias Messenger near Moonbrook and take his message.
 Mate o mensageiro Défias perto de {a20|Moonbrook} e pegue a mensagem.
 He walks along the road. Look around if he is not there.
@@ -15425,6 +15407,20 @@ Bring the message to Gryan Stoutmantle.
 Leve a mensagem a Gryan Stoutmantle.
 Finish the red bandanas on the highwaymen and pathstalkers of the southern roads.
 Complete as bandanas vermelhas com os salteadores e batedores das estradas do sul.
+Take Testing the Wells from Alba Fairmoon at Sentinel Hill.
+Aceite {q92742|Testing the Wells} com Alba Fairmoon em {a108|Sentinel Hill}.
+Take Murloc Gills from Alba Fairmoon.
+Aceite {q92744|Murloc Gills} com Alba Fairmoon.
+Fill a sample at the Molsen Farm well.
+Colha uma amostra no poço da {a918|The Molsen Farm}.
+Fill a sample at the Jansen Stead well.
+Colha uma amostra no poço da {a916|The Jansen Stead}.
+Bring the water samples to Alba Fairmoon.
+Leve as amostras de água a Alba Fairmoon.
+Kill murlocs along the shore for 7 gills.
+Mate murlocs na costa para obter 7 guelras.
+Bring the gills to Alba Fairmoon.
+Leve as guelras a Alba Fairmoon.
 ]])
 
 ns:RegisterWords("duskwood-return", [[

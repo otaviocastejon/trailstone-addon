@@ -489,15 +489,33 @@ goto 1413 62.70 36.20
 
 step
 only Horde
+note Take Parts and Pieces from Wrenix the Wretched in Ratchet.
+accept 97253
+goto 1413 63.07 36.32
+
+step
+only Horde
 note Hunt Southsea pirates on the coast south of Ratchet.
 kill 887
 goto 1413 63.60 49.10
 
 step
 only Horde
+note Pick up 5 handfuls of parts from the piles in the upper pirate camp.
+collect 97253
+goto 1413 61.80 45.50
+
+step
+only Horde
 note Return Southsea Freebooters to Gazlowe.
 turnin 887
 goto 1413 62.70 36.20
+
+step
+only Horde
+note Hand the parts to Wrenix the Wretched.
+turnin 97253
+goto 1413 63.07 36.32
 
 step
 only Horde
@@ -841,31 +859,6 @@ goto 1413 62.30 38.40
 
 step
 only Horde
-note Take the next Chen keg if Drohn offers Trogg Brew.
-after 821
-optional
-opens 11
-accept 822
-goto 1413 62.30 38.40
-
-step
-only Horde
-note Gather the Trogg Brew ingredients.
-collect 822
-goto 1413 48.70 76.50 Lightning Gland
-also 1413 46.87 76.19 Thunderhawk Saliva Gland, Lightning Gland
-also 1413 46.91 67.13 Kodo Liver, Lightning Gland
-also 1413 47.41 51.29 Kodo Liver
-also 1413 52.65 43.44 Kodo Liver
-
-step
-only Horde
-note Return Trogg Brew to Drohn.
-turnin 822
-goto 1413 62.30 38.40
-
-step
-only Horde
 note Take The Demon Seed from Ak'Zeloth if he offers it.
 after 809
 optional
@@ -915,20 +908,6 @@ note Look over Wailing Caverns west of the Crossroads.
 tip Around level 16, Wailing Caverns is a good dungeon if you have a group.
 confirm
 goto 1413 46.00 36.40
-
-step
-only Horde
-note Take Report to Kadrak from Thork.
-opens 17
-accept 6541
-unless 6543
-goto 1413 51.50 30.90
-
-step
-only Horde
-note Deliver Report to Kadrak at the north watch tower.
-turnin 6541
-goto 1413 48.10 5.40
 
 step
 only Horde

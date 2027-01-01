@@ -148,12 +148,6 @@ goto 1432 34.80 49.30
 
 step
 only Alliance
-note Accept Snowbound from Grenhild Darktalon.
-accept 86667
-goto 1432 36.40 48.20
-
-step
-only Alliance
 note Accept Mercenaries from Magistrate Bluntnose.
 group
 opens 15
@@ -187,18 +181,6 @@ only Alliance
 note Return Thelsamar Blood Sausages to Vidra Hearthstove.
 turnin 418
 goto 1432 34.80 49.30
-
-step
-only Alliance
-note Collect a jar of snow near the South Gate pass.
-collect 86667
-goto 1432 19.90 62.60
-
-step
-only Alliance
-note Carry the snow to Norric Lochthane on the northwest shore.
-turnin 86667
-goto 1432 41.80 19.00
 
 step
 only Alliance
@@ -534,15 +516,34 @@ goto 1432 81.80 61.70
 
 step
 only Alliance
+note Take Twisting the Knife from Marek Ironheart.
+opens 12
+accept 86758
+goto 1432 81.76 61.66
+
+step
+only Alliance
 note Hunt crocolisks on the south island of the loch.
 collect 385
 goto 1432 56.40 54.20
 
 step
 only Alliance
+note Find Daggerfang on the island shores and take back Marek's knife.
+collect 86758
+goto 1432 62.70 46.20
+
+step
+only Alliance
 note Return Crocolisk Hunting to Marek Ironheart.
 turnin 385
 goto 1432 81.80 61.70
+
+step
+only Alliance
+note Return the knife to Marek Ironheart.
+turnin 86758
+goto 1432 81.76 61.66
 
 step
 only Alliance
@@ -564,62 +565,6 @@ only Alliance
 note Return Hunter's Boast to Daryl the Youngling.
 turnin 257
 goto 1432 83.50 65.50
-
-step
-only Alliance
-note Take Hunter's Challenge from Daryl the Youngling.
-opens 11
-after 257
-accept 258
-goto 1432 83.50 65.50
-
-step
-only Alliance
-note Hunt elder boars north of the lodge before the second timer ends.
-kill 258
-goto 1432 75.20 46.40
-also 1432 64.94 38.83
-
-step
-only Alliance
-note Return Hunter's Challenge to Daryl the Youngling.
-turnin 258
-goto 1432 83.50 65.50
-
-step
-only Alliance
-note Speak with Vyrin Swiftwind at Farstrider Lodge.
-group
-opens 15
-after 258
-accept 271
-goto 1432 81.70 64.10
-
-step
-only Alliance
-note Find Ol' Sooty in the hills west of the loch.
-kill 271
-goto 1432 37.40 62.20
-
-step
-only Alliance
-note Daryl the Youngling at the Farstrider Lodge takes the bear's hide.
-turnin 271
-goto 1432 83.47 65.46
-
-step
-only Alliance
-note Take the last word of the hunt from Daryl the Youngling.
-opens 15
-after 271
-accept 531
-goto 1432 83.47 65.46
-
-step
-only Alliance
-note Return the last Vyrin work at the lodge.
-turnin 531
-goto 1432 81.70 64.10
 
 step
 only Alliance
@@ -659,9 +604,22 @@ also 1432 70.80 25.59 Mo'grosh Brute, Mo'grosh Ogre, Mo'grosh Enforcer
 
 step
 only Alliance
+note Open the discarded fishing toolbox by the water and take Silver of the Waves.
+opens 13
+accept 86614
+goto 1432 45.68 43.29
+
+step
+only Alliance
 note Return Mercenaries to Magistrate Bluntnose.
 turnin 255
 goto 1432 34.60 44.40
+
+step
+only Alliance
+note Return the silver hair clip to Khara Deepwater.
+turnin 86614
+goto 1432 40.28 39.28
 
 step
 only Alliance

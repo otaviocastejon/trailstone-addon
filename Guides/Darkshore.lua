@@ -308,25 +308,6 @@ goto 1439 44.17 36.29
 
 step
 only NightElf
-note Take Bashal'Aran's last step from Asterion.
-after 956
-accept 957
-goto 1439 44.17 36.29
-
-step
-only NightElf
-note Destroy the Ancient Moonstone Seal in Ameth'Aran for Asterion.
-collect 957
-goto 1439 42.40 61.80
-
-step
-only NightElf
-note Return to Asterion after the seal breaks.
-turnin 957
-goto 1439 44.17 36.29
-
-step
-only NightElf
 note Hunt Jai'vhanel north of Ameth'Aran, near the mountain wall.
 tip Skirt the ruins. The owl fights alone.
 collect 98025
@@ -693,10 +674,32 @@ accept 950
 goto 1439 38.54 86.05
 
 step
+only Alliance
+note Take It's All Fun and Games Until... from the Twilight Tome in the camp.
+opens 12
+after 949
+accept 98042
+goto 1439 38.54 86.05
+
+step
+only Alliance
+note Kill Twilight Disciples and Thugs until one drops a Peerless Eye.
+collect 98042
+goto 1439 38.20 87.20
+
+step
 only NightElf
 note Speak with Onu to finish Return to Onu.
 turnin 950
 goto 1439 43.55 76.29
+
+step
+only Alliance
+note Take Swelling Forces from Arbal at the Grove of the Ancients.
+after 950
+opens 12
+accept 98013
+goto 1439 43.75 76.50
 
 step
 only NightElf
@@ -726,6 +729,12 @@ turnin 731
 goto 1439 37.44 41.84
 
 step
+only Alliance
+note Show the Peerless Eye to Thundris Windweaver.
+turnin 98042
+goto 1439 37.40 40.13
+
+step
 only NightElf
 note Accept A Lost Master from Terenthis after the furbolg reports.
 after 985
@@ -742,57 +751,6 @@ step
 only NightElf
 note Return A Lost Master to Terenthis.
 turnin 986
-goto 1439 39.37 43.48
-
-step
-only NightElf
-note Take the next A Lost Master from Terenthis. He hands you the Enchanted Moonstalker Cloak.
-after 986
-accept 993
-goto 1439 39.37 43.48
-
-step
-only NightElf
-note Wave to Grimclaw on the southern road, then deliver the cloak to Volcor in the cave south of Blackwood Den.
-turnin 993
-goto 1439 45.00 85.30
-
-step
-only NightElf
-note Take Escape Through Stealth if you can use the cloak and sneak Volcor out. Skip if you would rather fight him to the road.
-after 993
-accept 995
-goto 1439 45.00 85.30
-
-step
-only NightElf
-note Sneak Volcor out of the furbolg cave. Skip if Escape Through Stealth is not open.
-confirm
-goto 1439 45.00 85.30
-
-step
-only NightElf
-note Report the stealth escape to Terenthis in Auberdine.
-turnin 995
-goto 1439 39.37 43.48
-
-step
-only NightElf
-note Take Escape Through Force if stealth is not the plan. Skip if Escape Through Stealth already finished.
-after 993
-accept 994
-goto 1439 45.00 85.30
-
-step
-only NightElf
-note Fight Volcor down to the southern road. Skip if Escape Through Force is not open.
-confirm
-goto 1439 45.00 85.30
-
-step
-only NightElf
-note Report the force escape to Terenthis.
-turnin 994
 goto 1439 39.37 43.48
 
 step
@@ -841,6 +799,13 @@ collect 966
 goto 1439 55.40 26.80
 
 step
+only Alliance
+note Kill Stormscale Myrmidons, Sorceresses, and Warriors on the northern shore.
+tip The Warriors stand further east.
+kill 98013
+goto 1439 58.90 20.90
+
+step
 only NightElf
 note Return The Tower of Althalaxx to Balthule Shadowstrike.
 turnin 966
@@ -857,6 +822,12 @@ only NightElf
 note Return Buzzbox 525 to Wizbang Cranktoggle.
 turnin 1003
 goto 1439 41.39 80.56
+
+step
+only Alliance
+note Report the naga losses to Arbal.
+turnin 98013
+goto 1439 43.75 76.50
 
 step
 only NightElf
