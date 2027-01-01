@@ -32,6 +32,27 @@ local QUARTERS = {
 	["craftsmen's terrace"] = "Darnassus", ["lower rise"] = "Thunder Bluff",
 }
 
+-- Ships, zeppelins, and the tram, one line for each pair: where to board and where that one lands.
+-- Seconds are the usual wait and the ride.
+local SHIPS = {
+	{ kind = "zeppelin", side = "Horde", seconds = 240, a = { name = "Undercity", map = 1458, mapId = 1420, x = 60.70, y = 58.90 }, b = { name = "Orgrimmar", map = 1454, mapId = 1411, x = 50.80, y = 13.50 } },
+	{ kind = "zeppelin", side = "Horde", seconds = 240, a = { name = "Undercity", map = 1458, mapId = 1420, x = 61.78, y = 59.18 }, b = { name = "Grom'gol", mapId = 1434, x = 31.54, y = 29.36 } },
+	{ kind = "zeppelin", side = "Horde", seconds = 240, a = { name = "Orgrimmar", map = 1454, mapId = 1411, x = 50.70, y = 12.90 }, b = { name = "Grom'gol", mapId = 1434, x = 31.40, y = 29.90 } },
+	{ kind = "boat", seconds = 240, a = { name = "Ratchet", mapId = 1413, x = 63.70, y = 38.60 }, b = { name = "Booty Bay", mapId = 1434, x = 26.10, y = 73.35 } },
+	{ kind = "boat", side = "Alliance", seconds = 240, a = { name = "Auberdine", mapId = 1439, x = 32.30, y = 44.10 }, b = { name = "Menethil Harbor", mapId = 1437, x = 4.50, y = 56.70 } },
+	{ kind = "boat", side = "Alliance", seconds = 240, a = { name = "Theramore Isle", mapId = 1445, x = 71.70, y = 56.70 }, b = { name = "Menethil Harbor", mapId = 1437, x = 4.70, y = 63.80 } },
+	{ kind = "boat", side = "Alliance", seconds = 200, a = { name = "Auberdine", mapId = 1439, x = 33.20, y = 40.10 }, b = { name = "Rut'theran Village", mapId = 1438, x = 54.90, y = 96.80 } },
+	{ kind = "tram", side = "Alliance", seconds = 120, a = { name = "Stormwind", map = 1453, mapId = 1453, x = 69.60, y = 30.30 }, b = { name = "Ironforge", map = 1455, mapId = 1455, x = 76.40, y = 51.10 } },
+}
+-- A crossing on the same land must save this much over the road.
+local WORTH_SHIP = 120
+local SHIPS_KEEP = 60
+
+-- Teldrassil lies on the map of Kalimdor, but nobody walks there.
+local function land(continent, x, y)
+	return continent == 1 and x > 8500 and y > -1277 and y < 3815 and "teldrassil" or continent
+end
+
 local function plain(name)
 	return name:lower():gsub("^the ", "")
 end
@@ -86,12 +107,12 @@ local function travel(continent, x, y, target, worth)
 	if not tx or c ~= continent then
 		return nil
 	end
-	local plan = { kind = "walk", seconds = away(x, y, tx, ty) / pace }
+	local plan = land(c, tx, ty) == land(continent, x, y) and { kind = "walk", seconds = away(x, y, tx, ty) / pace } or nil
 	local from, toFrom = station(continent, x, y)
 	local to, toTarget = station(continent, tx, ty)
-	if from and from ~= to then
+	if from and from ~= to and (plan or land(c, tx, ty) == land(ns.Flights:World(to))) and land(continent, x, y) == land(ns.Flights:World(from)) then
 		local seconds = airSeconds(from, to, toFrom + toTarget, pace)
-		if seconds + worth < plan.seconds then
+		if not plan or seconds + worth < plan.seconds then
 			plan = { kind = "fly", seconds = seconds, from = from, to = to }
 		end
 	end
@@ -103,6 +124,76 @@ function Trips:Seconds(from, to)
 	local continent, x, y = Compat.PlaceWorldPos(from.mapId, from.x, from.y)
 	local plan = x and travel(continent, x, y, to, ROUTE_FLIGHT)
 	return plan and plan.seconds
+end
+
+-- Every crossing of this side, in both directions, with the seconds from each landing to the next dock.
+-- Flights learned meanwhile count after a minute.
+local function ships()
+	local time, side = GetTime(), Compat.Call(UnitFactionGroup, "player")
+	local list = Trips.ships
+	if list and list.side == side and time - list.time < SHIPS_KEEP then
+		return list
+	end
+	list = { side = side, time = time }
+	for i = 1, #SHIPS do
+		local ship = SHIPS[i]
+		if not ship.side or ship.side == side then
+			list[#list + 1] = { ship = ship, from = ship.a, to = ship.b, onward = {} }
+			list[#list + 1] = { ship = ship, from = ship.b, to = ship.a, onward = {} }
+		end
+	end
+	for i = 1, #list do
+		local continent, x, y = Compat.PlaceWorldPos(list[i].to.mapId, list[i].to.x, list[i].to.y)
+		for j = 1, x and #list or 0 do
+			local leg = list[j].ship ~= list[i].ship and travel(continent, x, y, list[j].from, WORTH_FLIGHT)
+			list[i].onward[j] = leg and leg.seconds or nil
+		end
+	end
+	Trips.ships = list
+	return list
+end
+
+-- The quickest way over the water: the leg to the first dock, and the ship to take there.
+local function sail(continent, x, y, target, worth)
+	local list = ships()
+	local left = {}
+	for i = 1, #list do
+		local to = list[i].to
+		local c, tx, ty = Compat.PlaceWorldPos(to.mapId, to.x, to.y)
+		local leg = tx and travel(c, tx, ty, target, WORTH_FLIGHT)
+		left[i] = leg and leg.seconds or math.huge
+	end
+	-- Two more ships at most: Stormwind, Ironforge, Menethil, Auberdine, Darnassus.
+	for _ = 1, 3 do
+		for i = 1, #list do
+			for j, seconds in pairs(list[i].onward) do
+				left[i] = math.min(left[i], seconds + list[j].ship.seconds + left[j])
+			end
+		end
+	end
+	local best
+	for i = 1, #list do
+		local leg = left[i] < math.huge and travel(continent, x, y, list[i].from, worth)
+		local seconds = leg and leg.seconds + list[i].ship.seconds + left[i]
+		if seconds and (not best or seconds < best.seconds) then
+			best = { kind = "ship", seconds = seconds, ship = list[i], leg = leg, target = target }
+		end
+	end
+	return best
+end
+
+-- By land, or over the water when there is no other way or it is much quicker.
+-- roads: a written route names its own ships, so it is only helped when the player stands across the sea.
+local function route(continent, x, y, target, worth, roads)
+	local plan = travel(continent, x, y, target, worth)
+	if plan and roads then
+		return plan
+	end
+	local over = sail(continent, x, y, target, worth)
+	if over and (not plan or over.seconds + WORTH_SHIP < plan.seconds) then
+		return over
+	end
+	return plan
 end
 
 -- The way is on foot only because nobody told which paths there are: the flight master close by knows.
@@ -133,14 +224,16 @@ local function here()
 end
 
 -- The way from where the player stands. nil when no way is known.
-function Trips:Plan(target, onRoute, keepStone)
+function Trips:Plan(target, onRoute, keepStone, roads)
 	local worth = onRoute and ROUTE_FLIGHT or WORTH_FLIGHT
 	local continent, x, y = here()
 	if not x then
 		return nil
 	end
-	local plan = travel(continent, x, y, target, worth)
-	if plan and plan.kind == "walk" and not Compat.OnTaxi() then
+	local plan = route(continent, x, y, target, worth, roads)
+	if plan and plan.kind == "ship" and plan.leg.kind == "walk" and not Compat.OnTaxi() then
+		plan.leg = ask(plan.leg, continent, x, y, plan.ship.from, worth)
+	elseif plan and plan.kind == "walk" and not Compat.OnTaxi() then
 		plan = ask(plan, continent, x, y, target, worth)
 	end
 	if keepStone or Compat.OnTaxi() or not Compat.HearthReady() then
@@ -151,11 +244,21 @@ function Trips:Plan(target, onRoute, keepStone)
 	if home then
 		c, hx, hy = Compat.PlaceWorldPos(home.mapId, home.x, home.y)
 	end
-	local after = hx and travel(c, hx, hy, target, worth)
+	local after = hx and route(c, hx, hy, target, worth, roads)
 	if after and (not plan or after.seconds + HEARTH + (onRoute and ROUTE_HEARTH or WORTH_HEARTH) < plan.seconds) then
 		return { kind = "hearth", seconds = after.seconds + HEARTH, home = home, after = after }
 	end
 	return plan
+end
+
+-- How far a place is when several would do: one on this side of the water always comes first.
+function Trips:Cost(target, yards)
+	local plan = self:Plan(target)
+	if not plan then
+		return 100000 + yards
+	end
+	local over = plan.kind == "ship" or plan.after and plan.after.kind == "ship"
+	return plan.seconds + (over and 50000 or 0)
 end
 
 -- The place a route step leads to, when the way there is left to the player.
@@ -206,7 +309,7 @@ function Trips:Current()
 	if last and last.place == place and time - last.time < KEEP_SECONDS then
 		return last.plan
 	end
-	local plan = self:Plan(place, step ~= nil, step and stoneIsWanted(step, guide))
+	local plan = self:Plan(place, step ~= nil, step and stoneIsWanted(step, guide), step ~= nil and not guide.dungeon)
 	local text = self:Say(plan)
 	local changed = last and last.place == place and last.text ~= text
 	self.last = { place = place, time = time, plan = plan, text = text }
@@ -227,7 +330,17 @@ end
 -- The flight master to go to first, or nil when the arrow leads to the place itself.
 function Trips:Point()
 	local plan = self:Current()
-	if not plan or (plan.kind ~= "fly" and plan.kind ~= "ask") or Compat.OnTaxi() then
+	if not plan or Compat.OnTaxi() then
+		return nil
+	end
+	if plan.kind == "ship" then
+		local dock = plan.ship.from
+		if plan.leg.kind ~= "fly" and plan.leg.kind ~= "ask" then
+			return dock
+		end
+		plan = plan.leg
+	end
+	if plan.kind ~= "fly" and plan.kind ~= "ask" then
 		return nil
 	end
 	if not plan.point then
@@ -235,6 +348,10 @@ function Trips:Point()
 		plan.point = { mapId = point.mapId, x = point.x, y = point.y, flight = true }
 	end
 	return plan.point
+end
+
+local function portName(port)
+	return port.map and Compat.MapName(port.map) or port.name
 end
 
 function Trips:Say(plan)
@@ -247,6 +364,16 @@ function Trips:Say(plan)
 	end
 	if plan.kind == "ask" then
 		return L["Ask the flight master of %s for a flight to %s."]:format(name(plan.from), name(plan.to))
+	end
+	if plan.kind == "ship" then
+		local from, to, kind = plan.ship.from, plan.ship.to, plan.ship.ship.kind
+		local text = (kind == "zeppelin" and L["Take the zeppelin from %s to %s."] or kind == "tram" and L["Take the Deeprun Tram from %s to %s."] or L["Take the boat from %s to %s."]):format(portName(from), portName(to))
+		if plan.leg.kind ~= "walk" then
+			return self:Say(plan.leg) .. " " .. text
+		end
+		local there = plan.target.mapId
+		local name = there ~= to.mapId and there ~= to.map and Compat.MapName(there)
+		return name and text .. " " .. L["Then go on to %s."]:format(name) or text
 	end
 	if plan.kind == "hearth" then
 		if plan.after.kind == "fly" then

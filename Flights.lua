@@ -35,6 +35,10 @@ local function yards(a, b)
 	return math.sqrt((x1 - x2) ^ 2 + (y1 - y2) ^ 2)
 end
 
+function Flights:World(node)
+	return world(node)
+end
+
 -- Every flight master for this character's side, on both continents. The game is asked until it answers.
 function Flights:Nodes()
 	if self.nodes then

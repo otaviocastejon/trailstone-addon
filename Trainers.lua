@@ -825,8 +825,7 @@ function Trainers:FindClass()
 	for i = 1, #LIST do
 		local trainer = LIST[i]
 		if trainer.kind == "class" and trainer.class == classFile and factionOk(trainer, faction) and (level <= BEGINNER_LEVEL or not trainer.beginner) then
-			local plan = ns.Trips:Plan(trainer)
-			local cost = plan and plan.seconds or 100000 + distanceTo(trainer)
+			local cost = ns.Trips:Cost(trainer, distanceTo(trainer))
 			if not bestCost or cost < bestCost then
 				best, bestCost = trainer, cost
 			end

@@ -100,8 +100,7 @@ function Weapons:Masters()
 		local lesson, cost = self:Lesson(master)
 		if lesson and ns.Trainers:Suits(master) then
 			local yards = ns.Trainers:Distance(master)
-			local plan = ns.Trips:Plan(master)
-			list[#list + 1] = { master = master, lesson = lesson, cost = cost, yards = yards, seconds = plan and plan.seconds or 100000 + yards }
+			list[#list + 1] = { master = master, lesson = lesson, cost = cost, yards = yards, seconds = ns.Trips:Cost(master, yards) }
 		end
 	end
 	table.sort(list, function(a, b)

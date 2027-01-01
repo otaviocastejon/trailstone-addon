@@ -25,6 +25,8 @@ local function check(name, ok, got)
 	if not ok then wrong = wrong + 1 end
 end
 local Window, Trips = ns.SkillsWindow, ns.Trips
+-- The docks of the real world mean nothing on this line. tests/ships.lua has them on the real maps.
+Trips.ships = { side = "Horde", time = math.huge }
 check("not before the world is ready", not Window:IsShown())
 Client:Fire("PLAYER_ENTERING_WORLD")
 check("the route question goes first", ns.Crossroads:IsShown() and not Window:IsShown())
