@@ -89,6 +89,66 @@ local function run(faction, race, tongue)
 		end
 	end
 	check("every quest fits the panel" .. at, bad == 0, bad)
+	-- The trip: what to do outside is one short line, and it points at every place that holds something.
+	local long, lost = {}, {}
+	for id in pairs(Client.done) do Client.done[id] = nil end
+	local function scan() ns.Quest.dirty = true ns.Quest:Scan() end
+	scan()
+	for _, dungeon in ipairs(D.list) do
+		local id = D:RegisterJourney(dungeon)
+		local steps = ns:EnsureParsed(ns.guidesById[id]).steps
+		local own = {}
+		for _, quest in ipairs(D:VisibleQuests(dungeon)) do own[quest.id] = true end
+		for _, quest in ipairs(D:VisibleQuests(dungeon)) do
+			for _, link in ipairs(quest.chain or {}) do
+				-- A link that is also on the list itself is picked up there and ends inside.
+				if link.work and not own[link.id] then
+					local said = ns:Say(link.work.note)
+					if #said > 105 then long[#long + 1] = said end
+					local found
+					for _, step in ipairs(steps) do
+						if step.notes[1] == link.work.note then
+							found = step.gotoPoint and step.gotoPoint.mapId == link.work.mapId and (link.drop or step.quest == link.id)
+								and #(step.spots or { 1 }) == 1 + #(link.work.also or {})
+						end
+					end
+					if not found then lost[#lost + 1] = dungeon.id .. " " .. link.id end
+				end
+			end
+		end
+	end
+	check("the card has room for the work" .. at, #long == 0, table.concat(long, " | "))
+	check("each work step knows its quest and places" .. at, #lost == 0, table.concat(lost, ", "))
+	if faction == "Horde" then
+		local goals = { { "Lake Skulker Moss", 5 }, { "Lake Creeper Moss", 5 }, { "Hardened Tumor", 1 } }
+		local have = { 0, 0, 0 }
+		C_QuestLog.GetQuestObjectives = function(id)
+			if id ~= 451 then return nil end
+			local list = {}
+			for i, goal in ipairs(goals) do
+				list[i] = { text = goal[1] .. ": " .. have[i] .. "/" .. goal[2], type = "item", numFulfilled = have[i], numRequired = goal[2], finished = have[i] >= goal[2] }
+			end
+			return list
+		end
+		-- The trip starts before the quest is in the log, as it does for most.
+		local step
+		for _, s in ipairs(ns:EnsureParsed(ns.guidesById["dungeon-lordaeron"]).steps) do if s.quest == 451 and s.action == "collect" then step = s end end
+		Client:Accept(451)
+		scan()
+		Client.map, Client.x, Client.y = 1421, 0.774, 0.261
+		check("the near shore first", ns:StepPoint(step).x == 76.70, ns:StepPoint(step).x)
+		have = { 0, 5, 0 }
+		scan()
+		Client.clock = (Client.clock or 0) + 5
+		check("still a tumor to find here", ns:StepPoint(step).x == 76.70, ns:StepPoint(step).x)
+		have = { 0, 5, 1 }
+		scan()
+		Client.clock = Client.clock + 5
+		check("then over to the skulkers", ns:StepPoint(step).x == 70.50, ns:StepPoint(step).x)
+		have = { 5, 5, 1 }
+		scan()
+		check("and done with the last", ns.Quest:AreObjectivesDone(451, "collect"))
+	end
 	check("no errors" .. at, #Client.errors == 0, Client.errors[1])
 end
 

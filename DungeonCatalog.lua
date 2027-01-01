@@ -58,7 +58,7 @@ local extra = {
 				id = 98815, name = "Highland Hides", minLevel = 24, side = "Alliance",
 				start = { mapId = 1437, x = 8.55, y = 55.78, npc = "James Halloran" },
 				chain = {
-					{ id = 484, name = "Young Crocolisk Skins", mapId = 1437, x = 8.55, y = 55.78, npc = "James Halloran", work = { mapId = 1437, x = 18.00, y = 40.00, note = "Collect the crocolisk skins around Menethil, then return to James Halloran." } },
+					{ id = 484, name = "Young Crocolisk Skins", mapId = 1437, x = 8.55, y = 55.78, npc = "James Halloran", work = { mapId = 1437, x = 18.59, y = 47.18, also = { { x = 51.91, y = 35.40 } }, note = "Collect the crocolisk skins around Menethil." } },
 				},
 			},
 			{
@@ -132,7 +132,7 @@ local extra = {
 				id = 96984, name = "Heart of Disruption", minLevel = 24, side = "Horde",
 				start = { mapId = 1421, x = 68.50, y = 45.20, npc = "Image of Archmage Modera" },
 				chain = {
-					{ id = 544, name = "Prison Break In", mapId = 1424, x = 61.60, y = 20.85, npc = "Magus Wordeen Voidglare", work = { mapId = 1416, x = 20.00, y = 85.00, note = "Recover the bloodstone pieces at Lordamere Internment Camp, then return to Tarren Mill." } },
+					{ id = 544, name = "Prison Break In", mapId = 1424, x = 61.60, y = 20.85, npc = "Magus Wordeen Voidglare", work = { mapId = 1416, x = 20.00, y = 85.00, note = "Recover the bloodstone pieces at Lordamere Internment Camp." } },
 					{ id = 92434, name = "Blood in the Streets", mapId = 1424, x = 61.60, y = 20.85, npc = "Magus Wordeen Voidglare", turnin = { mapId = 1421, x = 68.50, y = 45.20, npc = "Image of Archmage Modera" } },
 				},
 			},
@@ -184,7 +184,7 @@ local extra = {
 				id = 1113, name = "Hearts of Zeal", minLevel = 30, side = "Horde",
 				start = { mapId = 1458, x = 48.60, y = 69.60, npc = "Master Apothecary Faranell" },
 				chain = {
-					{ id = 1109, name = "Going, Going, Guano!", mapId = 1458, x = 48.60, y = 69.60, npc = "Master Apothecary Faranell", work = { mapId = 1413, x = 42.60, y = 88.50, note = "Finish Going, Going, Guano! in Razorfen Kraul, then ask Faranell for Hearts of Zeal." } },
+					{ id = 1109, name = "Going, Going, Guano!", mapId = 1458, x = 48.60, y = 69.60, npc = "Master Apothecary Faranell", work = { mapId = 1413, x = 42.60, y = 88.50, note = "Finish Going, Going, Guano! in Razorfen Kraul." } },
 				},
 			},
 			{
@@ -334,7 +334,7 @@ local extra = {
 				id = 1101, name = "The Crone of the Kraul", minLevel = 29, side = "Alliance",
 				start = { mapId = 1444, x = 89.60, y = 46.60, npc = "Falfindel Waywarder" },
 				chain = {
-					{ id = 1100, name = "Lonebrow's Journal", mapId = 1441, x = 31.30, y = 28.10, npc = "Henrig Lonebrow's Journal", drop = true, turnin = { mapId = 1444, x = 89.60, y = 46.60, npc = "Falfindel Waywarder" }, work = { mapId = 1441, x = 31.30, y = 28.10, note = "Loot Henrig Lonebrow's Journal at the Great Lift, then take it to Falfindel Waywarder in Feralas." } },
+					{ id = 1100, name = "Lonebrow's Journal", mapId = 1441, x = 31.30, y = 28.10, npc = "Henrig Lonebrow's Journal", drop = true, turnin = { mapId = 1444, x = 89.60, y = 46.60, npc = "Falfindel Waywarder" }, work = { mapId = 1441, x = 31.30, y = 28.10, note = "Loot Henrig Lonebrow's Journal at the Great Lift." } },
 				},
 			},
 			{
@@ -549,7 +549,7 @@ local extra = {
 				id = 6521, name = "An Unholy Alliance", minLevel = 28, side = "Horde",
 				start = { mapId = 1458, x = 56.50, y = 92.60, npc = "Varimathras" },
 				chain = {
-					{ id = 6522, name = "An Unholy Alliance", mapId = 1413, x = 42.60, y = 88.50, npc = "Small Scroll", drop = true, turnin = { mapId = 1458, x = 56.50, y = 92.60, npc = "Varimathras" }, work = { mapId = 1413, x = 42.60, y = 88.50, note = "Loot the Small Scroll from Charlga in Razorfen Kraul, then take it to Varimathras." } },
+					{ id = 6522, name = "An Unholy Alliance", mapId = 1413, x = 42.60, y = 88.50, npc = "Small Scroll", drop = true, turnin = { mapId = 1458, x = 56.50, y = 92.60, npc = "Varimathras" }, work = { mapId = 1413, x = 42.60, y = 88.50, note = "Loot the Small Scroll from Charlga in Razorfen Kraul." } },
 				},
 			},
 			{
@@ -598,9 +598,9 @@ local extra = {
 				id = 1139, name = "The Lost Tablets of Will", minLevel = 35, side = "Alliance",
 				start = { mapId = 1455, x = 77.00, y = 9.00, npc = "Advisor Belgrum" },
 				chain = {
-					{ id = 720, name = "A Sign of Hope", mapId = 1418, x = 53.00, y = 34.00, npc = "Crumpled Map", drop = true, turnin = { mapId = 1418, x = 53.40, y = 43.40, npc = "Prospector Ryedol" }, work = { mapId = 1418, x = 53.00, y = 34.00, note = "Loot the crumpled map in the Badlands, then take it to Prospector Ryedol." } },
+					{ id = 720, name = "A Sign of Hope", mapId = 1418, x = 53.00, y = 34.00, npc = "Crumpled Map", drop = true, turnin = { mapId = 1418, x = 53.40, y = 43.40, npc = "Prospector Ryedol" }, work = { mapId = 1418, x = 53.00, y = 34.00, note = "Loot the crumpled map in the Badlands." } },
 					{ id = 721, name = "A Sign of Hope", mapId = 1418, x = 53.40, y = 43.40, npc = "Prospector Ryedol", turnin = { mapId = 1418, x = 37.90, y = 10.59, npc = "Hammertoe Grez" } },
-					{ id = 722, name = "Amulet of Secrets", mapId = 1418, x = 37.90, y = 10.59, npc = "Hammertoe Grez", work = { mapId = 1418, x = 42.60, y = 10.80, note = "Recover Hammertoe's amulet from Magregan Deepshadow outside Uldaman." } },
+					{ id = 722, name = "Amulet of Secrets", mapId = 1418, x = 37.90, y = 10.59, npc = "Hammertoe Grez", work = { mapId = 1418, x = 38.99, y = 19.73, note = "Recover Hammertoe's amulet from Magregan Deepshadow outside Uldaman." } },
 					{ id = 762, name = "An Ambassador of Evil", mapId = 1455, x = 77.50, y = 11.80, npc = "Historian Karnik", work = { mapId = 1418, x = 42.10, y = 28.90, note = "Finish the Ironforge threat chain, then kill Ambassador Infernus at Angor Fortress." }, turnin = { mapId = 1455, x = 77.00, y = 9.00, npc = "Advisor Belgrum" } },
 				},
 			},
@@ -908,7 +908,7 @@ local extra = {
 				start = { mapId = 1446, x = 52.70, y = 45.90, npc = "Marvon Rivetseeker" },
 				chain = {
 					{ id = 3380, name = "The Sunken Temple", mapId = 1444, x = 74.40, y = 43.40, npc = "Witch Doctor Uzer'i", turnin = { mapId = 1446, x = 52.70, y = 45.90, npc = "Marvon Rivetseeker" } },
-					{ id = 3444, name = "The Stone Circle", mapId = 1446, x = 52.70, y = 45.90, npc = "Marvon Rivetseeker", work = { mapId = 1413, x = 62.00, y = 38.00, note = "Recover Marvon's stone circle from his chest in Ratchet, then return to Tanaris." } },
+					{ id = 3444, name = "The Stone Circle", mapId = 1446, x = 52.70, y = 45.90, npc = "Marvon Rivetseeker", work = { mapId = 1413, x = 62.00, y = 38.00, note = "Recover Marvon's stone circle from his chest in Ratchet." } },
 				},
 			},
 			{
@@ -916,7 +916,7 @@ local extra = {
 				start = { mapId = 1446, x = 52.70, y = 45.90, npc = "Marvon Rivetseeker" },
 				chain = {
 					{ id = 3445, name = "The Sunken Temple", mapId = 1444, x = 31.80, y = 45.60, npc = "Angelas Moonbreeze", turnin = { mapId = 1446, x = 52.70, y = 45.90, npc = "Marvon Rivetseeker" } },
-					{ id = 3444, name = "The Stone Circle", mapId = 1446, x = 52.70, y = 45.90, npc = "Marvon Rivetseeker", work = { mapId = 1413, x = 62.00, y = 38.00, note = "Recover Marvon's stone circle from his chest in Ratchet, then return to Tanaris." } },
+					{ id = 3444, name = "The Stone Circle", mapId = 1446, x = 52.70, y = 45.90, npc = "Marvon Rivetseeker", work = { mapId = 1413, x = 62.00, y = 38.00, note = "Recover Marvon's stone circle from his chest in Ratchet." } },
 				},
 			},
 			{
@@ -1258,7 +1258,7 @@ local extra = {
 				id = 5526, name = "Shards of the Felvine", minLevel = 56,
 				start = { mapId = 1450, x = 51.60, y = 44.80, npc = "Rabine Saturna" },
 				chain = {
-					{ id = 5527, name = "A Reliquary of Purity", mapId = 1450, x = 51.60, y = 44.80, npc = "Rabine Saturna", work = { mapId = 1451, x = 63.00, y = 50.00, note = "Find the Reliquary of Purity in Southwind Village in Silithus, then return it to Rabine Saturna." } },
+					{ id = 5527, name = "A Reliquary of Purity", mapId = 1450, x = 51.60, y = 44.80, npc = "Rabine Saturna", work = { mapId = 1451, x = 63.23, y = 55.35, note = "Find the Reliquary of Purity in Southwind Village in Silithus." } },
 				},
 			},
 			{

@@ -100,8 +100,8 @@ Dungeons.list = {
 				id = 5728, name = "Hidden Enemies", minLevel = 9, side = "Horde",
 				start = { mapId = 1454, x = 31.80, y = 37.80, npc = "Thrall" },
 				chain = {
-					{ id = 5726, name = "Hidden Enemies", mapId = 1454, x = 31.80, y = 37.80, npc = "Thrall", work = { mapId = 1411, x = 54.00, y = 27.00, note = "Take the Burning Blade work at Skull Rock, then return to Thrall." } },
-					{ id = 5727, name = "Hidden Enemies", mapId = 1454, x = 31.80, y = 37.80, npc = "Thrall", work = { mapId = 1454, x = 49.60, y = 50.40, note = "Take the insignia to Neeru Fireblade in the Cleft of Shadow, then return to Thrall." }, turnin = { mapId = 1454, x = 31.80, y = 37.80, npc = "Thrall" } },
+					{ id = 5726, name = "Hidden Enemies", mapId = 1454, x = 31.80, y = 37.80, npc = "Thrall", work = { mapId = 1411, x = 51.61, y = 10.15, also = { { x = 42.01, y = 26.57 } }, note = "Kill the Burning Blade in Skull Rock or Thunder Ridge until the lieutenant's insignia drops." } },
+					{ id = 5727, name = "Hidden Enemies", mapId = 1454, x = 31.80, y = 37.80, npc = "Thrall", work = { mapId = 1454, x = 49.60, y = 50.40, action = "quest", speak = true, note = "Speak with Neeru Fireblade in the Cleft of Shadow." }, turnin = { mapId = 1454, x = 31.80, y = 37.80, npc = "Thrall" } },
 				},
 			},
 		},
@@ -135,7 +135,7 @@ Dungeons.list = {
 						mapId = 1426, x = 77.64, y = 61.51, npc = "Dark Iron Map",
 						drop = true,
 						turnin = { mapId = 1426, x = 64.80, y = 58.40, npc = "Earthseer Farsen" },
-						work = { mapId = 1426, x = 77.64, y = 61.51, note = "Loot the Dark Iron Map from the spies at Helm's Bed Lake, then take it to Earthseer Farsen." },
+						work = { mapId = 1426, x = 77.64, y = 61.51, note = "Loot the Dark Iron Map from the spies at Helm's Bed Lake." },
 					},
 				},
 			},
@@ -166,8 +166,8 @@ Dungeons.list = {
 				id = 92422, name = "The Wrath of Rath'mael", minLevel = 15, side = "Horde",
 				start = { mapId = 1420, x = 65.25, y = 60.20, npc = "Deathguard Kristof" },
 				chain = {
-					{ id = 356, name = "Rear Guard Patrol", mapId = 1420, x = 65.50, y = 60.20, npc = "Deathguard Linnea", work = { mapId = 1420, x = 76.00, y = 61.40, note = "Clear the Scourge around Balnir Farmstead, then report back to Deathguard Linnea." } },
-					{ id = 99156, name = "Rear Guard Patrol", mapId = 1420, x = 65.50, y = 60.20, npc = "Deathguard Linnea", work = { mapId = 1420, x = 86.00, y = 51.00, note = "Find Riptear near Venomweb Vale with a group, then bring the heart back to Deathguard Linnea." } },
+					{ id = 356, name = "Rear Guard Patrol", mapId = 1420, x = 65.50, y = 60.20, npc = "Deathguard Linnea", work = { mapId = 1420, x = 76.00, y = 61.40, action = "kill", note = "Clear the Scourge around Balnir Farmstead." } },
+					{ id = 99156, name = "Rear Guard Patrol", mapId = 1420, x = 65.50, y = 60.20, npc = "Deathguard Linnea", work = { mapId = 1420, x = 82.67, y = 44.69, note = "Find Riptear near Venomweb Vale with a group." } },
 				},
 			},
 			{
@@ -182,9 +182,9 @@ Dungeons.list = {
 				id = 95216, name = "The New Plague", minLevel = 15, side = "Horde",
 				start = { mapId = 1458, x = 46.60, y = 71.80, npc = "Theodore Griffs" },
 				chain = {
-					{ id = 447, name = "A Recipe For Death", mapId = 1421, x = 42.80, y = 40.80, npc = "Apothecary Renferrel", work = { mapId = 1421, x = 37.20, y = 17.40, note = "Collect the bear hearts and spider blood in northern Silverpine, then take them to Master Apothecary Faranell." }, turnin = { mapId = 1458, x = 48.80, y = 69.30, npc = "Master Apothecary Faranell" } },
-					{ id = 450, name = "A Recipe For Death", mapId = 1458, x = 48.80, y = 69.30, npc = "Master Apothecary Faranell", work = { mapId = 1421, x = 43.00, y = 73.00, note = "Loot Berard's journal from the inn in Pyrewood Village, then take it to Apothecary Renferrel." }, turnin = { mapId = 1421, x = 42.80, y = 40.80, npc = "Apothecary Renferrel" } },
-					{ id = 451, name = "A Recipe For Death", mapId = 1421, x = 42.80, y = 40.80, npc = "Apothecary Renferrel", work = { mapId = 1421, x = 74.00, y = 28.00, note = "Collect the lake moss and the hardened tumor on the islands east of Fenris Isle, then return to Master Apothecary Faranell." }, turnin = { mapId = 1458, x = 48.80, y = 69.30, npc = "Master Apothecary Faranell" } },
+					{ id = 447, name = "A Recipe For Death", mapId = 1421, x = 42.80, y = 40.80, npc = "Apothecary Renferrel", work = { mapId = 1421, x = 35.20, y = 9.60, names = "Skittering Blood, Grizzled Bear Heart", also = { { x = 37.68, y = 16.62, names = "Skittering Blood, Grizzled Bear Heart" } }, note = "Collect the bear hearts and spider blood in northern Silverpine." }, turnin = { mapId = 1458, x = 48.80, y = 69.30, npc = "Master Apothecary Faranell" } },
+					{ id = 450, name = "A Recipe For Death", mapId = 1458, x = 48.80, y = 69.30, npc = "Master Apothecary Faranell", work = { mapId = 1421, x = 43.00, y = 73.00, note = "Loot Berard's journal from the inn in Pyrewood Village." }, turnin = { mapId = 1421, x = 42.80, y = 40.80, npc = "Apothecary Renferrel" } },
+					{ id = 451, name = "A Recipe For Death", mapId = 1421, x = 42.80, y = 40.80, npc = "Apothecary Renferrel", work = { mapId = 1421, x = 70.50, y = 35.10, names = "Lake Skulker Moss, Hardened Tumor", also = { { x = 76.70, y = 23.41, names = "Lake Creeper Moss, Hardened Tumor" } }, note = "Take both kinds of moss and a hardened tumor from the creatures on the lake islands and shores." }, turnin = { mapId = 1458, x = 48.80, y = 69.30, npc = "Master Apothecary Faranell" } },
 				},
 			},
 			{
@@ -238,7 +238,7 @@ Dungeons.list = {
 				id = 1491, name = "Smart Drinks", minLevel = 13,
 				start = { mapId = 1413, x = 62.37, y = 37.62, npc = "Mebok Mizzyrix" },
 				chain = {
-					{ id = 865, name = "Raptor Horns", mapId = 1413, x = 62.37, y = 37.62, npc = "Mebok Mizzyrix", work = { mapId = 1413, x = 57.40, y = 52.00, note = "Collect raptor horns around the Raptor Grounds, then return to Mebok Mizzyrix." } },
+					{ id = 865, name = "Raptor Horns", mapId = 1413, x = 62.37, y = 37.62, npc = "Mebok Mizzyrix", work = { mapId = 1413, x = 57.40, y = 52.00, note = "Collect raptor horns around the Raptor Grounds." } },
 				},
 			},
 			{
@@ -263,9 +263,9 @@ Dungeons.list = {
 				start = { mapId = 1456, x = 75.65, y = 31.61, npc = "Nara Wildmane" },
 				chain = {
 					{ id = 886, name = "The Barrens Oases", mapId = 1456, x = 78.50, y = 28.60, npc = "Arch Druid Hamuul Runetotem", turnin = { mapId = 1413, x = 52.26, y = 31.93, npc = "Tonga Runetotem" } },
-					{ id = 870, name = "The Forgotten Pools", mapId = 1413, x = 52.26, y = 31.93, npc = "Tonga Runetotem", work = { mapId = 1413, x = 45.00, y = 22.40, note = "Search the Forgotten Pools northwest of the Crossroads, then return to Tonga." } },
-					{ id = 877, name = "The Stagnant Oasis", mapId = 1413, x = 52.26, y = 31.93, npc = "Tonga Runetotem", work = { mapId = 1413, x = 55.60, y = 42.70, note = "Finish the Stagnant Oasis work, then return to Tonga." } },
-					{ id = 880, name = "Altered Beings", mapId = 1413, x = 52.26, y = 31.93, npc = "Tonga Runetotem", work = { mapId = 1413, x = 55.60, y = 42.70, note = "Collect the altered shells at the Stagnant Oasis, then return to Tonga." } },
+					{ id = 870, name = "The Forgotten Pools", mapId = 1413, x = 52.26, y = 31.93, npc = "Tonga Runetotem", work = { mapId = 1413, x = 45.00, y = 22.40, action = "quest", note = "Search the Forgotten Pools northwest of the Crossroads." } },
+					{ id = 877, name = "The Stagnant Oasis", mapId = 1413, x = 52.26, y = 31.93, npc = "Tonga Runetotem", work = { mapId = 1413, x = 55.60, y = 42.70, action = "quest", note = "Place Tonga's seeds in the fissure of the Stagnant Oasis." } },
+					{ id = 880, name = "Altered Beings", mapId = 1413, x = 52.26, y = 31.93, npc = "Tonga Runetotem", work = { mapId = 1413, x = 55.60, y = 42.70, also = { { x = 46.10, y = 38.85 } }, note = "Kill snapjaws at the Stagnant Oasis or the Lushwater Oasis for their altered shells." } },
 					{ id = 1489, name = "Hamuul Runetotem", mapId = 1413, x = 52.26, y = 31.93, npc = "Tonga Runetotem", turnin = { mapId = 1456, x = 78.50, y = 28.60, npc = "Arch Druid Hamuul Runetotem" } },
 					{ id = 1490, name = "Nara Wildmane", mapId = 1456, x = 78.50, y = 28.60, npc = "Arch Druid Hamuul Runetotem", turnin = { mapId = 1456, x = 75.65, y = 31.61, npc = "Nara Wildmane" } },
 				},
@@ -305,7 +305,7 @@ Dungeons.list = {
 					{ id = 135, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1453, x = 78.31, y = 70.74, npc = "Master Mathias Shaw" } },
 					{ id = 141, name = "The Defias Brotherhood", mapId = 1453, x = 78.31, y = 70.74, npc = "Master Mathias Shaw", turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
 					{ id = 142, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
-					{ id = 155, name = "The Defias Brotherhood", mapId = 1436, x = 55.60, y = 47.40, npc = "The Defias Traitor", work = { mapId = 1436, x = 43.00, y = 69.30, note = "Escort the Defias traitor through Moonbrook, then report to Gryan Stoutmantle." }, turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
+					{ id = 155, name = "The Defias Brotherhood", mapId = 1436, x = 55.60, y = 47.40, npc = "The Defias Traitor", work = { mapId = 1436, x = 43.00, y = 69.30, action = "quest", note = "Escort the Defias traitor through Moonbrook." }, turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
 				},
 			},
 			{
@@ -317,14 +317,14 @@ Dungeons.list = {
 					{ id = 135, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1453, x = 78.31, y = 70.74, npc = "Master Mathias Shaw" } },
 					{ id = 141, name = "The Defias Brotherhood", mapId = 1453, x = 78.31, y = 70.74, npc = "Master Mathias Shaw", turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
 					{ id = 142, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
-					{ id = 155, name = "The Defias Brotherhood", mapId = 1436, x = 55.60, y = 47.40, npc = "The Defias Traitor", work = { mapId = 1436, x = 43.00, y = 69.30, note = "Escort the Defias traitor through Moonbrook, then report to Gryan Stoutmantle." }, turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
+					{ id = 155, name = "The Defias Brotherhood", mapId = 1436, x = 55.60, y = 47.40, npc = "The Defias Traitor", work = { mapId = 1436, x = 43.00, y = 69.30, action = "quest", note = "Escort the Defias traitor through Moonbrook." }, turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
 				},
 			},
 			{
 				id = 92753, name = "Destruction in Deadmines", minLevel = 9, side = "Alliance",
 				start = { mapId = 1436, x = 52.60, y = 53.20, npc = "Alba Fairmoon" },
 				chain = {
-					{ id = 92742, name = "Testing the Wells", mapId = 1436, x = 52.60, y = 53.20, npc = "Alba Fairmoon", work = { mapId = 1436, x = 52.60, y = 53.20, note = "Finish Testing the Wells and the later Alba Fairmoon work before Destruction in Deadmines opens." } },
+					{ id = 92742, name = "Testing the Wells", mapId = 1436, x = 52.60, y = 53.20, npc = "Alba Fairmoon", work = { mapId = 1436, x = 46.08, y = 38.14, names = "Molsen Farm Water Sample", also = { { x = 56.62, y = 18.69, names = "Jansen Stead Water Sample" } }, note = "Fill a water sample at the wells of the Molsen Farm and the Jansen Stead." } },
 				},
 			},
 			{
@@ -466,7 +466,7 @@ Dungeons.list = {
 				id = 378, name = "The Fury Runs Deep", minLevel = 22, side = "Alliance",
 				start = { mapId = 1437, x = 49.70, y = 18.30, npc = "Motley Garmason" },
 				chain = {
-					{ id = 303, name = "The Dark Iron War", mapId = 1437, x = 49.70, y = 18.30, npc = "Motley Garmason", work = { mapId = 1437, x = 48.00, y = 18.00, note = "Finish The Dark Iron War at Dun Modr, then ask Motley Garmason for the Stockade job." } },
+					{ id = 303, name = "The Dark Iron War", mapId = 1437, x = 49.70, y = 18.30, npc = "Motley Garmason", work = { mapId = 1437, x = 48.00, y = 18.00, also = { { x = 60.45, y = 24.86 } }, action = "kill", note = "Kill the Dark Iron dwarves in and around Dun Modr." } },
 				},
 			},
 			{
@@ -886,6 +886,10 @@ local function addLine(lines, text)
 	lines[#lines + 1] = text
 end
 
+local function place(word, mapId, spot)
+	return ("%s %d %.2f %.2f %s"):format(word, mapId, spot.x, spot.y, spot.names or "")
+end
+
 local function addStep(lines, step)
 	addLine(lines, "step")
 	if step.only then
@@ -897,13 +901,19 @@ local function addStep(lines, step)
 	if step.tip then
 		addLine(lines, "tip " .. step.tip)
 	end
+	if step.speak then
+		addLine(lines, "speak")
+	end
 	if step.action and step.quest then
 		addLine(lines, step.action .. " " .. step.quest)
 	elseif step.confirm then
 		addLine(lines, "confirm")
 	end
 	if step.mapId and step.x and step.y then
-		addLine(lines, ("goto %d %.2f %.2f"):format(step.mapId, step.x, step.y))
+		addLine(lines, place("goto", step.mapId, step))
+		for i = 1, step.also and #step.also or 0 do
+			addLine(lines, place("also", step.mapId, step.also[i]))
+		end
 	end
 	addLine(lines, "")
 end
@@ -921,14 +931,15 @@ local function addChainSteps(self, lines, quest, only, seen)
 			local turnin = link.turnin or { mapId = link.mapId, x = link.x, y = link.y, npc = link.npc }
 			if not questHeld(link.id) then
 				if link.drop then
+					local spot = link.work or link
 					addStep(lines, {
 						only = only,
 						note = link.work and link.work.note or L["Find the start for %s."]:format(self:QuestTitle(link)),
 						tip = L["This chain step starts from a drop or item."],
 						confirm = true,
-						mapId = link.mapId,
-						x = link.x,
-						y = link.y,
+						mapId = spot.mapId,
+						x = spot.x,
+						y = spot.y,
 					})
 				else
 					addStep(lines, {
@@ -943,17 +954,21 @@ local function addChainSteps(self, lines, quest, only, seen)
 					})
 				end
 			end
-			if link.work and not questReady(link.id) then
+			-- The text is written once, when the trip starts. A quest taken on the way still counts its own goals,
+			-- and one that starts from a drop has been named above.
+			if link.work and not questReady(link.id) and (questHeld(link.id) or not link.drop) then
 				addStep(lines, {
 					only = only,
 					note = link.work.note,
 					tip = L["Finish this chain step before the dungeon quest opens."],
-					action = questHeld(link.id) and "collect" or nil,
-					quest = questHeld(link.id) and link.id or nil,
-					confirm = not questHeld(link.id),
+					action = link.work.action or "collect",
+					quest = link.id,
+					speak = link.work.speak,
 					mapId = link.work.mapId,
 					x = link.work.x,
 					y = link.work.y,
+					names = link.work.names,
+					also = link.work.also,
 				})
 			end
 			addStep(lines, {

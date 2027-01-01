@@ -4389,26 +4389,26 @@ Encontre Warug a nordeste da aldeia Magram.
 ns:RegisterWords("dungeons", [[
 Maur Grimtotem's body inside Ragefire Chasm gives this.
 O corpo de Maur Grimtotem, dentro das {a2437|Ragefire Chasm}, oferece esta missão.
-Take the Burning Blade work at Skull Rock, then return to Thrall.
-Aceite o trabalho sobre a Lâmina Ardente na {a817|Skull Rock} e depois volte a falar com Thrall.
-Take the insignia to Neeru Fireblade in the Cleft of Shadow, then return to Thrall.
-Leve a insígnia a Neeru Fireblade em Cleft of Shadow e depois volte a falar com Thrall.
-Loot the Dark Iron Map from the spies at Helm's Bed Lake, then take it to Earthseer Farsen.
-Saqueie o mapa Ferro Negro dos espiões em {a212|Helm's Bed Lake} e depois leve-o a Earthseer Farsen.
+Kill the Burning Blade in Skull Rock or Thunder Ridge until the lieutenant's insignia drops.
+Mate a Lâmina Ardente na {a817|Skull Rock} ou no {a369|Thunder Ridge} até cair a insígnia do tenente.
+Speak with Neeru Fireblade in the Cleft of Shadow.
+Fale com Neeru Fireblade em Cleft of Shadow.
+Loot the Dark Iron Map from the spies at Helm's Bed Lake.
+Saqueie o mapa Ferro Negro dos espiões em {a212|Helm's Bed Lake}.
 The treaty tablet sits in a vault past the last Hall of Thanes boss.
 A tabuleta do tratado está em um cofre depois do último chefe do {a16919|The Hall of Thanes}.
 The Ghostly Attendant offers this inside the Hall of Thanes.
 Ghostly Attendant oferece esta missão dentro do {a16919|The Hall of Thanes}.
-Clear the Scourge around Balnir Farmstead, then report back to Deathguard Linnea.
-Elimine o Flagelo ao redor da {a165|Balnir Farmstead} e depois volte a falar com Deathguard Linnea.
-Find Riptear near Venomweb Vale with a group, then bring the heart back to Deathguard Linnea.
-Encontre Riptear perto do {a812|Venomweb Vale} com um grupo e depois leve o coração a Deathguard Linnea.
-Collect the bear hearts and spider blood in northern Silverpine, then take them to Master Apothecary Faranell.
-Colete os corações de urso e o sangue de aranha no norte da {a130|Silverpine Forest} e depois leve-os a Master Apothecary Faranell.
-Loot Berard's journal from the inn in Pyrewood Village, then take it to Apothecary Renferrel.
-Saqueie o diário de Berard na estalagem do {a204|Pyrewood Village} e depois leve-o a Apothecary Renferrel.
-Collect the lake moss and the hardened tumor on the islands east of Fenris Isle, then return to Master Apothecary Faranell.
-Colete o musgo do lago e o tumor endurecido nas ilhas a leste da {a172|Fenris Isle} e depois volte a falar com Master Apothecary Faranell.
+Clear the Scourge around Balnir Farmstead.
+Elimine o Flagelo ao redor da {a165|Balnir Farmstead}.
+Find Riptear near Venomweb Vale with a group.
+Encontre Riptear perto do {a812|Venomweb Vale} com um grupo.
+Collect the bear hearts and spider blood in northern Silverpine.
+Colete os corações de urso e o sangue de aranha no norte da {a130|Silverpine Forest}.
+Loot Berard's journal from the inn in Pyrewood Village.
+Saqueie o diário de Berard na estalagem do {a204|Pyrewood Village}.
+Take both kinds of moss and a hardened tumor from the creatures on the lake islands and shores.
+Pegue os dois tipos de musgo e um tumor endurecido das criaturas nas ilhas e margens do lago.
 This starts from a drop off The Baron in King's Alley.
 Esta missão começa com um saque de The Baron em {a16612|King's Alley}.
 The crest is an item pickup inside the ruins.
@@ -4419,20 +4419,20 @@ The insignia drops from undead inside the ruins.
 Os mortos-vivos dentro das ruínas deixam cair a insígnia.
 The keepsake sits near Rath'mael inside the ruins.
 A lembrança está perto de Rath'mael, dentro das ruínas.
-Collect raptor horns around the Raptor Grounds, then return to Mebok Mizzyrix.
-Colete chifres de raptor ao redor da {a1697|Raptor Grounds} e depois volte a falar com Mebok Mizzyrix.
+Collect raptor horns around the Raptor Grounds.
+Colete chifres de raptor ao redor da {a1697|Raptor Grounds}.
 The shard drops from Mutanus after the Naralex event.
 Mutanus deixa cair o estilhaço depois do evento de Naralex.
-Search the Forgotten Pools northwest of the Crossroads, then return to Tonga.
-Procure em {a386|The Forgotten Pools}, a noroeste de {a380|The Crossroads}, e depois volte a falar com Tonga.
-Finish the Stagnant Oasis work, then return to Tonga.
-Termine o trabalho em {a388|The Stagnant Oasis} e depois volte a falar com Tonga.
-Collect the altered shells at the Stagnant Oasis, then return to Tonga.
-Colete os cascos alterados em {a388|The Stagnant Oasis} e depois volte a falar com Tonga.
-Escort the Defias traitor through Moonbrook, then report to Gryan Stoutmantle.
-Escolte o traidor Défias por {a20|Moonbrook} e depois apresente-se a Gryan Stoutmantle.
-Finish Testing the Wells and the later Alba Fairmoon work before Destruction in Deadmines opens.
-Conclua Testing the Wells e as missões seguintes de Alba Fairmoon antes que Destruction, nas {a1581|The Deadmines}, fique disponível.
+Search the Forgotten Pools northwest of the Crossroads.
+Procure em {a386|The Forgotten Pools}, a noroeste de {a380|The Crossroads}.
+Place Tonga's seeds in the fissure of the Stagnant Oasis.
+Coloque as sementes de Tonga na fenda de {a388|The Stagnant Oasis}.
+Kill snapjaws at the Stagnant Oasis or the Lushwater Oasis for their altered shells.
+Mate snapjaws em {a388|The Stagnant Oasis} ou em Lushwater Oasis e pegue os cascos alterados.
+Escort the Defias traitor through Moonbrook.
+Escolte o traidor Défias por {a20|Moonbrook}.
+Fill a water sample at the wells of the Molsen Farm and the Jansen Stead.
+Encha uma amostra de água nos poços da {a918|The Molsen Farm} e do {a916|The Jansen Stead}.
 VanCleef drops the letter. It opens the Stockade chain later.
 VanCleef deixa cair a carta. Ela abre a série de {a717|The Stockade} mais tarde.
 Argent Guard Thaelrid offers this inside Blackfathom Deeps.
@@ -4445,8 +4445,8 @@ Argent Guard Thaelrid offers this inside. In Search of Thaelrid is the outdoor l
 Argent Guard Thaelrid oferece esta missão lá dentro. In Search of Thaelrid é a missão externa que leva até ela.
 Find Argent Guard Thaelrid inside Blackfathom Deeps and turn in In Search of Thaelrid.
 Encontre Argent Guard Thaelrid dentro das {a719|Blackfathom Deeps} e entregue In Search of Thaelrid.
-Finish The Dark Iron War at Dun Modr, then ask Motley Garmason for the Stockade job.
-Conclua The Dark Iron War em {a205|Dun Modr} e depois peça a Motley Garmason o serviço em {a717|The Stockade}.
+Kill the Dark Iron dwarves in and around Dun Modr.
+Mate os anões Ferro Negro em {a205|Dun Modr} e arredores.
 The letter drops from VanCleef in the Deadmines. Take it to Baros Alexston in Stormwind.
 VanCleef deixa cair a carta nas {a1581|The Deadmines}. Leve-a a Baros Alexston em {a1519|Stormwind City}.
 Neeru wants Taragaman the Hungerer dead in Ragefire Chasm. Bring the heart back to the Cleft of Shadow.
@@ -4581,8 +4581,8 @@ This opens after The Sleeping Druid, still inside the den.
 Esta missão fica disponível depois de The Sleeping Druid, ainda dentro da gruta.
 Sentinel Lynessa Duskblossom waits on the lower floor of the den.
 Sentinel Lynessa Duskblossom espera no andar de baixo da gruta.
-Collect the crocolisk skins around Menethil, then return to James Halloran.
-Colete os couros de crocolisco ao redor de {a150|Menethil Harbor} e depois volte a falar com James Halloran.
+Collect the crocolisk skins around Menethil.
+Colete os couros de crocolisco ao redor de {a150|Menethil Harbor}.
 Daewyn Songblade lies in a tent at the orc camp. Take the news back to Lakeshire.
 Daewyn Songblade está em uma tenda no acampamento orc. Leve a notícia de volta a {a69|Lakeshire}.
 The Titan Relic drops from the Relic Guardian. Take it to Prospector Whelgar.
@@ -4591,12 +4591,12 @@ The Titan Relic drops from the Relic Guardian. Take it to Elder Rise in Thunder 
 O guardião da relíquia deixa cair a relíquia dos titãs. Leve-a ao {a1639|Elder Rise}, no {a1638|Thunder Bluff}.
 Rexxie Copperclutch waits just inside the sewers, to the right of the entrance.
 Rexxie Copperclutch espera logo na entrada dos esgotos, à direita.
-Recover the bloodstone pieces at Lordamere Internment Camp, then return to Tarren Mill.
-Recupere os pedaços de jaspe-de-sangue no {a278|Lordamere Internment Camp} e depois volte para a {a272|Tarren Mill}.
+Recover the bloodstone pieces at Lordamere Internment Camp.
+Recupere os pedaços de jaspe-de-sangue no {a278|Lordamere Internment Camp}.
 Vorrel Sengutz is held in the Graveyard wing.
 Vorrel Sengutz está preso na ala do Cemitério.
-Finish Going, Going, Guano! in Razorfen Kraul, then ask Faranell for Hearts of Zeal.
-Conclua Going, Going, Guano! no {a491|Razorfen Kraul} e depois peça Hearts of Zeal a Faranell.
+Finish Going, Going, Guano! in Razorfen Kraul.
+Conclua Going, Going, Guano! no {a491|Razorfen Kraul}.
 The Sparklematic 5200 inside Gnomeregan takes a grime-encrusted object.
 A Sparklematic 5200, dentro de {a133|Gnomeregan}, aceita um objeto incrustado de sujeira.
 Kernobee waits in the room to the right of the Clean Room.
@@ -4607,8 +4607,8 @@ Willix the Importer waits in a tent near the last boss.
 Willix the Importer espera em uma tenda perto do último chefe.
 Heralath Fallowbrook lies near Charlga Razorflank.
 Heralath Fallowbrook está perto de Charlga Razorflank.
-Loot Henrig Lonebrow's Journal at the Great Lift, then take it to Falfindel Waywarder in Feralas.
-Saqueie o diário de Henrig Lonebrow em {a485|The Great Lift} e depois leve-o a Falfindel Waywarder em {a357|Feralas}.
+Loot Henrig Lonebrow's Journal at the Great Lift.
+Saqueie o diário de Henrig Lonebrow em {a485|The Great Lift}.
 The Small Scroll drops from Charlga Razorflank. Take it to Varimathras in the Undercity.
 Charlga Razorflank deixa cair o pergaminho pequeno. Leve-o a Varimathras na {a1497|Undercity}.
 The moulding drops from Tunk inside Krol'dok Stronghold.
@@ -4619,12 +4619,12 @@ Belnistrasz waits in the Murder Pens. Finish this before the escort.
 Belnistrasz espera em Murder Pens. Conclua esta missão antes da escolta.
 Belnistrasz offers the escort after Scourge of the Downs.
 Belnistrasz oferece a escolta depois de Scourge of the Downs.
-Loot the Small Scroll from Charlga in Razorfen Kraul, then take it to Varimathras.
-Saqueie o pergaminho pequeno de Charlga no {a491|Razorfen Kraul} e depois leve-o a Varimathras.
+Loot the Small Scroll from Charlga in Razorfen Kraul.
+Saqueie o pergaminho pequeno de Charlga no {a491|Razorfen Kraul}.
 Baelog's journal inside Uldaman opens the hidden chamber after The Lost Dwarves.
 O diário de Baelog, dentro de {a1337|Uldaman}, abre a câmara oculta depois de The Lost Dwarves.
-Loot the crumpled map in the Badlands, then take it to Prospector Ryedol.
-Saqueie o mapa amassado nos {a3|Badlands} e depois leve-o a Prospector Ryedol.
+Loot the crumpled map in the Badlands.
+Saqueie o mapa amassado nos {a3|Badlands}.
 Recover Hammertoe's amulet from Magregan Deepshadow outside Uldaman.
 Recupere o amuleto de Hammertoe, que está com Magregan Deepshadow, fora de {a1337|Uldaman}.
 Finish the Ironforge threat chain, then kill Ambassador Infernus at Angor Fortress.
@@ -4647,8 +4647,8 @@ Zaetar's spirit appears after Princess Theradras falls.
 O espírito de Zaetar aparece depois que Princess Theradras cai.
 Mason Connery appears after the last boss if The Questioner is still alive.
 Mason Connery aparece depois do último chefe se The Questioner ainda estiver vivo.
-Recover Marvon's stone circle from his chest in Ratchet, then return to Tanaris.
-Recupere o círculo de pedra de Marvon no baú dele em {a392|Ratchet} e depois volte para {a440|Tanaris}.
+Recover Marvon's stone circle from his chest in Ratchet.
+Recupere o círculo de pedra de Marvon no baú dele em {a392|Ratchet}.
 The essence drops from the Shade of Eranikus.
 Shade of Eranikus deixa cair a essência.
 Mistress Nagmara offers this in the Grim Guzzler.
@@ -4671,8 +4671,8 @@ Awbee waits on a ledge after Blackhand.
 Awbee espera em uma saliência depois de Blackhand.
 Blackhand's Command drops from the Scarshield Quartermaster.
 Scarshield Quartermaster deixa cair Blackhand's Command.
-Find the Reliquary of Purity in Southwind Village in Silithus, then return it to Rabine Saturna.
-Encontre o relicário da pureza em {a2738|Southwind Village}, em {a1377|Silithus}, e depois entregue-o a Rabine Saturna.
+Find the Reliquary of Purity in Southwind Village in Silithus.
+Encontre o relicário da pureza em {a2738|Southwind Village}, em {a1377|Silithus}.
 Lorekeeper Lydros in the Athenaeum wants Hydrospawn's essence from the East wing.
 Lorekeeper Lydros, no Athenaeum, quer a essência de Hydrospawn da ala leste.
 The Shen'dralar Ancient waits on the second floor of Dire Maul West.
