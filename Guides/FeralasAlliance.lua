@@ -627,6 +627,7 @@ only Alliance
 note Take Jonespyre's Request from Innkeeper Shyria.
 optional
 opens 47
+after 3781
 accept 3788
 unless 3791
 goto 1444 31.00 43.50
@@ -642,6 +643,7 @@ only Alliance
 note Take The Mystery of Morrowgrain from Quintis Jonespyre.
 optional
 opens 47
+after 3781
 accept 3791
 goto 1444 32.40 43.80
 

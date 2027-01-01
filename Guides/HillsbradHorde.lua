@@ -93,6 +93,7 @@ step
 only Horde
 note Take Blood of Innocents from Apothecary Lydon.
 optional
+after 1065
 accept 1066
 goto 1424 61.40 19.10
 

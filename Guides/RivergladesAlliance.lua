@@ -478,6 +478,12 @@ goto 2548 51.00 46.00
 
 step
 only Alliance
+note Use the Field Marshal's Log in your bags. It starts a quest.
+drop 266427
+accept 94885
+
+step
+only Alliance
 note Return Field Marshal's Log to Demar Brant.
 turnin 94885
 goto 2548 66.70 81.00
@@ -485,6 +491,7 @@ goto 2548 66.70 81.00
 step
 only Alliance
 note Take the search for Marshal Ryan from Demar Brant.
+after 94885
 accept 94887
 goto 2548 66.70 81.00
 

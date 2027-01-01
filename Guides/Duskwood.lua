@@ -45,6 +45,7 @@ goto 1431 71.90 46.40
 step
 only Alliance
 note Take Lord Ebonlocke's reply back to Magistrate Solomon in Lakeshire.
+after 145
 accept 146
 goto 1431 71.90 46.40
 

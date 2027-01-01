@@ -223,6 +223,115 @@ turnin 7
 goto 1429 48.92 41.61
 
 step
+only Human Warrior
+note Take McBride's Simple Letter to Llane Beshere.
+after 7
+accept 3100
+goto 1429 48.92 41.61
+
+step
+only Human Warrior
+note Speak with Llane Beshere in the abbey.
+turnin 3100
+goto 1429 50.24 42.29
+
+step
+only Human Paladin
+note Take McBride's Consecrated Letter to Brother Sammuel.
+after 7
+accept 3101
+goto 1429 48.92 41.61
+
+step
+only Human Paladin
+note Speak with Brother Sammuel in the abbey.
+turnin 3101
+goto 1429 50.43 42.12
+
+step
+only Human Rogue
+note Take McBride's Encrypted Letter to Jorik Kerridan.
+after 7
+accept 3102
+goto 1429 48.92 41.61
+
+step
+only Human Rogue
+note Speak with Jorik Kerridan behind the abbey.
+turnin 3102
+goto 1429 50.31 39.92
+
+step
+only Human Priest
+note Take McBride's Hallowed Letter to Priestess Anetta.
+after 7
+accept 3103
+goto 1429 48.92 41.61
+
+step
+only Human Priest
+note Speak with Priestess Anetta in the abbey.
+turnin 3103
+goto 1429 49.81 39.49
+
+step
+only Human Mage
+note Take McBride's Glyphic Letter to Khelden Bremen.
+after 7
+accept 3104
+goto 1429 48.92 41.61
+
+step
+only Human Mage
+note Speak with Khelden Bremen in the abbey.
+turnin 3104
+goto 1429 49.66 39.40
+
+step
+only Human Hunter
+note Take McBride's A Scribbled Letter to Tordrin Sternblade.
+after 7
+accept 92479
+goto 1429 48.92 41.61
+
+step
+only Human Hunter
+note Speak with Tordrin Sternblade behind the abbey.
+turnin 92479
+goto 1429 51.21 40.80
+
+step
+only Human Warlock
+note Take McBride's Tainted Letter to Drusilla La Salle.
+after 7
+accept 3105
+goto 1429 48.92 41.61
+
+step
+only Human Warlock
+note Speak with Drusilla La Salle beside the abbey.
+turnin 3105
+goto 1429 49.87 42.65
+
+step
+only Human Warlock
+note Take The Stolen Tome from Drusilla La Salle. It leads to your first demon.
+accept 1598
+goto 1429 49.87 42.65
+
+step
+only Human Warlock
+note Take Powers of the Void from the stolen books in the Defias camp to the east.
+collect 1598
+goto 1429 56.71 43.96
+
+step
+only Human Warlock
+note Return the tome to Drusilla La Salle.
+turnin 1598
+goto 1429 49.87 42.65
+
+step
 only Human
 note Take Investigate Echo Ridge Mine from Marshal McBride.
 after 7

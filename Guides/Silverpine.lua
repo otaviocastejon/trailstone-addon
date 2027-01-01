@@ -148,6 +148,14 @@ goto 1421 44.00 40.90
 
 step
 only Horde
+note Take Watching the Roads from Allister.
+after 482
+optional
+accept 95981
+goto 1421 44.00 40.90
+
+step
+only Horde
 note Find Deathstalker Erland at Malden's Orchard.
 accept 435
 goto 1421 56.20 9.20
@@ -535,6 +543,12 @@ goto 1421 60.80 63.70
 
 step
 only Horde
+note Kill the Dalaran Watchers and Wizards on the road east of Ambermill.
+kill 95981
+goto 1421 64.20 58.20
+
+step
+only Horde
 note Take Berard's Journal from the bookshelf in the inn of Pyrewood Village.
 tip Berard and the villagers are elite. Go with a friend, or sneak in and take only the journal.
 group
@@ -570,6 +584,12 @@ goto 1421 44.00 40.90
 
 step
 only Horde
+note Tell Allister the road is clear.
+turnin 95981
+goto 1421 44.00 40.90
+
+step
+only Horde
 note Bring the Pyrewood shackles to Dalar Dawnweaver.
 turnin 99
 goto 1421 44.20 39.80
@@ -592,7 +612,7 @@ step
 only Horde
 note Take The Weaver from Allister if Ambermill is done.
 optional
-after 479
+after 479 95981
 accept 480
 goto 1421 44.00 40.90
 

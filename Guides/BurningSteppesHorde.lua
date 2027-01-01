@@ -55,6 +55,7 @@ only Horde
 note Take Grark Lorkrub from Lexlort in Kargath.
 optional
 opens 52
+after 4082
 accept 4122
 goto 1418 5.80 47.60
 

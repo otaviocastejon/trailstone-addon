@@ -382,47 +382,20 @@ goto 1442 59.00 62.60
 
 step
 only Horde
-note Take Further Instructions from Ziz Fizziks.
-optional
-accept 1094
+note Take Super Reaper 6000 from Ziz Fizziks.
+accept 1093
 goto 1442 59.00 62.60
 
 step
 only Horde
-note Carry Ziz's envelope to Sputtervalve in Ratchet.
-turnin 1094
-goto 1413 63.00 37.20
+note Kill Venture Co. Operators in Windshear Crag until the shredder blueprints drop.
+collect 1093
+goto 1442 69.99 55.86
 
 step
 only Horde
-note Take Further Instructions from Sputtervalve.
-after 1094
-accept 1095
-goto 1413 63.00 37.20
-
-step
-only Horde
-note Return Sputtervalve's instructions to Ziz Fizziks.
-turnin 1095
-goto 1442 59.00 62.60
-
-step
-only Horde
-note Take Gerenzo Wrenchwhistle from Ziz Fizziks.
-after 1095
-accept 1096
-goto 1442 59.00 62.60
-
-step
-only Horde
-note Kill Gerenzo Wrenchwhistle near the water wheel above Cragpool Lake.
-collect 1096
-goto 1442 63.40 39.70
-
-step
-only Horde
-note Return Gerenzo's defeat to Ziz Fizziks.
-turnin 1096
+note Bring the blueprints to Ziz Fizziks.
+turnin 1093
 goto 1442 59.00 62.60
 
 step

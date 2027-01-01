@@ -518,6 +518,7 @@ note Take Family Tree from Cliffwatcher Longhorn.
 tip The letter goes to Desolace, so hold it until you get there.
 opens 32
 accept 5361
+unless 1365
 goto 1441 45.70 50.70
 
 step

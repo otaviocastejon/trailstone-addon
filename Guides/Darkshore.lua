@@ -854,6 +854,7 @@ only NightElf
 note Accept Holy Diver from Gwennyth Bly'Leggonde after the beach reports are done.
 optional
 opens 15
+after 4722 4723 4725 4727 4728 4730 4731 4732 4733
 accept 87760
 goto 1439 36.62 45.59
 

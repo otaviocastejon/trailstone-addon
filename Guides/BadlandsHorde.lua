@@ -262,6 +262,7 @@ goto 1418 2.90 47.40
 step
 only Horde
 note Take Myzrael's Allies from the Keystone in Arathi.
+after 652
 accept 688
 goto 1417 36.08 58.09
 
@@ -274,6 +275,7 @@ goto 1417 74.54 35.64
 step
 only Horde
 note Take Theldurin the Lost from Zaruk.
+after 688
 accept 687
 goto 1417 74.54 35.64
 
@@ -326,6 +328,7 @@ step
 only Horde
 note Take To the Undercity for Yagyin's Digest from Theldurin the Lost.
 optional
+after 709
 accept 728
 goto 1418 51.40 76.90
 

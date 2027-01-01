@@ -186,6 +186,13 @@ accept 3376
 goto 1412 44.26 77.22
 
 step
+only Tauren Shaman
+note Take Call of Earth from Seer Ravenfeather. It leads to your earth totem.
+opens 4
+accept 1519
+goto 1412 44.35 76.77
+
+step
 only Tauren
 note Collect Bristleback Belts in Brambleblade Ravine.
 collect 757
@@ -210,6 +217,12 @@ accept 781
 goto 1412 59.80 82.20
 
 step
+only Tauren Shaman
+note Kill Bristleback Shamans in the ravine and loot ritual salve.
+collect 1519
+goto 1412 58.80 76.70
+
+step
 only Tauren
 note Return Rite of Strength to Chief Hawkwind.
 turnin 757
@@ -232,6 +245,39 @@ only Tauren
 note Hand the attack plans to Chief Hawkwind if you looted the map.
 turnin 781
 goto 1412 44.18 76.07
+
+step
+only Tauren Shaman
+note Bring the salve to Seer Ravenfeather.
+turnin 1519
+goto 1412 44.35 76.77
+
+step
+only Tauren Shaman
+note Take the earth sapta from Seer Ravenfeather.
+after 1519
+accept 1520
+goto 1412 44.35 76.77
+
+step
+only Tauren Shaman
+note Drink the sapta here, then speak with the Minor Manifestation of Earth.
+tip You only see it while the sapta lasts.
+turnin 1520
+goto 1412 51.99 80.40
+
+step
+only Tauren Shaman
+note Take the last part of Call of Earth from the manifestation.
+after 1520
+accept 1521
+goto 1412 51.99 80.40
+
+step
+only Tauren Shaman
+note Return to Seer Ravenfeather for your earth totem.
+turnin 1521
+goto 1412 44.35 76.77
 
 step
 only Tauren

@@ -621,7 +621,7 @@ goto 1413 52.40 11.70
 
 step
 only Horde
-note Take The Escape from the Control Console.
+note Take Samophlange from the Control Console.
 after 894
 accept 900
 goto 1413 52.40 11.70
@@ -634,13 +634,13 @@ goto 1413 52.40 11.70
 
 step
 only Horde
-note Return The Escape to the Control Console.
+note Report the closed valves to the Control Console.
 turnin 900
 goto 1413 52.40 11.70
 
 step
 only Horde
-note Take Samophlange Manual from the Control Console.
+note Take the next part of Samophlange from the Control Console.
 after 900
 accept 901
 goto 1413 52.40 11.70

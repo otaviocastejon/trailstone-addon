@@ -206,6 +206,13 @@ turnin 92471
 goto 2521 42.70 23.60
 
 step
+only Horde Skyborne Shaman
+note Take Call of Earth from Windshaper Boro. It leads to your earth totem.
+opens 3
+accept 92466
+goto 2521 42.79 23.58
+
+step
 only Skyborne
 note Take the ursera hunt from Aetheen.
 opens 2
@@ -249,6 +256,12 @@ kill 92544
 goto 2521 35.10 33.30
 
 step
+only Horde Skyborne Shaman
+note Kill Al'Aketh cultists in the same camp until the Signet of Akir drops.
+collect 92466
+goto 2521 35.40 33.30
+
+step
 only Skyborne
 note Tell Hanaa the camp is cleared.
 turnin 92544
@@ -265,6 +278,39 @@ only Skyborne
 note Return the head to Aetheen.
 turnin 92470
 goto 2521 42.70 23.60
+
+step
+only Horde Skyborne Shaman
+note Bring the signet to Windshaper Boro.
+turnin 92466
+goto 2521 42.79 23.58
+
+step
+only Horde Skyborne Shaman
+note Take the earth sapta from Windshaper Boro.
+after 92466
+accept 92467
+goto 2521 42.79 23.58
+
+step
+only Horde Skyborne Shaman
+note Drink the sapta here, then speak with the Minor Manifestation of Earth.
+tip You only see it while the sapta lasts.
+turnin 92467
+goto 2521 49.67 23.80
+
+step
+only Horde Skyborne Shaman
+note Take the last part of Call of Earth from the manifestation.
+after 92467
+accept 92468
+goto 2521 49.67 23.80
+
+step
+only Horde Skyborne Shaman
+note Return to Windshaper Boro for your earth totem.
+turnin 92468
+goto 2521 42.79 23.58
 
 step
 only Skyborne

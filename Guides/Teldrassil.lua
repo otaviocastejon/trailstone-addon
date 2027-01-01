@@ -412,6 +412,12 @@ each
 
 step
 only NightElf
+note Fill the Amethyst Phial at the moonwell in Oracle Glade.
+collect 7383
+goto 1438 38.44 34.06
+
+step
+only NightElf
 note Find Sentinel Eralya Leafshadow on the road to the Oracle Glade.
 turnin 99046
 goto 1438 37.54 36.81
@@ -475,12 +481,6 @@ only NightElf
 note Deliver the inscribed bark to Fandral Staghelm in Darnassus.
 turnin 940
 goto 1457 34.80 9.30
-
-step
-only NightElf
-note Fill the Amethyst Phial at the Temple of the Moon fountain in Darnassus.
-collect 7383
-goto 1457 39.20 85.60
 
 step
 only NightElf

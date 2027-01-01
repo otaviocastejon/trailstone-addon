@@ -292,6 +292,19 @@ turnin 3364
 goto 1426 28.77 66.37
 
 step
+only Gnome Warlock
+note Take Beginnings from Alamar Grimm upstairs in Anvilmar. It leads to your first demon.
+accept 1599
+goto 1426 28.65 66.14
+
+step
+only Dwarf Gnome Shaman
+note Take Call of Earth from Teo Hammerstorm in Anvilmar. It leads to your earth totem.
+opens 4
+accept 94373
+goto 1426 28.79 66.18
+
+step
 only Dwarf Gnome
 note Accept Bring Back the Mug from Durnan Furcutter.
 opens 4
@@ -325,6 +338,20 @@ accept 218
 goto 1426 25.08 75.71
 
 step
+only Gnome Warlock
+note Kill Frostmane Novices in the troll cave and loot their feather charms.
+via 1426 26.80 79.86 Troll cave
+collect 1599
+goto 1426 29.40 81.00
+
+step
+only Dwarf Gnome Shaman
+note Kill Frostmane Novices in the troll cave until the Iceclaw Bear Pendant drops.
+via 1426 26.80 79.86 Troll cave
+collect 94373
+goto 1426 29.40 81.00
+
+step
 only Dwarf Gnome
 note Enter the troll cave and take Grelin's journal from Grik'nir the Cold.
 collect 218
@@ -343,6 +370,45 @@ note Accept Senir's Observations from Grelin.
 after 218
 accept 282
 goto 1426 25.08 75.71
+
+step
+only Gnome Warlock
+note Bring the feather charms to Alamar Grimm.
+turnin 1599
+goto 1426 28.65 66.14
+
+step
+only Dwarf Gnome Shaman
+note Bring the pendant to Teo Hammerstorm.
+turnin 94373
+goto 1426 28.79 66.18
+
+step
+only Dwarf Gnome Shaman
+note Take the earth sapta from Teo Hammerstorm.
+after 94373
+accept 94374
+goto 1426 28.79 66.18
+
+step
+only Dwarf Gnome Shaman
+note Drink the sapta here, then speak with the Minor Manifestation of Earth.
+tip You only see it while the sapta lasts.
+turnin 94374
+goto 1426 24.84 61.86
+
+step
+only Dwarf Gnome Shaman
+note Take the last part of Call of Earth from the manifestation.
+after 94374
+accept 94375
+goto 1426 24.84 61.86
+
+step
+only Dwarf Gnome Shaman
+note Return to Teo Hammerstorm for your earth totem.
+turnin 94375
+goto 1426 28.79 66.18
 
 step
 only Dwarf Gnome

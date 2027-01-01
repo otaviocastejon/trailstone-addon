@@ -93,155 +93,155 @@ turnin 1527
 goto 1413 56.03 19.89
 
 step
-only Human Dwarf Gnome NightElf Shaman
+only Alliance Shaman
 note Report to Bruegs Kindleborn in eastern Dun Morogh.
 turnin 94449
 goto 1426 87.94 44.80
 
 step
-only Human Dwarf Gnome NightElf Shaman
+only Alliance Shaman
 note Take the torch from Bruegs Kindleborn in eastern Dun Morogh.
 accept 94465
 goto 1426 87.94 44.80
 
 step
-only Human Dwarf Gnome NightElf Shaman
+only Alliance Shaman
 note Bring the torch to Braldir Ashmantle in Loch Modan.
 turnin 94465
 goto 1432 32.17 65.97
 
 step
-only Human Dwarf Gnome NightElf Shaman
+only Alliance Shaman
 note Braldir Ashmantle wants two things for a sapta. Take it.
 after 94465
 accept 94466
 goto 1432 32.17 65.97
 
 step
-only Human Dwarf Gnome NightElf Shaman
+only Alliance Shaman
 note Take fire tar in the northwest of Loch Modan.
 collect 94466
 carry 5026
 goto 1432 36.64 25.14
 
 step
-only Human Dwarf Gnome NightElf Shaman
+only Alliance Shaman
 note Take a reagent pouch from the Stonesplinter seers in the southwest.
 collect 94466
 carry 6652
 goto 1432 30.09 83.99
 
 step
-only Human Dwarf Gnome NightElf Shaman
+only Alliance Shaman
 note Bring Braldir Ashmantle the tar and the pouch.
 turnin 94466
 goto 1432 32.17 65.97
 
 step
-only Human Dwarf Gnome NightElf Shaman
+only Alliance Shaman
 note Take the trial of fire from Braldir Ashmantle.
 after 94466
 accept 94467
 goto 1432 32.17 65.97
 
 step
-only Human Dwarf Gnome NightElf Shaman
+only Alliance Shaman
 note Drink the sapta near the shrine, and defeat the Minor Manifestation of Fire.
 tip You only see it while the sapta lasts. Braldir hands out another one if you run out.
 collect 94467
 goto 1432 31.96 64.42
 
 step
-only Human Dwarf Gnome NightElf Shaman
+only Alliance Shaman
 note Put the ember in the brazier at the shrine.
 turnin 94467
 goto 1432 31.79 64.52
 
 step
-only Human Dwarf Gnome NightElf Shaman
+only Alliance Shaman
 note Take the lit torch from the brazier.
 after 94467
 accept 94468
 goto 1432 31.79 64.52
 
 step
-only Human Dwarf Gnome NightElf Shaman
+only Alliance Shaman
 note Return to Bruegs Kindleborn for your fire totem.
 turnin 94468
 goto 1426 87.94 44.80
 
 step
-only Skyborne Shaman
+only Horde Skyborne Shaman
 note Report to Sessaria Skystride in Valanaar.
 turnin 98517
 goto 2521 58.31 78.51
 
 step
-only Skyborne Shaman
+only Horde Skyborne Shaman
 note Take the torch from Sessaria Skystride in Valanaar.
 accept 97243
 goto 2521 58.31 78.51
 
 step
-only Skyborne Shaman
+only Horde Skyborne Shaman
 note Bring the torch to Olariaan Swiftburn at the Shrine of Flames.
 turnin 97243
 goto 2521 51.24 86.19
 
 step
-only Skyborne Shaman
+only Horde Skyborne Shaman
 note Olariaan Swiftburn wants the heart of a skypriest. Take it.
 after 97243
 accept 97244
 goto 2521 51.24 86.19
 
 step
-only Skyborne Shaman
+only Horde Skyborne Shaman
 note Defeat Skypriest Faladiel and take the heart.
 collect 97244
 goto 2521 64.43 63.71
 
 step
-only Skyborne Shaman
+only Horde Skyborne Shaman
 note Bring Olariaan Swiftburn the heart.
 turnin 97244
 goto 2521 51.24 86.19
 
 step
-only Skyborne Shaman
+only Horde Skyborne Shaman
 note Olariaan Swiftburn wants a mask next. Take it.
 after 97244
 accept 97245
 goto 2521 51.24 86.19
 
 step
-only Skyborne Shaman
+only Horde Skyborne Shaman
 note Find Kuramaa's home in the Shen'dar Highlands, defeat the spirit, and take the mask.
 collect 97245
 goto 2521 42.44 68.75
 
 step
-only Skyborne Shaman
+only Horde Skyborne Shaman
 note Bring Olariaan Swiftburn the mask.
 turnin 97245
 goto 2521 51.24 86.19
 
 step
-only Skyborne Shaman
+only Horde Skyborne Shaman
 note Take the ritual from Olariaan Swiftburn. A timer runs, so rest first.
 after 97245
 accept 97257
 goto 2521 51.24 86.19
 
 step
-only Skyborne Shaman
+only Horde Skyborne Shaman
 note Follow the ritual at the brazier here, then run the flame to Valanaar before the time is up.
 tip Do as Olariaan says. The second brazier stands beside Sessaria Skystride.
 collect 97257
 goto 2521 58.35 78.84
 
 step
-only Skyborne Shaman
+only Horde Skyborne Shaman
 note Finish with Sessaria Skystride for your fire totem.
 turnin 97257
 goto 2521 58.31 78.51

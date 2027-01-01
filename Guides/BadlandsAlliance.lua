@@ -406,6 +406,7 @@ goto 1432 65.90 65.60
 step
 only Alliance
 note Take Myzrael's Allies from the Keystone in Arathi.
+after 652
 accept 653
 goto 1417 36.08 58.09
 
@@ -418,6 +419,7 @@ goto 1455 50.83 5.62
 step
 only Alliance
 note Take Theldurin the Lost from Gerrig Bonegrip.
+after 653
 accept 687
 goto 1455 50.83 5.62
 
@@ -522,6 +524,7 @@ step
 only Alliance
 note Take To Ironforge for Yagyin's Digest from Theldurin the Lost.
 optional
+after 709
 accept 727
 goto 1418 51.40 76.90
 

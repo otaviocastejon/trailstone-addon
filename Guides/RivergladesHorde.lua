@@ -684,6 +684,7 @@ step
 only Horde
 note Take A Boar's Delight from Gobam at Bolder'ok.
 optional
+after 94733
 accept 94734
 goto 2548 67.00 17.20
 

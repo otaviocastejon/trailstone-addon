@@ -107,32 +107,32 @@ turnin 1882
 goto 1458 85.14 10.03
 
 step
-only Skyborne Mage
+only Alliance Skyborne Mage
 note Take Speak with Belann from Anathamaas Aetherwind.
 accept 93791
 goto 2521 65.91 80.57
 
 step
-only Skyborne Mage
+only Alliance Skyborne Mage
 note Find Belann Windwood in Valanaar.
 turnin 93791
 goto 2521 62.89 77.44
 
 step
-only Skyborne Mage
+only Alliance Skyborne Mage
 note Take Boughs in the Wind from Belann Windwood.
 after 93791
 accept 93797
 goto 2521 62.89 77.44
 
 step
-only Skyborne Mage
+only Alliance Skyborne Mage
 note Pick up a wind-infused bough in the highlands west of Valanaar.
 collect 93797
 goto 2521 48.37 67.48
 
 step
-only Skyborne Mage
+only Alliance Skyborne Mage
 note Bring Belann Windwood the bough.
 turnin 93797
 goto 2521 62.89 77.44

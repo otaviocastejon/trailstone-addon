@@ -2811,14 +2811,14 @@ Recover the stolen silver from the raptor nests south of Ratchet.
 Recupere a prata roubada nos ninhos de raptor ao sul de {a392|Ratchet}.
 Take Sputtervalve's papers to the Control Console at the Sludge Fen.
 Leve os papéis de Sputtervalve ao console de controle no {a382|The Sludge Fen}.
-Take The Escape from the Control Console.
-Aceite {q863|The Escape} no console de controle.
+Take Samophlange from the Control Console.
+Aceite {q900|Samophlange} no console de controle.
 Close the valves at the Sludge Fen.
 Feche as válvulas no {a382|The Sludge Fen}.
-Return The Escape to the Control Console.
-Entregue {q863|The Escape} no console de controle.
-Take Samophlange Manual from the Control Console.
-Aceite {q3924|Samophlange Manual} no console de controle.
+Report the closed valves to the Control Console.
+Informe ao console de controle que as válvulas estão fechadas.
+Take the next part of Samophlange from the Control Console.
+Aceite a próxima parte de {q901|Samophlange} no console de controle.
 Recover the key from Tinkerer Sniggles and take the Samophlange.
 Recupere a chave com Tinkerer Sniggles e pegue o Samophlange.
 Return the Samophlange pages to the Control Console.
@@ -3439,6 +3439,22 @@ Camp Narache is done. Follow the north road toward Bloodhoof Village.
 A {a221|Camp Narache} está concluída. Siga a estrada norte rumo à {a222|Bloodhoof Village}.
 Mulgore is next. The road north ends in Bloodhoof Village.
 {a215|Mulgore} vem a seguir. A estrada para o norte termina em {a222|Bloodhoof Village}.
+Take Call of Earth from Seer Ravenfeather. It leads to your earth totem.
+Aceite {q1519|Call of Earth} com Seer Ravenfeather. Ela leva ao seu totem da terra.
+Kill Bristleback Shamans in the ravine and loot ritual salve.
+Mate Bristleback Shamans na ravina e pegue o unguento ritual.
+Bring the salve to Seer Ravenfeather.
+Leve o unguento a Seer Ravenfeather.
+Take the earth sapta from Seer Ravenfeather.
+Aceite levar a sapta da terra de Seer Ravenfeather.
+Drink the sapta here, then speak with the Minor Manifestation of Earth.
+Beba a sapta aqui e fale com Minor Manifestation of Earth.
+You only see it while the sapta lasts.
+Você só a vê enquanto a sapta dura.
+Take the last part of Call of Earth from the manifestation.
+Aceite a última parte de {q1521|Call of Earth} com a manifestação.
+Return to Seer Ravenfeather for your earth totem.
+Volte a Seer Ravenfeather para receber o totem da terra.
 ]])
 
 ns:RegisterWords("coldridge-dwarfgnome", [[
@@ -3550,6 +3566,28 @@ Coldridge Valley is done. Follow the tunnel and the east road to Kharanos.
 O {a132|Coldridge Valley} está concluído. Siga o túnel e a estrada leste até {a131|Kharanos}.
 Dun Morogh is next. Go through the tunnel and follow the road east to Kharanos.
 {a1|Dun Morogh} vem a seguir. Atravesse o túnel e siga a estrada para o leste até {a131|Kharanos}.
+Take Beginnings from Alamar Grimm upstairs in Anvilmar. It leads to your first demon.
+Aceite {q1599|Beginnings} com Alamar Grimm no andar de cima de {a77|Anvilmar}. Ela leva ao seu primeiro demônio.
+Take Call of Earth from Teo Hammerstorm in Anvilmar. It leads to your earth totem.
+Aceite {q94373|Call of Earth} com Teo Hammerstorm em {a77|Anvilmar}. Ela leva ao seu totem da terra.
+Kill Frostmane Novices in the troll cave and loot their feather charms.
+Mate Frostmane Novices na caverna dos trolls e pegue os amuletos de penas.
+Kill Frostmane Novices in the troll cave until the Iceclaw Bear Pendant drops.
+Mate Frostmane Novices na caverna dos trolls até cair o Iceclaw Bear Pendant.
+Bring the feather charms to Alamar Grimm.
+Leve os amuletos de penas a Alamar Grimm.
+Bring the pendant to Teo Hammerstorm.
+Leve o pingente a Teo Hammerstorm.
+Take the earth sapta from Teo Hammerstorm.
+Aceite levar a sapta da terra de Teo Hammerstorm.
+Drink the sapta here, then speak with the Minor Manifestation of Earth.
+Beba a sapta aqui e fale com Minor Manifestation of Earth.
+You only see it while the sapta lasts.
+Você só a vê enquanto a sapta dura.
+Take the last part of Call of Earth from the manifestation.
+Aceite a última parte de {q94375|Call of Earth} com a manifestação.
+Return to Teo Hammerstorm for your earth totem.
+Volte a Teo Hammerstorm para receber o totem da terra.
 ]])
 
 ns:RegisterWords("darkshore-nightelf", [[
@@ -9184,6 +9222,40 @@ Northshire is done. Follow the south road toward Goldshire.
 Você concluiu {a9|Northshire Valley}. Siga a estrada do sul rumo a {a87|Goldshire}.
 Elwynn Forest is next. The south road from the abbey gate ends in Goldshire. Keep the tracking kit if Tordrin gave you one.
 A {a12|Elwynn Forest} vem a seguir. A estrada para o sul, a partir do portão da abadia, termina em {a87|Goldshire}. Guarde o kit de rastreamento se Tordrin lhe deu um.
+Take McBride's Simple Letter to Llane Beshere.
+Leve {q3100|Simple Letter}, de McBride, a Llane Beshere.
+Speak with Llane Beshere in the abbey.
+Fale com Llane Beshere na abadia.
+Take McBride's Consecrated Letter to Brother Sammuel.
+Leve {q3101|Consecrated Letter}, de McBride, a Brother Sammuel.
+Speak with Brother Sammuel in the abbey.
+Fale com Brother Sammuel na abadia.
+Take McBride's Encrypted Letter to Jorik Kerridan.
+Leve {q3102|Encrypted Letter}, de McBride, a Jorik Kerridan.
+Speak with Jorik Kerridan behind the abbey.
+Fale com Jorik Kerridan atrás da abadia.
+Take McBride's Hallowed Letter to Priestess Anetta.
+Leve {q3103|Hallowed Letter}, de McBride, a Priestess Anetta.
+Speak with Priestess Anetta in the abbey.
+Fale com Priestess Anetta na abadia.
+Take McBride's Glyphic Letter to Khelden Bremen.
+Leve {q3104|Glyphic Letter}, de McBride, a Khelden Bremen.
+Speak with Khelden Bremen in the abbey.
+Fale com Khelden Bremen na abadia.
+Take McBride's A Scribbled Letter to Tordrin Sternblade.
+Leve {q92479|A Scribbled Letter}, de McBride, a Tordrin Sternblade.
+Speak with Tordrin Sternblade behind the abbey.
+Fale com Tordrin Sternblade atrás da abadia.
+Take McBride's Tainted Letter to Drusilla La Salle.
+Leve {q3105|Tainted Letter}, de McBride, a Drusilla La Salle.
+Speak with Drusilla La Salle beside the abbey.
+Fale com Drusilla La Salle ao lado da abadia.
+Take The Stolen Tome from Drusilla La Salle. It leads to your first demon.
+Aceite {q1598|The Stolen Tome} com Drusilla La Salle. Ela leva ao seu primeiro demônio.
+Take Powers of the Void from the stolen books in the Defias camp to the east.
+Pegue Powers of the Void nos livros roubados do acampamento Defias, a leste.
+Return the tome to Drusilla La Salle.
+Devolva o tomo a Drusilla La Salle.
 ]])
 
 ns:RegisterWords("plaguelands-alliance", [[
@@ -10045,6 +10117,8 @@ Return Elbrim's family belongings to him.
 Entregue a Elbrim os pertences da família dele.
 Kill Twilight cultists until the Field Marshal's Log drops.
 Mate cultistas do Crepúsculo até cair {q94885|Field Marshal's Log}.
+Use the Field Marshal's Log in your bags. It starts a quest.
+Use o Field Marshal's Log que está nas suas bolsas. Ele inicia uma missão.
 Return Field Marshal's Log to Demar Brant.
 Entregue {q94885|Field Marshal's Log} a Demar Brant.
 Take the search for Marshal Ryan from Demar Brant.
@@ -11635,6 +11709,12 @@ Kill 5 Sickly and 5 Haggard Refugees by the Greymane Wall.
 Mate 5 Sickly Refugees e 5 Haggard Refugees perto da {a230|The Greymane Wall}.
 Report to Dalar Dawnweaver.
 Fale com Dalar Dawnweaver.
+Take Watching the Roads from Allister.
+Aceite {q95981|Watching the Roads} com Allister.
+Kill the Dalaran Watchers and Wizards on the road east of Ambermill.
+Mate Dalaran Watchers e Dalaran Wizards na estrada a leste de {a233|Ambermill}.
+Tell Allister the road is clear.
+Diga a Allister que a estrada está livre.
 ]])
 
 ns:RegisterWords("skyborne-zephras", [[
@@ -12222,6 +12302,22 @@ Step through the Skyborne portal to Stormwind.
 Atravesse o portal dos celonatos para {a1519|Stormwind City}.
 Report to Bolvar Fordragon in the keep.
 Apresente-se a Bolvar Fordragon na bastilha.
+Take Call of Earth from Windshaper Boro. It leads to your earth totem.
+Aceite {q92466|Call of Earth} com Windshaper Boro. Ela leva ao seu totem da terra.
+Kill Al'Aketh cultists in the same camp until the Signet of Akir drops.
+Mate cultistas Al'Aketh no mesmo acampamento até cair o Signet of Akir.
+Bring the signet to Windshaper Boro.
+Leve o sinete a Windshaper Boro.
+Take the earth sapta from Windshaper Boro.
+Aceite levar a sapta da terra de Windshaper Boro.
+Drink the sapta here, then speak with the Minor Manifestation of Earth.
+Beba a sapta aqui e fale com Minor Manifestation of Earth.
+You only see it while the sapta lasts.
+Você só a vê enquanto a sapta dura.
+Take the last part of Call of Earth from the manifestation.
+Aceite a última parte de {q92468|Call of Earth} com a manifestação.
+Return to Windshaper Boro for your earth totem.
+Volte a Windshaper Boro para receber o totem da terra.
 ]])
 
 ns:RegisterWords("southern-barrens-horde", [[
@@ -12472,6 +12568,12 @@ Alliance Stonetalon work is done.
 O trabalho da Aliança na {a406|Stonetalon Mountains} está concluído.
 Ashenvale remains the Night Elf road. Hillsbrad is the shared Alliance 30 stay.
 O {a331|Ashenvale} continua sendo o caminho dos elfos noturnos. {a287|Hillsbrad} é a parada comum da Aliança no nível 30.
+Take Super Reaper 6000 from Ziz Fizziks.
+Aceite {q1093|Super Reaper 6000} com Ziz Fizziks.
+Kill Venture Co. Operators in Windshear Crag until the shredder blueprints drop.
+Mate Venture Co. Operators no {a461|Windshear Crag} até caírem as plantas do retalhador.
+Bring the blueprints to Ziz Fizziks.
+Leve as plantas a Ziz Fizziks.
 ]])
 
 ns:RegisterWords("stonetalon-horde", [[
@@ -12589,20 +12691,6 @@ Take Ziz Fizziks from Sputtervalve when you pass through Ratchet.
 Aceite {q1483|Ziz Fizziks} com Sputtervalve quando passar por {a392|Ratchet}.
 Hand Ziz's Super Reaper to Ziz Fizziks.
 Entregue o super-ceifador de Ziz a Ziz Fizziks.
-Take Further Instructions from Ziz Fizziks.
-Aceite {q1094|Further Instructions} com Ziz Fizziks.
-Carry Ziz's envelope to Sputtervalve in Ratchet.
-Leve o envelope de Ziz a Sputtervalve em {a392|Ratchet}.
-Take Further Instructions from Sputtervalve.
-Aceite {q1095|Further Instructions} com Sputtervalve.
-Return Sputtervalve's instructions to Ziz Fizziks.
-Entregue as instruções de Sputtervalve a Ziz Fizziks.
-Take Gerenzo Wrenchwhistle from Ziz Fizziks.
-Aceite {q1096|Gerenzo Wrenchwhistle} com Ziz Fizziks.
-Kill Gerenzo Wrenchwhistle near the water wheel above Cragpool Lake.
-Mate Gerenzo Wrenchwhistle perto da roda d'água acima do {a463|Cragpool Lake}.
-Return Gerenzo's defeat to Ziz Fizziks.
-Informe Ziz Fizziks sobre a derrota de Gerenzo.
 Hunt the shredders XT:4 and XT:9 in Windshear Crag.
 Cace os retalhadores XT:4 e XT:9 no {a461|Windshear Crag}.
 Return the shredder work to Seereth Stonebreak.
@@ -12615,6 +12703,12 @@ Stonetalon is done for now.
 {a406|Stonetalon Mountains}: concluída por enquanto.
 The southern Barrens are next. Take the road out past Malaka'jin into the Barrens, then go south to Camp Taurajo. Calling in the Reserves can wait until Thousand Needles.
 O sul dos {a17|The Barrens} vem a seguir. Pegue a estrada que passa por {a2539|Malaka'jin} até {a17|The Barrens}, depois siga para o sul até {a378|Camp Taurajo}. {q5881|Calling in the Reserves} pode esperar até {a400|Thousand Needles}.
+Take Super Reaper 6000 from Ziz Fizziks.
+Aceite {q1093|Super Reaper 6000} com Ziz Fizziks.
+Kill Venture Co. Operators in Windshear Crag until the shredder blueprints drop.
+Mate Venture Co. Operators no {a461|Windshear Crag} até caírem as plantas do retalhador.
+Bring the blueprints to Ziz Fizziks.
+Leve as plantas a Ziz Fizziks.
 ]])
 
 ns:RegisterWords("stranglethorn-alliance", [[
@@ -14306,8 +14400,6 @@ Return to Athridas Bearmantle after Ursal falls.
 Volte a falar com Athridas Bearmantle depois que Ursal cair.
 Take the next Crown of the Earth from Corithras Moonrage if he offers the Amethyst Phial.
 Aceite a próxima {q7383|Crown of the Earth} com Corithras Moonrage se ele oferecer o frasco de ametista.
-Fill the Amethyst Phial at the Temple of the Moon fountain in Darnassus.
-Encha o frasco de ametista na fonte do Templo da Lua em {a1657|Darnassus}.
 Return the Amethyst Phial to Corithras Moonrage.
 Entregue o frasco de ametista a Corithras Moonrage.
 Take the Filled Vessel from Corithras Moonrage if he offers the last Crown of the Earth.
@@ -14378,6 +14470,8 @@ Kill lashers near Lake Al'Ameth for 6 dewy fronds.
 Mate açoitadores perto do Lago Al'Ameth para obter 6 folhas orvalhadas.
 Bring the fronds, the vial, and the water to Byancie.
 Leve as folhas, o frasco e a água a Byancie.
+Fill the Amethyst Phial at the moonwell in Oracle Glade.
+Encha o Amethyst Phial no poço lunar da Oracle Glade.
 ]])
 
 ns:RegisterWords("thousand-needles-horde", [[
@@ -15238,6 +15332,26 @@ Pick up Ukor's Burden before leaving the Valley.
 Pegue o fardo de Ukor antes de sair do vale.
 Leave the Valley to the east, then take the right fork to Sen'jin Village.
 Saia do vale pelo leste e depois pegue a bifurcação à direita até a {a367|Sen'jin Village}.
+Take Gornek's Glyphic Parchment to Mai'ah.
+Leve {q98576|Glyphic Parchment}, de Gornek, a Mai'ah.
+Take Gornek's Tainted Tablet to Nartok.
+Leve {q98575|Tainted Tablet}, de Gornek, a Nartok.
+Take Call of Earth from Canaga Earthcaller. It leads to your earth totem.
+Aceite {q1516|Call of Earth} com Canaga Earthcaller. Ela leva ao seu totem da terra.
+Kill Felstalkers in the coven cave and loot their hooves.
+Mate Felstalkers na caverna do conciliábulo e pegue os cascos.
+Bring the hooves to Canaga Earthcaller.
+Leve os cascos a Canaga Earthcaller.
+Take the earth sapta from Canaga Earthcaller.
+Aceite levar a sapta da terra de Canaga Earthcaller.
+Drink the sapta here, then speak with the Minor Manifestation of Earth.
+Beba a sapta aqui e fale com Minor Manifestation of Earth.
+You only see it while the sapta lasts.
+Você só a vê enquanto a sapta dura.
+Take the last part of Call of Earth from the manifestation.
+Aceite a última parte de {q1518|Call of Earth} com a manifestação.
+Return to Canaga Earthcaller for your earth totem.
+Volte a Canaga Earthcaller para receber o totem da terra.
 ]])
 
 ns:RegisterWords("westfall-alliance", [[

@@ -393,8 +393,26 @@ goto 1442 59.00 62.60
 
 step
 only Alliance
+note Take Super Reaper 6000 from Ziz Fizziks.
+accept 1093
+goto 1442 59.00 62.60
+
+step
+only Alliance
+note Kill Venture Co. Operators in Windshear Crag until the shredder blueprints drop.
+collect 1093
+goto 1442 69.99 55.86
+
+step
+only Alliance
+note Bring the blueprints to Ziz Fizziks.
+turnin 1093
+goto 1442 59.00 62.60
+
+step
+only Alliance
 note Take Further Instructions from Ziz Fizziks.
-optional
+after 1093
 accept 1094
 goto 1442 59.00 62.60
 

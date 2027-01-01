@@ -893,6 +893,7 @@ step
 only Horde
 note Take Dream Dust in the Swamp from Krazek.
 optional
+after 1115
 accept 1116
 goto 1434 26.90 77.20
 
@@ -901,6 +902,7 @@ only Horde
 note Take Galvan's Finest Pupil from Galvan the Ancient.
 optional
 opens 40
+after 2761
 accept 2764
 goto 1434 50.60 20.50
 

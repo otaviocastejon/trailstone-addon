@@ -211,6 +211,32 @@ turnin 3086
 goto 1411 42.53 68.97
 
 step
+only Orc Mage
+note Take Gornek's Glyphic Parchment to Mai'ah.
+after 788
+accept 98576
+goto 1411 42.06 68.33
+
+step
+only Orc Mage
+note Speak with Mai'ah outside the Den.
+turnin 98576
+goto 1411 42.53 68.97
+
+step
+only Troll Warlock
+note Take Gornek's Tainted Tablet to Nartok.
+after 788
+accept 98575
+goto 1411 42.06 68.33
+
+step
+only Troll Warlock
+note Speak with Nartok inside the Den.
+turnin 98575
+goto 1411 40.65 68.52
+
+step
 only Orc Troll
 note Accept Sting of the Scorpid from Gornek.
 after 788
@@ -436,7 +462,7 @@ accept 792
 goto 1411 42.80 69.00
 
 step
-only Troll Mage
+only Orc Troll Mage
 note Accept Vile Familiars from Zureetha Fargaze.
 opens 2
 accept 792
@@ -449,7 +475,7 @@ kill 792
 goto 1411 44.80 56.40
 
 step
-only Troll Mage
+only Orc Troll Mage
 note Kill Vile Familiars at the Burning Blade cave northeast of the Valley.
 kill 792
 goto 1411 44.80 56.40
@@ -461,7 +487,7 @@ turnin 792
 goto 1411 42.80 69.00
 
 step
-only Troll Mage
+only Orc Troll Mage
 note Return to Zureetha after the familiar hunt.
 turnin 792
 goto 1411 42.80 69.00
@@ -473,6 +499,13 @@ accept 794
 goto 1411 42.80 69.00
 
 step
+only Orc Troll Shaman
+note Take Call of Earth from Canaga Earthcaller. It leads to your earth totem.
+opens 4
+accept 1516
+goto 1411 42.40 69.17
+
+step
 only Orc Troll
 note Recover the Burning Blade Medallion from deep inside the coven cave.
 collect 794
@@ -480,10 +513,50 @@ via 1411 45.34 56.36 Burning Blade cave
 goto 1411 42.70 52.90
 
 step
+only Orc Troll Shaman
+note Kill Felstalkers in the coven cave and loot their hooves.
+via 1411 45.34 56.36 Burning Blade cave
+collect 1516
+goto 1411 43.80 53.80
+
+step
 only Orc Troll
 note Bring the medallion back to Zureetha.
 turnin 794
 goto 1411 42.80 69.00
+
+step
+only Orc Troll Shaman
+note Bring the hooves to Canaga Earthcaller.
+turnin 1516
+goto 1411 42.40 69.17
+
+step
+only Orc Troll Shaman
+note Take the earth sapta from Canaga Earthcaller.
+after 1516
+accept 1517
+goto 1411 42.40 69.17
+
+step
+only Orc Troll Shaman
+note Drink the sapta here, then speak with the Minor Manifestation of Earth.
+tip You only see it while the sapta lasts.
+turnin 1517
+goto 1411 44.03 76.20
+
+step
+only Orc Troll Shaman
+note Take the last part of Call of Earth from the manifestation.
+after 1517
+accept 1518
+goto 1411 44.03 76.20
+
+step
+only Orc Troll Shaman
+note Return to Canaga Earthcaller for your earth totem.
+turnin 1518
+goto 1411 42.40 69.17
 
 step
 only Orc Troll
