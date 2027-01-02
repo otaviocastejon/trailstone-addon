@@ -78,9 +78,15 @@ for _, any in ipairs(ns.guides) do
 end
 local text = assert(io.open(root .. "/Trainers.lua", "rb")):read("*a")
 for map, x, y in text:gmatch("mapId = (%d+), x = ([%d.]+), y = ([%d.]+)") do use({ mapId = tonumber(map), x = tonumber(x), y = tonumber(y) }) end
+for _, dungeon in ipairs(ns.Dungeons.list) do
+	for _, quest in ipairs(dungeon.quests) do
+		use(quest.start)
+		use(ns.Dungeons:EndOf(quest))
+	end
+end
 for _, place in ipairs(ns.Places.list) do
 	local key = ("%d %.2f %.2f"):format(place[1], place[2], place[3])
-	if not used[key] or seen[key] or not ({ up = 1, down = 1, top = 1 })[place[4]] then check("a place in use, once: " .. key, false) end
+	if not used[key] or seen[key] or not ({ up = 1, down = 1, top = 1, above = 1, peak = 1 })[place[4]] then check("a place in use, once: " .. key, false) end
 	seen[key] = true
 end
 check("the list is not empty", #ns.Places.list > 50, #ns.Places.list)

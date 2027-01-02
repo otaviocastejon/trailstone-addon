@@ -4504,7 +4504,7 @@ qualquer morto-vivo
 any ectoplasm
 qualquer ectoplasma
 any deviate creature
-qualquer criatura anormal
+qualquer criatura anômala
 the undead miners
 os mineiros mortos-vivos
 any Defias
@@ -4545,12 +4545,12 @@ Mebok Mizzyrix in Ratchet wants six Wailing Essences from the ectoplasms. Raptor
 Mebok Mizzyrix, em {a392|Ratchet}, quer seis essências dos ectoplasmas. A missão Raptor Horns vem antes.
 Crane Operator Bigglefuzz at Ratchet wants the Venture Co. trouble in the Wailing Caverns stopped.
 Crane Operator Bigglefuzz, em {a392|Ratchet}, quer acabar com os problemas da Empreendimentos S.A. na {a718|Wailing Caverns}.
-Nalpak at the cavern mouth wants deviate hides from the mutated beasts inside.
-Nalpak, na boca da caverna, quer couros anômalos das feras mutantes lá dentro.
-Ebru at the cavern mouth wants the deviate leaders inside Wailing Caverns killed.
-Ebru, na boca da caverna, quer os líderes anômalos mortos dentro da {a718|Wailing Caverns}.
-The glowing shard drops from Mutanus after the Naralex event. Take it to the cavern mouth.
-Mutanus deixa cair o estilhaço luminoso depois do evento de Naralex. Leve-o até a boca da caverna.
+Nalpak in the small cave above the entrance wants deviate hides from the mutated beasts inside.
+Nalpak, na pequena caverna acima da entrada, quer couros anômalos das feras lá de dentro.
+Ebru in the small cave above the entrance wants four kinds of deviate creatures killed, seven of each.
+Ebru, na pequena caverna acima da entrada, quer quatro tipos de criaturas anômalas mortas, sete de cada.
+The glowing shard drops from Mutanus after the Naralex event. Take it to Falla Sagewind, on top of the mountain above.
+Mutanus deixa cair o estilhaço luminoso depois do evento de Naralex. Leve-o a Falla Sagewind, no topo da montanha acima.
 Nara Wildmane in Thunder Bluff wants the Fang leaders killed. The Barrens oases chain comes first.
 Nara Wildmane, no {a1638|Thunder Bluff}, quer os líderes da Presa mortos. A série dos oásis dos {a17|The Barrens} vem primeiro.
 Wilder Thistlenettle in Stormwind wants miners' gear recovered from the Deadmines.

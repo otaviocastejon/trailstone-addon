@@ -154,6 +154,7 @@ check("Magglish comes before the door, flowers and hides after", trip() == "959 
 Client.map, Client.x, Client.y = 1413, 0.46, 0.364
 check("still at the cave, going home takes him along", trip(true) == "959 door 962 1486", trip(true))
 ns.Compat.PlayerMapPos = function() return nil end
+check("whoever stands above the cave is said to", ns.Places:Floor(D:ById("wc").quests[5].start) == "above" and ns.Places:Floor(D.ends[6981]) == "peak")
 check("from elsewhere it does not lead back", trip(true) == "door", trip(true))
 local lost = {}
 for quest, places in pairs(D.outside) do

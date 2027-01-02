@@ -1,4 +1,5 @@
--- Where somebody stands when the flat map does not say it: upstairs, downstairs, or at the top of a tower.
+-- Where somebody stands when the flat map does not say it: upstairs, downstairs, at the top of a tower,
+-- in a cave above another one, or on a mountain.
 -- For everybody else the player who stands there and finds nobody is told to look on another floor.
 
 local ADDON, ns = ...
@@ -18,6 +19,9 @@ local LIST = {
 	{ 1413, 51.60, 30.90, "top" }, -- Darsok Swiftdagger
 	{ 1413, 62.70, 36.20, "up" }, -- Gazlowe
 	{ 1413, 45.30, 28.40, "up" }, -- Regthar Deathgate
+	{ 1413, 46.01, 35.74, "above" }, -- Ebru
+	{ 1413, 45.99, 35.66, "above" }, -- Nalpak
+	{ 1413, 48.18, 32.78, "peak" }, -- Falla Sagewind
 	{ 1416, 39.20, 14.40, "up" }, -- Elysa
 	{ 1416, 60.00, 43.80, "up" }, -- Gol'dir
 	{ 1418, 6.49, 47.20, "top" }, -- Neeka Bloodscar
@@ -106,8 +110,8 @@ local LIST = {
 	{ 1457, 39.10, 81.60, "up" }, -- Tyrande Whisperwind
 }
 
-local HERE = { up = "Here, upstairs", down = "Here, downstairs", top = "Here, at the top" }
-local GO = { up = "Go upstairs.", down = "Go downstairs.", top = "Go up to the top." }
+local HERE = { up = "Here, upstairs", down = "Here, downstairs", top = "Here, at the top", above = "Here, above you", peak = "Here, up the mountain" }
+local GO = { up = "Go upstairs.", down = "Go downstairs.", top = "Go up to the top.", above = "Go to the small cave above the entrance.", peak = "Go up the mountain, to the top." }
 local PEOPLE = { accept = true, turnin = true, talk = true }
 
 -- One number for each place on a map, since the arrow asks many times a second.
