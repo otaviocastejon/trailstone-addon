@@ -15,6 +15,9 @@ local BY_INSTANCE = {
 	[349] = { "marawicked", "marafoul", "marafalls" }, [389] = { "rfc" }, [429] = { "dme", "dmw", "dmn" },
 }
 
+-- What the card has room for: the goals of the first quest, and the quests below it.
+local GOALS, ROWS = 4, 7
+
 local function plain(name)
 	return (name:lower():gsub("^the ", ""):gsub("[^%w]", ""))
 end
@@ -54,11 +57,22 @@ function Inside:IsIn(dungeonId)
 	return false
 end
 
+-- Kills still to count. Loot can be seen in the bags, kills only here.
+local function wantsKills(questId)
+	local objectives = ns.Quest.objectives[questId]
+	for i = 1, objectives and #objectives or 0 do
+		if objectives[i].type == "monster" and not objectives[i].finished then
+			return true
+		end
+	end
+	return false
+end
+
 function Inside:Active()
 	return ns.db and not ns.db.hidden and not ns.nav and self:Dungeons() ~= nil
 end
 
--- The card's content in here: the first open quest in full, the others below, then what can still start in here.
+-- The card's content in here: one open quest in full, a quest with kills before the rest, the others below, then what can still start in here.
 -- A thing in the bags that starts a quest comes before all of it.
 function Inside:View()
 	local dungeons, name = self:Dungeons()
@@ -82,6 +96,11 @@ function Inside:View()
 			end
 		end
 	end
+	for i = 2, #open do
+		if wantsKills(open[i].id) and not wantsKills(open[1].id) then
+			table.insert(open, 1, table.remove(open, i))
+		end
+	end
 	local total = #open + ready
 	local view = {
 		title = #dungeons == 1 and dungeons[1].name or type(name) == "string" and name or dungeons[1].name,
@@ -92,7 +111,7 @@ function Inside:View()
 	}
 	local lead = pickup[1] and (pickup[1].held or not open[1]) and table.remove(pickup, 1)
 	local first = lead and 1 or 2
-	view.more = math.max(0, #open - first + 1 - 3)
+	view.more = math.max(0, #open - first + 1 - ROWS)
 	if lead then
 		view.icon = "Interface\\GossipFrame\\AvailableQuestIcon"
 		view.text, view.body = lead.text, lead.hint
@@ -100,7 +119,7 @@ function Inside:View()
 		view.icon = "Interface\\Icons\\Ability_DualWield"
 		view.text = ns.Dungeons:QuestTitle(open[1])
 		local lines = ns.Dungeons:GoalLines(open[1])
-		for i = 1, math.min(3, #lines) do
+		for i = 1, math.min(GOALS, #lines) do
 			view.objectives[i] = lines[i]
 		end
 	elseif ready > 0 then
@@ -113,7 +132,7 @@ function Inside:View()
 		end
 		view.text = done and L["You have done every quest in here."] or L["You carry no quest for this dungeon."]
 	end
-	for i = first, math.min(first + 2, #open) do
+	for i = first, math.min(first + ROWS - 1, #open) do
 		local have, need = ns.Quest:Count(open[i].id)
 		local title = ns.Dungeons:QuestTitle(open[i])
 		local goals = ns.Dungeons:GoalLines(open[i])

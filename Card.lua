@@ -14,6 +14,9 @@ local TEXT_LEFT = 44
 local TEXT_WIDTH = WIDTH - TEXT_LEFT - 12
 local MAX_OBJECTIVES = 3
 local MAX_HERE = 3
+-- In a dungeon there is no route to show, so every quest gets its room.
+local INSIDE_OBJECTIVES = 4
+local INSIDE_HERE = 7
 local NEXT_ROWS = 2
 local TOOLTIP_DELAY = 0.4
 
@@ -286,6 +289,14 @@ function Card:ShowTooltip()
 			end
 		end
 	end
+	if view.inside then
+		for i = 1, #view.objectives do
+			GameTooltip:AddLine(view.objectives[i], 1, 1, 1, true)
+		end
+		for i = 1, #view.here do
+			GameTooltip:AddLine(view.here[i].note, 0.8, 0.8, 0.83, true)
+		end
+	end
 	GameTooltip:AddLine(L["Click to open the full guide. Right-click to follow again."], 0.68, 0.68, 0.71, true)
 	GameTooltip:Show()
 end
@@ -472,7 +483,7 @@ function Card:Create()
 	frame.body:SetWidth(TEXT_WIDTH)
 	Skin.Ink(frame.body, "soft")
 	frame.lines = {}
-	for i = 1, MAX_OBJECTIVES do
+	for i = 1, INSIDE_OBJECTIVES do
 		local name = Skin.Text(now, "body")
 		name:SetJustifyH("LEFT")
 		name:SetWordWrap(false)
@@ -481,7 +492,7 @@ function Card:Create()
 		frame.lines[i] = { name = name, count = count, bar = Skin.Bar(now, true) }
 	end
 	frame.here = {}
-	for i = 1, MAX_HERE do
+	for i = 1, INSIDE_HERE do
 		local icon = Skin.Icon(now, 14)
 		local text = Skin.Text(now, "body")
 		text:SetJustifyH("LEFT")
@@ -652,13 +663,13 @@ local function layoutNow(frame, view)
 		line(view.reward, "", "soft", "text")
 	end
 	for i = 1, #view.objectives do
-		if shown < MAX_OBJECTIVES then
+		if shown < (view.inside and INSIDE_OBJECTIVES or MAX_OBJECTIVES) then
 			local name, count = splitObjective(view.objectives[i])
 			local done = objectiveDone(count)
 			line(name, count, done and "done" or "soft", done and "done" or "text", Card.Share(count))
 		end
 	end
-	for i = shown + 1, MAX_OBJECTIVES do
+	for i = shown + 1, INSIDE_OBJECTIVES do
 		frame.lines[i].name:Hide()
 		frame.lines[i].count:Hide()
 		frame.lines[i].bar:Hide()
@@ -668,8 +679,9 @@ local function layoutNow(frame, view)
 	if #view.here > 0 then
 		y = y + 6
 	end
-	for i = 1, MAX_HERE do
-		local row, other = frame.here[i], view.here[i]
+	local rows = view.inside and INSIDE_HERE or MAX_HERE
+	for i = 1, INSIDE_HERE do
+		local row, other = frame.here[i], i <= rows and view.here[i] or nil
 		row.icon:SetShown(other ~= nil)
 		row.text:SetShown(other ~= nil)
 		if other then
@@ -677,7 +689,7 @@ local function layoutNow(frame, view)
 			row.icon:ClearAllPoints()
 			row.icon:SetPoint("CENTER", frame.now, "TOPLEFT", 22, -y - rowHeight / 2)
 			row.text:SetText(other.text)
-			row.text:SetWidth(TEXT_WIDTH - (view.more > 0 and i == MAX_HERE and 60 or 0))
+			row.text:SetWidth(TEXT_WIDTH - (view.more > 0 and i == rows and 60 or 0))
 			row.text:ClearAllPoints()
 			row.text:SetPoint("LEFT", frame.now, "TOPLEFT", TEXT_LEFT - 1, -y - rowHeight / 2)
 			y = y + rowHeight

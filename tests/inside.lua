@@ -23,6 +23,24 @@ check("the card stays", ns.Card:IsShown() and view.inside and view.title == "Wai
 check("the arrow goes", not ns.Arrow.frame:IsShown())
 check("one quest in full, two below", view.text and view.objectives[1] == "3/10 Thing" and #view.here == 2 and view.count == "0 of 3", view.count)
 check("with their counts", view.here[1].text:find("3/10", 1, true) ~= nil, view.here[1].text)
+-- Six quests, and the one with kills in the middle of them.
+local plainGoals = C_QuestLog.GetQuestObjectives
+C_QuestLog.GetQuestObjectives = function(id)
+	if id ~= 1487 then return plainGoals(id) end
+	local list = {}
+	for i, name in ipairs({ "Ravager", "Viper", "Shambler", "Dreadfang" }) do list[i] = { type = "monster", text = "Deviate " .. name .. " slain: " .. i .. "/7", numFulfilled = i, numRequired = 7 } end
+	return list
+end
+for _, id in ipairs({ 1491, 959, 914 }) do Client:Accept(id) end
+ns.Quest.dirty = true
+ns:Refresh()
+view = ns.Card:Describe()
+check("the kills come first, each kind on its line", #view.objectives == 4 and view.objectives[4]:find("Dreadfang slain: 4/7", 1, true) ~= nil, table.concat(view.objectives, "|"))
+check("no quest is hidden", #view.here == 5 and view.more == 0, #view.here .. " +" .. view.more)
+check("every row is drawn", ns.Card.frame.here[5].text:IsShown() and ns.Card.frame.lines[4].name:IsShown() and not ns.Card.frame.here[6].text:IsShown())
+for _, id in ipairs({ 1491, 959, 914 }) do Client:TurnIn(id) end
+C_QuestLog.GetQuestObjectives = plainGoals
+ns.Quest.dirty = true
 Client:Finish(962) Client:Finish(1486)
 check("finished quests are ticked off", ns.Card:Describe().count == "2 of 3" and #ns.Card:Describe().here == 0)
 Client:Finish(1487)
