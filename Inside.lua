@@ -116,9 +116,12 @@ function Inside:View()
 		view.icon = "Interface\\GossipFrame\\AvailableQuestIcon"
 		view.text, view.body = lead.text, lead.hint
 	elseif open[1] then
-		view.icon = "Interface\\Icons\\Ability_DualWield"
+		local how
+		how, view.icon = ns.Dungeons:HowTo(open[1])
 		view.text = ns.Dungeons:QuestTitle(open[1])
-		local lines = ns.Dungeons:GoalLines(open[1])
+		-- Kills stand below, each with its count.
+		view.body = not wantsKills(open[1].id) and how or nil
+		local lines = ns.Quest:ObjectiveLines(open[1].id) or {}
 		for i = 1, math.min(GOALS, #lines) do
 			view.objectives[i] = lines[i]
 		end
@@ -136,7 +139,8 @@ function Inside:View()
 		local have, need = ns.Quest:Count(open[i].id)
 		local title = ns.Dungeons:QuestTitle(open[i])
 		local goals = ns.Dungeons:GoalLines(open[i])
-		view.here[#view.here + 1] = { icon = "Interface\\Icons\\Ability_DualWield", note = title .. (goals[1] and ": " .. table.concat(goals, ", ") or ""), text = need > 0 and ("%s  %d/%d"):format(title, have, need) or title }
+		local how, icon = ns.Dungeons:HowTo(open[i])
+		view.here[#view.here + 1] = { icon = icon, how = how, note = title .. (goals[1] and ": " .. table.concat(goals, ", ") or ""), text = need > 0 and ("%s  %d/%d"):format(title, have, need) or title }
 	end
 	-- Something may still start in here, but nobody has to stay for it.
 	if lead and not lead.held and ready > 0 then

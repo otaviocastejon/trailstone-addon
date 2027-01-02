@@ -498,7 +498,14 @@ function Card:Create()
 		text:SetJustifyH("LEFT")
 		text:SetWordWrap(false)
 		Skin.Ink(text, "text")
-		frame.here[i] = { icon = icon, text = text }
+		local how = Skin.Text(now, "caption")
+		how:SetJustifyH("LEFT")
+		how:SetWidth(TEXT_WIDTH)
+		if how.SetMaxLines then
+			how:SetMaxLines(2)
+		end
+		Skin.Ink(how, "muted")
+		frame.here[i] = { icon = icon, text = text, how = how }
 	end
 	frame.more = Skin.Text(now, "caption")
 	Skin.Ink(frame.more, "muted")
@@ -679,11 +686,13 @@ local function layoutNow(frame, view)
 	if #view.here > 0 then
 		y = y + 6
 	end
+	local bottom = y
 	local rows = view.inside and INSIDE_HERE or MAX_HERE
 	for i = 1, INSIDE_HERE do
 		local row, other = frame.here[i], i <= rows and view.here[i] or nil
 		row.icon:SetShown(other ~= nil)
 		row.text:SetShown(other ~= nil)
+		row.how:SetShown(other ~= nil and other.how ~= nil)
 		if other then
 			row.icon:Set(other.icon)
 			row.icon:ClearAllPoints()
@@ -692,14 +701,21 @@ local function layoutNow(frame, view)
 			row.text:SetWidth(TEXT_WIDTH - (view.more > 0 and i == rows and 60 or 0))
 			row.text:ClearAllPoints()
 			row.text:SetPoint("LEFT", frame.now, "TOPLEFT", TEXT_LEFT - 1, -y - rowHeight / 2)
+			bottom = y + rowHeight / 2
 			y = y + rowHeight
+			if other.how then
+				row.how:SetText(other.how)
+				row.how:ClearAllPoints()
+				row.how:SetPoint("TOPLEFT", TEXT_LEFT - 1, -y + 1)
+				y = y + Skin.TextHeight(row.how, "caption") + 3
+			end
 		end
 	end
 	frame.more:SetShown(view.more > 0)
 	if view.more > 0 then
 		frame.more:SetText(L["+%d more"]:format(view.more))
 		frame.more:ClearAllPoints()
-		frame.more:SetPoint("RIGHT", frame.now, "TOPRIGHT", -11, -y + rowHeight / 2)
+		frame.more:SetPoint("RIGHT", frame.now, "TOPRIGHT", -11, -bottom)
 	end
 	if view.button then
 		frame.button.action, frame.button.target = view.action, view.target
@@ -784,7 +800,7 @@ local function fingerprint(view)
 		view.button or "", view.browsing and "b" or "", view.need and (view.need.key or view.need.text) or "",
 		table.concat(view.objectives, "|") }
 	for i = 1, #view.here do
-		parts[#parts + 1] = "+" .. view.here[i].text
+		parts[#parts + 1] = "+" .. view.here[i].text .. (view.here[i].how or "")
 	end
 	for i = 1, #view.next do
 		parts[#parts + 1] = view.next[i].text

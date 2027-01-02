@@ -1185,7 +1185,9 @@ end
 function Dungeons:GoalLines(quest)
 	local lines = ns.Quest:ObjectiveLines(quest.id) or {}
 	for item, holder in pairs(self.goals[quest.id] or {}) do
-		local name = Compat.ItemName(item)
+		local name = holder ~= true and Compat.ItemName(item)
+		ns:LoadWords("dungeons")
+		holder = ns:Say(holder)
 		for i = 1, name and #lines or 0 do
 			local from, to = lines[i]:find(name, 1, true)
 			if from then
@@ -1195,6 +1197,77 @@ function Dungeons:GoalLines(quest)
 		end
 	end
 	return lines
+end
+
+-- What an open goal asks for: which item of the list it is. The name can be missing until the game has looked it up.
+local function itemOf(quest, name, only)
+	local single, count = nil, 0
+	for item in pairs(Dungeons.goals[quest.id] or {}) do
+		local said = Compat.ItemName(item)
+		if said and name:find(said, 1, true) then
+			return item
+		end
+		single, count = item, count + 1
+	end
+	return only and count == 1 and single or nil
+end
+
+local ICONS = {
+	kill = "Interface\\Icons\\Ability_DualWield",
+	loot = "Interface\\Icons\\INV_Misc_Bag_10",
+	boss = "Interface\\Icons\\INV_Misc_Bone_HumanSkull_01",
+	find = "Interface\\Icons\\INV_Misc_Flower_02",
+	take = "Interface\\Icons\\INV_Box_01",
+}
+
+-- How to do what is still open of a quest: kill, loot from whom, pick up, or take from where. And an icon for it.
+function Dungeons:HowTo(quest)
+	local objectives = ns.Quest.objectives[quest.id] or {}
+	local kills, finds, looted, from, rest = {}, {}, {}, {}, {}
+	local said, kind = {}, nil
+	ns:LoadWords("dungeons")
+	for i = 1, #objectives do
+		local goal = objectives[i]
+		if goal.text and not goal.finished then
+			local name, count = ns.Card.SplitObjective(goal.text)
+			if goal.type == "monster" then
+				kills[#kills + 1] = count ~= "" and #objectives > 1 and name .. " " .. count or name
+				kind = kind or "kill"
+			else
+				local item = itemOf(quest, name, #objectives == 1)
+				local holder = item and self.goals[quest.id][item]
+				if holder == true then
+					finds[#finds + 1] = name
+					kind = kind or "find"
+				elseif holder and self.taken[item] then
+					said[#said + 1] = L["Get %s from %s."]:format(name, holder)
+					kind = kind or "take"
+				elseif holder then
+					looted[#looted + 1], from[#from + 1] = name, ns:Say(holder)
+					kind = kind or holder:find("^%l") and "loot" or not holder:find(",", 1, true) and "boss" or "loot"
+				else
+					rest[#rest + 1] = name
+				end
+			end
+		end
+	end
+	if #looted > 0 then
+		local same = true
+		for i = 2, #from do
+			same = same and from[i] == from[1]
+		end
+		table.insert(said, 1, same and L["Kill %s and loot %s."]:format(from[1], table.concat(looted, ", ")) or L["Kill and loot: %s."]:format(table.concat(from, ", ")))
+	end
+	if #finds > 0 then
+		said[#said + 1] = L["Find and pick up: %s."]:format(table.concat(finds, ", "))
+	end
+	if #kills > 0 then
+		table.insert(said, 1, table.concat(kills, ", ") .. ".")
+	end
+	if #rest > 0 then
+		said[#said + 1] = table.concat(rest, ", ") .. "."
+	end
+	return #said > 0 and table.concat(said, " ") or nil, ICONS[kind or "loot"]
 end
 
 -- What to do in there to get a quest: the whole sentence, a few words for a row, and whether its item is in the bags.

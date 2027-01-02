@@ -4493,6 +4493,50 @@ The keepsake sits near Rath'mael inside the ruins. Loot it, then turn the quest 
 A lembrança está perto de Rath'mael, dentro das ruínas. Saqueie-a e depois entregue a missão.
 Apothecary Zamah in Thunder Bluff wants serpentbloom from the Wailing Caverns.
 Apothecary Zamah, no {a1638|Thunder Bluff}, quer ofídeas da {a718|Wailing Caverns}.
+most creatures in here
+quase qualquer criatura daqui
+any undead
+qualquer morto-vivo
+any ectoplasm
+qualquer ectoplasma
+any deviate creature
+qualquer criatura anormal
+the undead miners
+os mineiros mortos-vivos
+any Defias
+qualquer Défias
+satyrs and tide priestesses
+sátiros e sacerdotisas da maré
+any Twilight cultist
+qualquer cultista do Crepúsculo
+any thicket raptor
+qualquer raptor do matagal
+any Scarlet
+qualquer Escarlate
+any kraul bat
+qualquer morcego do urzal
+any Saltseer
+qualquer Saltseer
+any Shadowforge dwarf
+qualquer anão Shadowforge
+Shadowforge dwarves and Stonevault troggs
+anões Shadowforge e troggs Stonevault
+any Sandfury troll
+qualquer troll Sandfury
+any Atal'ai troll
+qualquer troll Atal'ai
+the cliff giants of Azshara
+os gigantes dos penhascos de Azshara
+any Anvilrage dwarf
+qualquer anão Anvilrage
+any Legashi satyr
+qualquer sátiro Legashi
+any Gordok ogre
+qualquer ogro Gordok
+ghouls and cadavers
+carniçais e cadáveres
+any ravasaur
+qualquer ravassauro
 Mebok Mizzyrix in Ratchet wants six Wailing Essences from the ectoplasms. Raptor Horns comes first.
 Mebok Mizzyrix, em {a392|Ratchet}, quer seis essências dos ectoplasmas. A missão Raptor Horns vem antes.
 Crane Operator Bigglefuzz at Ratchet wants the Venture Co. trouble in the Wailing Caverns stopped.

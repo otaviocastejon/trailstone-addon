@@ -5,7 +5,7 @@ local ADDON, ns = ...
 ns.Skin = {}
 local Skin = ns.Skin
 
-Skin.VERSION = 60
+Skin.VERSION = 61
 Skin.WHITE = "Interface\\Buttons\\WHITE8X8"
 Skin.current = "night"
 

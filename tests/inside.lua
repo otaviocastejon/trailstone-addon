@@ -38,6 +38,26 @@ view = ns.Card:Describe()
 check("the kills come first, each kind on its line", #view.objectives == 4 and view.objectives[4]:find("Dreadfang slain: 4/7", 1, true) ~= nil, table.concat(view.objectives, "|"))
 check("no quest is hidden", #view.here == 5 and view.more == 0, #view.here .. " +" .. view.more)
 check("every row is drawn", ns.Card.frame.here[5].text:IsShown() and ns.Card.frame.lines[4].name:IsShown() and not ns.Card.frame.here[6].text:IsShown())
+-- Each quest says how: picked up, looted from somebody, or from which bosses.
+local texts = { [962] = { "Serpentbloom" }, [1486] = { "Deviate Hide" }, [914] = { "Gem of Cobrahn", "Gem of Anacondra", "Gem of Pythas" } }
+local withKills = C_QuestLog.GetQuestObjectives
+C_QuestLog.GetQuestObjectives = function(id)
+	if not texts[id] then return withKills(id) end
+	local list = {}
+	for i, name in ipairs(texts[id]) do list[i] = { type = "item", text = name .. ": 0/1", numFulfilled = 0, numRequired = 1, finished = name == "Gem of Anacondra" } end
+	return list
+end
+local itemName = ns.Compat.ItemName
+ns.Compat.ItemName = function(id) return ({ [9738] = "Gem of Cobrahn", [9739] = "Gem of Anacondra", [9740] = "Gem of Pythas" })[id] end
+ns.Quest.dirty = true
+ns:Refresh()
+local how = {}
+for _, row in ipairs(ns.Card:Describe().here) do how[row.how or ""] = row.icon end
+check("what lies there is picked up", how["Find and pick up: Serpentbloom."] ~= nil)
+check("what creatures drop is looted", how["Kill any deviate creature and loot Deviate Hide."] ~= nil)
+check("the bosses left are named", how["Kill and loot: Lord Cobrahn, Lord Pythas."] ~= nil)
+check("each with its own icon", how["Find and pick up: Serpentbloom."] ~= how["Kill any deviate creature and loot Deviate Hide."])
+ns.Compat.ItemName = itemName
 for _, id in ipairs({ 1491, 959, 914 }) do Client:TurnIn(id) end
 C_QuestLog.GetQuestObjectives = plainGoals
 ns.Quest.dirty = true

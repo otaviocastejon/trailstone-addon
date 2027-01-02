@@ -140,6 +140,11 @@ check("no trip goes to the door with quests left to fetch", #passed == 0, table.
 
 -- The lists hold together.
 local bad = {}
+for quest, items in pairs(D.goals) do
+	for item, holder in pairs(items) do
+		if holder ~= true and holder == "" or D.taken[item] and holder == true then bad[#bad + 1] = quest .. " goal " .. item end
+	end
+end
 for _, dungeon in ipairs(D.list) do
 	for _, quest in ipairs(dungeon.quests) do
 		if (quest.drop or quest.inside) and not D.starts[quest.id] and not quest.tip then bad[#bad + 1] = quest.id end
