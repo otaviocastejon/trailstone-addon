@@ -53,10 +53,12 @@ ns.Quest.dirty = true
 ns:Refresh()
 local how = {}
 for _, row in ipairs(ns.Card:Describe().here) do how[row.how or ""] = row.icon end
-check("what lies there is picked up", how["Find and pick up: Serpentbloom."] ~= nil)
-check("what creatures drop is looted", how["Kill any deviate creature and loot Deviate Hide."] ~= nil)
+check("what lies there is picked up", how["Find and pick up: Serpentbloom. More outside the portal."] ~= nil)
+check("what creatures drop is looted", how["Kill any deviate creature and loot Deviate Hide. More outside the portal."] ~= nil)
 check("the bosses left are named", how["Kill and loot: Lord Cobrahn, Lord Pythas."] ~= nil)
-check("each with its own icon", how["Find and pick up: Serpentbloom."] ~= how["Kill any deviate creature and loot Deviate Hide."])
+check("each with its own icon", how["Find and pick up: Serpentbloom. More outside the portal."] ~= how["Kill any deviate creature and loot Deviate Hide. More outside the portal."])
+local last = ns.Card:Describe().here
+check("what is only outside comes last and says so", last[#last].how and last[#last].how:find("Outside the portal: ", 1, true) == 1, last[#last].how)
 ns.Compat.ItemName = itemName
 for _, id in ipairs({ 1491, 959, 914 }) do Client:TurnIn(id) end
 C_QuestLog.GetQuestObjectives = plainGoals

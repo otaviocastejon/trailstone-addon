@@ -4493,6 +4493,10 @@ The keepsake sits near Rath'mael inside the ruins. Loot it, then turn the quest 
 A lembrança está perto de Rath'mael, dentro das ruínas. Saqueie-a e depois entregue a missão.
 Apothecary Zamah in Thunder Bluff wants serpentbloom from the Wailing Caverns.
 Apothecary Zamah, no {a1638|Thunder Bluff}, quer ofídeas da {a718|Wailing Caverns}.
+Take the crate, the manual, and the command stick beside Mebok Mizzyrix in Ratchet.
+Pegue a caixa, o manual e o bastão de comando ao lado de Mebok Mizzyrix, em {a392|Ratchet}.
+Kill battleguards, thornweavers, and cultists on the hill of Razorfen Downs.
+Mate guardas de batalha, tecelões de espinhos e cultistas na colina da {a722|Razorfen Downs}.
 most creatures in here
 quase qualquer criatura daqui
 any undead

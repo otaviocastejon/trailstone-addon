@@ -974,6 +974,9 @@ local function addStep(lines, step)
 	if step.ready then
 		addLine(lines, "ready")
 	end
+	if step.held then
+		addLine(lines, "held")
+	end
 	if step.after then
 		addLine(lines, "after " .. step.after)
 	end
@@ -989,6 +992,9 @@ local function addStep(lines, step)
 		addLine(lines, place("goto", step.mapId, step))
 		for i = 1, step.also and #step.also or 0 do
 			addLine(lines, place("also", step.mapId, step.also[i]))
+		end
+		for i = 1, step.carry and #step.carry or 0 do
+			addLine(lines, "carry " .. step.carry[i])
 		end
 	end
 	addLine(lines, "")
@@ -1220,21 +1226,92 @@ local ICONS = {
 	take = "Interface\\Icons\\INV_Box_01",
 }
 
+-- The entry of a goal that is met outside, and the words for where that is.
+local function outsideOf(quest, item)
+	for _, place in ipairs(Dungeons.outside[quest.id] or {}) do
+		local found = place.item == item
+		for i = 1, place.carry and #place.carry or 0 do
+			found = found or place.carry[i] == item
+		end
+		if found then
+			return place
+		end
+	end
+	return nil
+end
+
+local function whereOut(quest, place, said)
+	local dungeon = Dungeons:DungeonForQuest(quest)
+	if dungeon and dungeon.mapId ~= place.mapId or place.first then
+		return L["In %s: %s"]:format(Compat.MapName(place.mapId) or "?", said)
+	end
+	return L["Outside the portal: %s"]:format(said)
+end
+
+-- One thing to get: picked up, taken from a place, or looted.
+local function getLine(quest, item, name)
+	local holder = (Dungeons.goals[quest.id] or {})[item]
+	if holder == true then
+		return L["Find and pick up: %s."]:format(name)
+	elseif holder and Dungeons.taken[item] then
+		return L["Get %s from %s."]:format(name, holder)
+	end
+	return holder and L["Kill %s and loot %s."]:format(ns:Say(holder), name) or name .. "."
+end
+
+-- A step for each place outside where something of a held quest is met. also: those that are found inside as well.
+local function addOutside(self, lines, quests, also)
+	ns:LoadWords("dungeons")
+	for i = 1, #quests do
+		local quest = quests[i]
+		for _, out in ipairs(not questDone(quest.id) and not questReady(quest.id) and self.outside[quest.id] or {}) do
+			if (out.also or false) == also then
+				local step = {
+					note = out.note and ns:Say(out.note) or getLine(quest, out.item, Compat.ItemName(out.item) or out.name),
+					tip = L["This is for %s."]:format(self:QuestTitle(quest)) .. (also and " " .. L["It is found inside too."] or ""),
+					held = true,
+					action = out.item and "collect" or "kill",
+					quest = quest.id,
+					mapId = out.mapId,
+					x = out.at[1][1],
+					y = out.at[1][2],
+					carry = out.carry or out.part and { out.item } or nil,
+				}
+				for s = 2, #out.at do
+					step.also = step.also or {}
+					step.also[#step.also + 1] = { x = out.at[s][1], y = out.at[s][2] }
+				end
+				addStep(lines, step)
+			end
+		end
+	end
+end
+
 -- How to do what is still open of a quest: kill, loot from whom, pick up, or take from where. And an icon for it.
+-- The third answer: nothing of it is left to do inside.
 function Dungeons:HowTo(quest)
 	local objectives = ns.Quest.objectives[quest.id] or {}
 	local kills, finds, looted, from, rest = {}, {}, {}, {}, {}
 	local said, kind = {}, nil
+	local outer, inner, more = {}, 0, false
 	ns:LoadWords("dungeons")
 	for i = 1, #objectives do
 		local goal = objectives[i]
 		if goal.text and not goal.finished then
 			local name, count = ns.Card.SplitObjective(goal.text)
-			if goal.type == "monster" then
+			local item = goal.type ~= "monster" and itemOf(quest, name, #objectives == 1) or nil
+			local out = outsideOf(quest, item)
+			more = more or out and out.also or false
+			if out and not out.also then
+				outer[#outer + 1] = whereOut(quest, out, item and getLine(quest, item, name) or name .. " " .. count)
+				local holder = item and self.goals[quest.id][item]
+				kind = kind or holder == true and "find" or item and self.taken[item] and "take" or goal.type == "monster" and "kill" or holder and not holder:find("^%l") and "boss" or "loot"
+			elseif goal.type == "monster" then
+				inner = inner + 1
 				kills[#kills + 1] = count ~= "" and #objectives > 1 and name .. " " .. count or name
 				kind = kind or "kill"
 			else
-				local item = itemOf(quest, name, #objectives == 1)
+				inner = inner + 1
 				local holder = item and self.goals[quest.id][item]
 				if holder == true then
 					finds[#finds + 1] = name
@@ -1267,7 +1344,13 @@ function Dungeons:HowTo(quest)
 	if #rest > 0 then
 		said[#said + 1] = table.concat(rest, ", ") .. "."
 	end
-	return #said > 0 and table.concat(said, " ") or nil, ICONS[kind or "loot"]
+	if more and #said > 0 then
+		said[#said + 1] = L["More outside the portal."]
+	end
+	for i = 1, #outer do
+		said[#said + 1] = outer[i]
+	end
+	return #said > 0 and table.concat(said, " ") or nil, ICONS[kind or "loot"], #outer > 0 and inner == 0
 end
 
 -- What to do in there to get a quest: the whole sentence, a few words for a row, and whether its item is in the bags.
@@ -1290,7 +1373,8 @@ function Dungeons:HowToStart(quest)
 	return text, L["Look for %s"]:format(name), false, start.hint and L[start.hint] or nil
 end
 
-function Dungeons:BuildJourneyText(dungeon)
+-- home: only the hand-ins are wanted, so nothing leads back to the dungeon.
+function Dungeons:BuildJourneyText(dungeon, home)
 	local lines = {
 		"guide " .. L["%s quests"]:format(dungeon.name),
 		("level %d %d"):format(dungeon.minLevel or 1, dungeon.maxLevel or 60),
@@ -1341,6 +1425,11 @@ function Dungeons:BuildJourneyText(dungeon)
 		end
 	end
 
+	-- The way in leads past what lies before the portal. What is found on both sides waits until the way out.
+	if not home then
+		addOutside(self, lines, quests, false)
+	end
+
 	local inside = {}
 	for i = 1, #quests do
 		if self:StartsInside(quests[i]) then
@@ -1367,17 +1456,21 @@ function Dungeons:BuildJourneyText(dungeon)
 		y = dungeon.y,
 	})
 
-	local home = self:HandIns(dungeon)
-	for i = 1, #home do
+	if not home then
+		addOutside(self, lines, quests, true)
+	end
+
+	local ends = self:HandIns(dungeon)
+	for i = 1, #ends do
 		addStep(lines, {
 			only = only,
-			note = L["Turn in %s to %s."]:format(self:QuestTitle(home[i].quest), home[i].npc or L["the quest giver"]),
+			note = L["Turn in %s to %s."]:format(self:QuestTitle(ends[i].quest), ends[i].npc or L["the quest giver"]),
 			ready = true,
 			action = "turnin",
-			quest = home[i].quest.id,
-			mapId = home[i].mapId,
-			x = home[i].x,
-			y = home[i].y,
+			quest = ends[i].quest.id,
+			mapId = ends[i].mapId,
+			x = ends[i].x,
+			y = ends[i].y,
 		})
 	end
 
@@ -1399,7 +1492,7 @@ function ns:RegisterRuntimeGuide(guide)
 	self.guidesById[guide.id] = guide
 end
 
-function Dungeons:RegisterJourney(dungeon)
+function Dungeons:RegisterJourney(dungeon, home)
 	local id = "dungeon-" .. dungeon.id
 	ns:RegisterRuntimeGuide({
 		id = id,
@@ -1407,7 +1500,7 @@ function Dungeons:RegisterJourney(dungeon)
 		minLevel = dungeon.minLevel,
 		maxLevel = dungeon.maxLevel,
 		dungeon = true,
-		text = self:BuildJourneyText(dungeon),
+		text = self:BuildJourneyText(dungeon, home),
 	})
 	return id
 end
@@ -1423,7 +1516,7 @@ function Dungeons:RestoreJourney()
 		return false
 	end
 	ns.Quest:Scan()
-	self:RegisterJourney(dungeon)
+	self:RegisterJourney(dungeon, ns.char.journeyHome)
 	if ns.char.manualHold then
 		local guide, at = ns:EnsureParsed(ns.guidesById[id]), ns.char.journeyAt or {}
 		local byNote, byKey
@@ -1438,6 +1531,19 @@ function Dungeons:RestoreJourney()
 	return true
 end
 
+-- Still at the dungeon, where a last thing before the portal is worth the steps.
+local NEAR = 800
+local function isNear(dungeon)
+	local mapId = Compat.PlayerMap()
+	local x, y = Compat.PlayerMapPos(mapId)
+	if not x then
+		return false
+	end
+	local here, wx, wy = Compat.WorldPos(mapId, x * 100, y * 100)
+	local there, dx, dy = Compat.PlaceWorldPos(dungeon.mapId, dungeon.x, dungeon.y)
+	return wx ~= nil and dx ~= nil and here == there and (wx - dx) ^ 2 + (wy - dy) ^ 2 < NEAR ^ 2
+end
+
 -- home: the dungeon is behind, only the hand-ins are left.
 function Dungeons:StartJourney(dungeonId, home)
 	local dungeon = self:ById(dungeonId)
@@ -1450,7 +1556,8 @@ function Dungeons:StartJourney(dungeonId, home)
 		return
 	end
 	ns.Quest:Scan()
-	local id = self:RegisterJourney(dungeon)
+	ns.char.journeyHome = home and not isNear(dungeon) or nil
+	local id = self:RegisterJourney(dungeon, ns.char.journeyHome)
 	local steps = ns:EnsureParsed(ns.guidesById[id]).steps
 	for i = 1, #steps do
 		if steps[i].enter then

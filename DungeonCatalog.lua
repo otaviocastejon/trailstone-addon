@@ -1975,6 +1975,43 @@ Dungeons.taken = {
 	[14679] = true, [16762] = true, [17696] = true, [18336] = true, [251983] = true, [258296] = true, [275996] = true, [277140] = true,
 }
 
+-- Goals that are met before the portal, in the outer caves and halls, or on another map. also: they are found inside as well.
+-- part: the quest asks for other things too. first: needed before going in.
+Dungeons.outside = {
+	[168] = { { item = 1894, name = "Miners' Union Card", mapId = 1436, at = { { 41.50, 82.10 } } } },
+	[167] = { { item = 1875, name = "Thistlenettle's Badge", mapId = 1436, at = { { 42.22, 82.61 } } } },
+	[214] = { { also = true, item = 915, name = "Red Silk Bandana", mapId = 1436, at = { { 43.00, 74.50 }, { 42.00, 77.80 }, { 42.40, 79.90 } } } },
+	[962] = { { also = true, item = 5339, name = "Serpentbloom", mapId = 1413, at = { { 48.05, 32.30 }, { 49.05, 33.85 }, { 46.50, 34.60 }, { 46.05, 33.10 }, { 48.10, 34.30 } } } },
+	[1491] = { { also = true, item = 6464, name = "Wailing Essence", mapId = 1413, at = { { 47.60, 32.90 }, { 48.50, 32.20 }, { 49.20, 33.60 }, { 47.55, 34.30 }, { 45.95, 33.60 } } } },
+	[959] = { { item = 5334, name = "99-Year-Old Port", mapId = 1413, at = { { 46.46, 35.47 }, { 46.83, 34.66 }, { 45.69, 33.62 } } } },
+	[1486] = { { also = true, item = 6443, name = "Deviate Hide", mapId = 1413, at = { { 46.20, 34.50 }, { 46.30, 36.50 }, { 48.50, 32.50 }, { 48.10, 34.50 } } } },
+	[1654] = { { item = 6993, name = "Jordan's Refined Ore Shipment", part = true, mapId = 1432, at = { { 35.95, 44.91 } } }, { item = 7083, name = "Purified Kor Gem", part = true, mapId = 1439, at = { { 37.40, 40.13 } } } },
+	[6563] = { { item = 16784, name = "Sapphire of Aku'Mai", mapId = 1440, at = { { 13.30, 12.90 }, { 13.75, 11.10 } } } },
+	[1275] = { { also = true, item = 5952, name = "Corrupted Brain Stem", mapId = 1440, at = { { 13.55, 12.10 } } } },
+	[1051] = { { item = 5538, name = "Vorrel's Wedding Ring", mapId = 1416, at = { { 32.33, 32.78 } } } },
+	[1113] = { { also = true, item = 5805, name = "Heart of Zeal", mapId = 1420, at = { { 82.90, 30.20 }, { 81.50, 33.00 }, { 83.70, 35.20 } } } },
+	[2922] = { { item = 9277, name = "Techbot's Memory Core", mapId = 1426, at = { { 19.78, 31.93 } } } },
+	[2926] = { { also = true, item = 9284, name = "Full Leaden Collection Phial", mapId = 1426, at = { { 21.90, 33.20 }, { 20.90, 36.00 }, { 19.50, 37.70 } } } },
+	[1221] = { { item = 5880, name = "Crate With Holes", part = true, first = true, note = "Take the crate, the manual, and the command stick beside Mebok Mizzyrix in Ratchet.", carry = { 5880, 5897, 6684 }, mapId = 1413, at = { { 62.33, 37.62 } } } },
+	[6626] = { { note = "Kill battleguards, thornweavers, and cultists on the hill of Razorfen Downs.", mapId = 1413, at = { { 46.80, 88.10 }, { 48.30, 90.00 }, { 46.30, 90.40 }, { 48.50, 94.90 } } } },
+	[6521] = { { item = 17009, name = "Ambassador Malcin's Head", mapId = 1413, at = { { 46.90, 90.40 }, { 48.10, 92.50 }, { 48.50, 95.50 } } } },
+	[2418] = { { also = true, item = 8009, name = "Dentrium Power Stone", mapId = 1418, at = { { 45.20, 10.00 }, { 45.10, 12.40 }, { 47.20, 12.40 } } } },
+	[2283] = { { also = true, item = 7666, name = "Shattered Necklace", mapId = 1418, at = { { 45.20, 10.00 }, { 45.10, 12.40 }, { 47.20, 12.40 } } } },
+	[709] = { { item = 4631, name = "Tablet of Ryun'eh", mapId = 1418, at = { { 39.34, 18.82 } } } },
+	[1360] = { { item = 8027, name = "Krom Stoutarm's Treasure", mapId = 1418, at = { { 35.56, 23.51 } } } },
+	[2342] = { { item = 8026, name = "Garrett Family Treasure", mapId = 1418, at = { { 34.19, 18.63 } } } },
+	[704] = { { item = 4610, name = "Carved Stone Urn", mapId = 1418, at = { { 34.60, 22.50 }, { 39.70, 19.10 }, { 33.00, 14.90 }, { 35.70, 14.00 }, { 40.80, 14.00 } } } },
+	[17] = { { also = true, item = 8047, name = "Magenta Fungus Cap", mapId = 1418, at = { { 34.04, 24.42 }, { 33.46, 13.82 }, { 36.90, 13.90 }, { 39.20, 10.50 }, { 39.60, 16.00 } } } },
+	[2202] = { { also = true, item = 8047, name = "Magenta Fungus Cap", mapId = 1418, at = { { 34.04, 24.42 }, { 33.46, 13.82 }, { 36.90, 13.90 }, { 39.20, 10.50 }, { 39.60, 16.00 } } } },
+	[7068] = { { item = 17756, name = "Shadowshard Fragment", mapId = 1443, at = { { 27.00, 54.00 }, { 27.50, 57.70 }, { 29.70, 56.10 } } } },
+	[7070] = { { item = 17756, name = "Shadowshard Fragment", mapId = 1443, at = { { 27.00, 54.00 }, { 27.50, 57.70 }, { 29.70, 56.10 } } } },
+	[7029] = { { item = 17696, name = "Filled Cerulean Vial", part = true, mapId = 1443, at = { { 33.22, 65.67 } } } },
+	[7041] = { { item = 17696, name = "Filled Cerulean Vial", part = true, mapId = 1443, at = { { 33.22, 65.67 } } } },
+	[1475] = { { also = true, item = 6288, name = "Atal'ai Tablet", mapId = 1435, at = { { 75.80, 48.60 }, { 75.50, 44.20 }, { 71.20, 45.50 }, { 78.30, 49.50 } } } },
+	[97327] = { { also = true, item = 273050, name = "Blackmaw Pouch", mapId = 1447, at = { { 35.00, 24.30 }, { 36.20, 27.60 }, { 37.80, 30.50 } } } },
+	[92070] = { { also = true, item = 249698, name = "Feathered Charm Necklace", mapId = 1447, at = { { 35.00, 24.30 }, { 36.20, 27.60 }, { 37.80, 30.50 } } } },
+}
+
 -- How the quests that begin inside begin: a thing to loot or pick up, or somebody to talk to. any: many creatures drop it.
 -- What has to be handed in before a quest opens, where the list does not walk the way there. One of them is enough, unless "all".
 Dungeons.needs = {

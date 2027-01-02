@@ -138,6 +138,32 @@ for level = 8, 60, 4 do
 end
 check("no trip goes to the door with quests left to fetch", #passed == 0, table.concat(passed, ", "))
 
+-- Things before the portal: on the way in, and after the dungeon what is found on both sides.
+local function trip(home)
+	D:StartJourney("wc", home)
+	local list = {}
+	for _, step in ipairs(ns:GetCurrentGuide().steps) do
+		if step.enter then list[#list + 1] = "door" elseif step.held and ns:IsStepVisible(step) then list[#list + 1] = tostring(step.quest) end
+	end
+	return table.concat(list, " ")
+end
+Client.level, Client.log = 19, {}
+for _, id in ipairs({ 959, 962, 1486 }) do Client.done[id] = nil Client:Accept(id) end
+look()
+check("Magglish comes before the door, flowers and hides after", trip() == "959 door 962 1486", trip())
+Client.map, Client.x, Client.y = 1413, 0.46, 0.364
+check("still at the cave, going home takes him along", trip(true) == "959 door 962 1486", trip(true))
+ns.Compat.PlayerMapPos = function() return nil end
+check("from elsewhere it does not lead back", trip(true) == "door", trip(true))
+local lost = {}
+for quest, places in pairs(D.outside) do
+	if not D:DungeonForQuest({ id = quest }) then lost[#lost + 1] = quest end
+	for _, place in ipairs(places) do
+		if not (place.mapId and place.at and place.at[1] and (place.item or place.note)) or place.item and not (D.goals[quest] or {})[place.item] then lost[#lost + 1] = quest .. " place" end
+	end
+end
+check("every place outside belongs to a goal", #lost == 0, table.concat(lost, ", "))
+
 -- The lists hold together.
 local bad = {}
 for quest, items in pairs(D.goals) do

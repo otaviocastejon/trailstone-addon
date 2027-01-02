@@ -101,6 +101,17 @@ function Inside:View()
 			table.insert(open, 1, table.remove(open, i))
 		end
 	end
+	-- What is left to do before the portal comes last in here.
+	local out = {}
+	for i = #open, 1, -1 do
+		local _, _, outside = ns.Dungeons:HowTo(open[i])
+		if outside then
+			table.insert(out, 1, table.remove(open, i))
+		end
+	end
+	for i = 1, #out do
+		open[#open + 1] = out[i]
+	end
 	local total = #open + ready
 	local view = {
 		title = #dungeons == 1 and dungeons[1].name or type(name) == "string" and name or dungeons[1].name,
