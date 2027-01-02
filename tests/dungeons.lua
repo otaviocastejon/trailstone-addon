@@ -93,6 +93,18 @@ local function run(faction, race, tongue)
 	local long, lost = {}, {}
 	Client.level = 60
 	for id in pairs(Client.done) do Client.done[id] = nil end
+	Client.log = {}
+	-- What opens a chain from elsewhere is done, but not what a trip itself walks.
+	local walked = {}
+	for _, dungeon in ipairs(D.list) do
+		for _, quest in ipairs(dungeon.quests) do
+			for _, link in ipairs(quest.chain or {}) do walked[link.id] = true end
+		end
+	end
+	for _, needs in pairs(D.needs) do
+		for _, need in ipairs(needs) do Client.done[need[1]] = not walked[need[1]] or nil end
+	end
+	wipe(ns.Quest.doneCache)
 	local function scan() ns.Quest.dirty = true ns.Quest:Scan() end
 	scan()
 	for _, dungeon in ipairs(D.list) do

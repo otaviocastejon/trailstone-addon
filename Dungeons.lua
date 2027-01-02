@@ -304,7 +304,7 @@ Dungeons.list = {
 					{ id = 132, name = "The Defias Brotherhood", mapId = 1433, x = 21.39, y = 45.35, npc = "Wiley the Black", turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
 					{ id = 135, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1453, x = 78.31, y = 70.74, npc = "Master Mathias Shaw" } },
 					{ id = 141, name = "The Defias Brotherhood", mapId = 1453, x = 78.31, y = 70.74, npc = "Master Mathias Shaw", turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
-					{ id = 142, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
+					{ id = 142, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", work = { mapId = 1436, x = 45.10, y = 69.30, note = "Kill the Defias Messenger near Moonbrook and take his message." }, turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
 					{ id = 155, name = "The Defias Brotherhood", mapId = 1436, x = 55.60, y = 47.40, npc = "The Defias Traitor", work = { mapId = 1436, x = 43.00, y = 69.30, action = "quest", note = "Escort the Defias traitor through Moonbrook." }, turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
 				},
 			},
@@ -316,7 +316,7 @@ Dungeons.list = {
 					{ id = 132, name = "The Defias Brotherhood", mapId = 1433, x = 21.39, y = 45.35, npc = "Wiley the Black", turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
 					{ id = 135, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1453, x = 78.31, y = 70.74, npc = "Master Mathias Shaw" } },
 					{ id = 141, name = "The Defias Brotherhood", mapId = 1453, x = 78.31, y = 70.74, npc = "Master Mathias Shaw", turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
-					{ id = 142, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
+					{ id = 142, name = "The Defias Brotherhood", mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle", work = { mapId = 1436, x = 45.10, y = 69.30, note = "Kill the Defias Messenger near Moonbrook and take his message." }, turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
 					{ id = 155, name = "The Defias Brotherhood", mapId = 1436, x = 55.60, y = 47.40, npc = "The Defias Traitor", work = { mapId = 1436, x = 43.00, y = 69.30, action = "quest", note = "Escort the Defias traitor through Moonbrook." }, turnin = { mapId = 1436, x = 56.33, y = 47.52, npc = "Gryan Stoutmantle" } },
 				},
 			},
@@ -399,7 +399,9 @@ Dungeons.list = {
 			{
 				id = 6565, name = "Allegiance to the Old Gods", minLevel = 17, side = "Horde",
 				start = { mapId = 1440, x = 11.60, y = 34.30, npc = "Je'neu Sancrea" },
-				linked = true,
+				chain = {
+					{ id = 6564, name = "Allegiance to the Old Gods", mapId = 1440, x = 13.55, y = 12.06, npc = "Damp Note", drop = true, turnin = { mapId = 1440, x = 11.56, y = 34.29, npc = "Je'neu Sancrea" }, work = { mapId = 1440, x = 13.55, y = 12.06, note = "Kill tide priestesses outside Blackfathom Deeps until the Damp Note drops, then use it." } },
+				},
 				tip = "Bring Je'neu the damp note from a tide priestess first.",
 			},
 			{
@@ -815,12 +817,43 @@ function Dungeons:AllDone(dungeon)
 	return #quests > 0
 end
 
+-- A link of the chain that is itself done in this dungeon, so the rest of the chain comes after a visit.
+function Dungeons:OwnLink(dungeon, quest)
+	for i = 1, quest.chain and #quest.chain or 0 do
+		for q = 1, #dungeon.quests do
+			if dungeon.quests[q].id == quest.chain[i].id and not questDone(quest.chain[i].id) then
+				return quest.chain[i].id
+			end
+		end
+	end
+	return nil
+end
+
+-- Something of this quest can be fetched now: the quest itself, or a link of its chain.
+function Dungeons:CanFetch(dungeon, quest)
+	if self:OwnLink(dungeon, quest) then
+		return false
+	end
+	local gate, _, stop = self:Gate(quest)
+	if not gate then
+		return quest.start ~= nil or self:ChainPending(quest)
+	end
+	for i = 1, quest.chain and #quest.chain or 0 do
+		if quest.chain[i].id == stop then
+			return false
+		elseif not questDone(quest.chain[i].id) then
+			return true
+		end
+	end
+	return false
+end
+
 -- Is there a quest to fetch before going in?
 function Dungeons:LeftOutside(dungeon)
 	local quests = self:VisibleQuests(dungeon)
 	for i = 1, #quests do
 		local quest = quests[i]
-		if not questDone(quest.id) and not questHeld(quest.id) and (quest.start or self:ChainPending(quest)) and ns:PlayerLevel() >= (quest.minLevel or 1) then
+		if not questDone(quest.id) and not questHeld(quest.id) and self:CanFetch(dungeon, quest) and ns:PlayerLevel() >= (quest.minLevel or 1) then
 			return true
 		end
 	end
@@ -839,6 +872,29 @@ function Dungeons:ChainPending(quest)
 	return false
 end
 
+-- What has to be handed in first, when no step of a trip leads there. A dungeon of its own may still hold it.
+function Dungeons:Gate(quest)
+	local chain = quest.chain or {}
+	local own = {}
+	for i = 1, #chain + 1 do
+		local id = (chain[i] or quest).id
+		local needs = not questDone(id) and not questHeld(id) and self.needs[id]
+		local open, first = 0, nil
+		for n = 1, needs and #needs or 0 do
+			if own[needs[n][1]] or questDone(needs[n][1]) then
+				open = open + 1
+			else
+				first = first or needs[n]
+			end
+		end
+		if first and (needs.all or open == 0) then
+			return first[1], ns.Quest:Title(first[1]) or first[2], id
+		end
+		own[id] = true
+	end
+	return nil
+end
+
 function Dungeons:QuestStatus(quest)
 	if not quest then
 		return "unknown"
@@ -849,7 +905,7 @@ function Dungeons:QuestStatus(quest)
 	if questHeld(quest.id) then
 		return "log"
 	end
-	if self:ChainPending(quest) then
+	if self:ChainPending(quest) or self:Gate(quest) then
 		return "chain"
 	end
 	if quest.drop or quest.inside then
@@ -918,6 +974,9 @@ local function addStep(lines, step)
 	if step.ready then
 		addLine(lines, "ready")
 	end
+	if step.after then
+		addLine(lines, "after " .. step.after)
+	end
 	if step.speak then
 		addLine(lines, "speak")
 	end
@@ -935,12 +994,16 @@ local function addStep(lines, step)
 	addLine(lines, "")
 end
 
-local function addChainSteps(self, lines, quest, only, seen)
+-- stop: the link that is not open yet.
+local function addChainSteps(self, lines, quest, only, seen, stop)
 	if not quest.chain then
 		return
 	end
 	for i = 1, #quest.chain do
 		local link = quest.chain[i]
+		if link.id == stop then
+			return
+		end
 		if not questDone(link.id) and not (seen and seen[link.id]) then
 			if seen then
 				seen[link.id] = true
@@ -971,21 +1034,24 @@ local function addChainSteps(self, lines, quest, only, seen)
 					})
 				end
 			end
+			-- Done in another dungeon: the way leads there first.
+			local other = not link.work and self:DungeonForQuest(link)
+			local work = link.work or other and { action = "quest", mapId = other.mapId, x = other.x, y = other.y, note = L["Finish %s in %s."]:format(self:QuestTitle(link), other.name) }
 			-- The text is written once, when the trip starts. A quest taken on the way still counts its own goals,
 			-- and one that starts from a drop has been named above.
-			if link.work and not questReady(link.id) and (questHeld(link.id) or not link.drop) then
+			if work and not questReady(link.id) and (questHeld(link.id) or not link.drop) then
 				addStep(lines, {
 					only = only,
-					note = link.work.note,
+					note = work.note,
 					tip = L["Finish this chain step before the dungeon quest opens."],
-					action = link.work.action or "collect",
+					action = work.action or "collect",
 					quest = link.id,
-					speak = link.work.speak,
-					mapId = link.work.mapId,
-					x = link.work.x,
-					y = link.work.y,
-					names = link.work.names,
-					also = link.work.also,
+					speak = work.speak,
+					mapId = work.mapId,
+					x = work.x,
+					y = work.y,
+					names = work.names,
+					also = work.also,
 				})
 			end
 			addStep(lines, {
@@ -1033,7 +1099,7 @@ function Dungeons:HandIns(dungeon)
 	local linked, left, sorted = {}, {}, {}
 	for i = 1, #quests do
 		for l = 1, quests[i].chain and #quests[i].chain or 0 do
-			linked[quests[i].chain[l].id] = true
+			linked[quests[i].chain[l].id] = not self:OwnLink(dungeon, { chain = { quests[i].chain[l] } })
 		end
 	end
 	for i = 1, #quests do
@@ -1161,22 +1227,43 @@ function Dungeons:BuildJourneyText(dungeon)
 	local only = nil
 	local seen = {}
 	local fetch = self:FarthestFirst(dungeon, quests)
+	local later, waiting = {}, {}
+	local function take(quest, tip, after)
+		addStep(lines, {
+			only = only,
+			note = L["Take %s from %s."]:format(self:QuestTitle(quest), quest.start.npc or L["the quest giver"]),
+			tip = tip,
+			after = after or quest.chain and quest.chain[#quest.chain].id,
+			action = "accept",
+			quest = quest.id,
+			mapId = quest.start.mapId,
+			x = quest.start.x,
+			y = quest.start.y,
+		})
+	end
 	for i = 1, #fetch do
 		local quest = fetch[i]
-		if not questDone(quest.id) and (questHeld(quest.id) or ns:PlayerLevel() >= (quest.minLevel or 1)) then
+		local open = not questDone(quest.id) and not questHeld(quest.id) and ns:PlayerLevel() >= (quest.minLevel or 1)
+		local gate, name, stop = nil, nil, nil
+		if open then
+			gate, name, stop = self:Gate(quest)
+		end
+		if gate then
+			if self:OwnLink(dungeon, { chain = { { id = gate } } }) then
+				later[#later + 1] = quest.start and { quest = quest, after = gate } or nil
+			else
+				addChainSteps(self, lines, quest, only, seen, stop)
+				local title = self:QuestTitle(quest)
+				waiting[#waiting + 1] = title == name and L["%s needs an earlier quest of the same name."]:format(title) or L["%s opens after %s."]:format(title, name)
+			end
+		elseif open and self:OwnLink(dungeon, quest) then
+			later[#later + 1] = quest.start and { quest = quest } or nil
+		elseif open then
 			addChainSteps(self, lines, quest, only, seen)
-			if quest.start and not questHeld(quest.id) and not self:ChainPending(quest) and not seen[quest.id] then
+			-- The chain is done by the time the trip gets here, so its last quest is fetched as well.
+			if quest.start and not seen[quest.id] then
 				seen[quest.id] = true
-				addStep(lines, {
-					only = only,
-					note = L["Take %s from %s."]:format(self:QuestTitle(quest), quest.start.npc or L["the quest giver"]),
-					tip = quest.chain and L["This dungeon quest sits at the end of a chain."] or L["Pick this up before you enter."],
-					action = "accept",
-					quest = quest.id,
-					mapId = quest.start.mapId,
-					x = quest.start.x,
-					y = quest.start.y,
-				})
+				take(quest, quest.chain and L["This dungeon quest sits at the end of a chain."] or L["Pick this up before you enter."])
 			end
 		end
 	end
@@ -1188,10 +1275,18 @@ function Dungeons:BuildJourneyText(dungeon)
 		end
 	end
 	local tip = dungeon.place and dungeon.place .. "." or ""
+	tip = #inside > 0 and tip .. " " .. L["Starts inside: %s."]:format(table.concat(inside, ", ")) or tip
+	-- The card has room for two of them. The list of the dungeon names them all.
+	if #waiting > 2 then
+		waiting = { L["%d quests need an earlier quest. The dungeon list says which."]:format(#waiting) }
+	end
+	for i = 1, #waiting do
+		tip = tip .. " " .. waiting[i]
+	end
 	addStep(lines, {
 		only = only,
 		note = (self:AllDone(dungeon) and L["You have done every quest in %s. This is the way to the entrance."] or L["Meet your group at %s."]):format(dungeon.name),
-		tip = #inside > 0 and tip .. " " .. L["Starts inside: %s."]:format(table.concat(inside, ", ")) or tip,
+		tip = tip,
 		enter = dungeon.id,
 		confirm = true,
 		mapId = dungeon.mapId,
@@ -1211,6 +1306,10 @@ function Dungeons:BuildJourneyText(dungeon)
 			x = home[i].x,
 			y = home[i].y,
 		})
+	end
+
+	for i = 1, #later do
+		take(later[i].quest, L["This dungeon quest sits at the end of a chain."], later[i].after)
 	end
 
 	return table.concat(lines, "\n")

@@ -1033,7 +1033,12 @@ function Viewer:ShowDungeonDetail(quest)
 	local beside = 18 + Skin.TextHeight(panel.giver, "body") + Skin.TextHeight(panel.place, "caption") + Skin.TextHeight(panel.status, "caption")
 	panel.about:SetPoint("TOPLEFT", panel.portraitBack, "BOTTOMLEFT", 0, -14 - math.max(0, beside - 84))
 	ns:LoadWords("dungeons")
-	panel.about:SetText(ns:Say((note and note.about) or quest.tip or ""))
+	local about = ns:Say((note and note.about) or quest.tip or "")
+	local gate, first = nil, nil
+	if ns.Dungeons:QuestStatus(quest) == "chain" then
+		gate, first = ns.Dungeons:Gate(quest)
+	end
+	panel.about:SetText(gate and about .. " " .. (first == ns.Dungeons:QuestTitle(quest) and L["%s needs an earlier quest of the same name."] or L["Opens after %s."]):format(first) or about)
 	Skin.Ink(panel.about, "text")
 	Skin.Ink(panel.rewardHead, "text")
 

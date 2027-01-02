@@ -6268,8 +6268,10 @@ Take Rare Books from Marshal Dughan.
 Aceite {q91777|Rare Books} com Marshal Dughan.
 Scout Jasperlode Mine north of the Tower of Azora road.
 Explore a {a54|Jasperlode Mine}, ao norte da estrada da {a91|Tower of Azora}.
-Geosculptor Yip and Mother Fang in Jasperlode drop the two rare library books. Skip if those books are not needed.
-Geosculptor Yip e Mother Fang, em Jasperlode, deixam cair os dois livros raros da biblioteca. Pule se não precisar deles.
+Geosculptor Yip and Mother Fang in Jasperlode drop the two rare library books.
+Geosculptor Yip e Mother Fang, em Jasperlode, deixam cair os dois livros raros da biblioteca.
+Bring both library books to Brother Paxton in Northshire Abbey.
+Leve os dois livros da biblioteca a Brother Paxton, na Abadia de Northshire.
 Report Jasperlode to Marshal Dughan.
 Informe Marshal Dughan sobre Jasperlode.
 Take Westbrook Garrison Needs Help! from Marshal Dughan.

@@ -428,7 +428,7 @@ also 1429 64.80 56.90
 
 step
 only Human
-note Geosculptor Yip and Mother Fang in Jasperlode drop the two rare library books. Skip if those books are not needed.
+note Geosculptor Yip and Mother Fang in Jasperlode drop the two rare library books.
 collect 91777
 goto 1429 61.40 48.90
 
@@ -656,6 +656,13 @@ after 76
 accept 239
 unless 11
 goto 1429 42.11 65.93
+
+step
+only Human
+note Bring both library books to Brother Paxton in Northshire Abbey.
+ready
+turnin 91777
+goto 1429 49.61 40.41
 
 step
 only Human
