@@ -270,6 +270,7 @@ L["No repair vendor is listed for this area yet."] = "Ainda não há quem conser
 L["Guiding to %s in %s for repairs."] = "Guiando até %s em %s para consertar."
 L["Repair with %s"] = "Conserte com %s"
 L["Repair"] = "Consertar"
+L["1 skill ready"] = "1 habilidade pronta"
 L["%d skills ready"] = "%d habilidades prontas"
 L["Lowest gear %d%%"] = "Pior peça em %d%%"
 L["Also here"] = "Também aqui"

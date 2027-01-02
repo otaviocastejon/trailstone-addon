@@ -115,15 +115,32 @@ local function catalogMatch(name, rank)
 	return nil
 end
 
+-- A trainer of the own class with a higher rank in store, and nothing for now, has nothing left to teach.
+-- One who only opens portals, or stops at level 6, does not say that.
+local function teachesOn(later)
+	for i = 1, #later do
+		local rank = rankNumber(later[i].rank)
+		if rank and rank > 1 and catalogMatch(later[i].name, later[i].rank) then
+			return true
+		end
+	end
+	return false
+end
+
 function Skills:FromTrainer()
 	local trainerType = Compat.TrainerType()
 	if trainerType and trainerType ~= 0 then
 		return nil
 	end
-	local services = Compat.OpenTrainerServices()
+	local services, later = Compat.OpenTrainerServices()
 	if #services == 0 then
+		if later and teachesOn(later) then
+			self.live, self.learned = nil, true
+			return {}
+		end
 		return nil
 	end
+	self.learned = nil
 	local pending = {}
 	for i = 1, #services do
 		local service = services[i]
@@ -157,25 +174,28 @@ function Skills:FromSpellbook()
 		local spell = future[i]
 		if (spell.level or 0) <= level and not alreadyHave(spell.spellID, spell.name, spell.rank) then
 			local catalog = catalogForClass()
-			local cost, exact = nil, false
+			local cost, exact, elsewhere = nil, false, false
 			if catalog then
 				for c = 1, #catalog do
 					if catalog[c].id == spell.spellID then
 						cost = catalog[c].cost
 						exact = cost ~= nil
+						elsewhere = not exact
 						break
 					end
 				end
 			end
-			pending[#pending + 1] = fillSpell({
-				spellID = spell.spellID,
-				name = spell.name,
-				rank = spell.rank,
-				icon = spell.icon,
-				level = spell.level or 0,
-				cost = cost,
-				exact = exact,
-			})
+			if not elsewhere then
+				pending[#pending + 1] = fillSpell({
+					spellID = spell.spellID,
+					name = spell.name,
+					rank = spell.rank,
+					icon = spell.icon,
+					level = spell.level or 0,
+					cost = cost,
+					exact = exact,
+				})
+			end
 		end
 	end
 	if #pending == 0 then
@@ -202,7 +222,8 @@ function Skills:FromCatalog()
 	end
 	local pending = {}
 	for _, row in pairs(nextByName) do
-		if row.level <= level then
+		-- No cost: a quest, a book, or a pet teaches it, and the higher ranks wait for that one.
+		if row.level <= level and row.cost and (not row.needs or Compat.SpellKnown(row.needs)) then
 			pending[#pending + 1] = fillSpell({
 				spellID = row.id,
 				name = row.name,
@@ -260,6 +281,10 @@ function Skills:Scan()
 		if #still > 0 then
 			return still
 		end
+	end
+	-- Seen at the trainer, until the next level.
+	if self.learned then
+		return {}
 	end
 	local book = self:FromSpellbook()
 	if book then
@@ -334,6 +359,6 @@ function Skills:Fingerprint()
 end
 
 function Skills:ClearLive()
-	self.live = nil
+	self.live, self.learned = nil, nil
 	self:Invalidate()
 end

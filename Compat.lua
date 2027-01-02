@@ -1347,6 +1347,10 @@ function Compat.FutureSpells()
 	return found
 end
 
+local function truthy(value)
+	return value == true or value == 1
+end
+
 function Compat.TrainerType()
 	if C_Trainer and C_Trainer.GetTrainerType then
 		return Compat.Number(Compat.Call(C_Trainer.GetTrainerType))
@@ -1357,8 +1361,10 @@ function Compat.TrainerType()
 	return nil
 end
 
+-- What the open trainer teaches now, and what waits for a higher level.
+-- The second is nil when the player's own filter hides lessons: then an empty list says nothing.
 function Compat.OpenTrainerServices()
-	local list = {}
+	local list, later = {}, {}
 	if not GetNumTrainerServices or not GetTrainerServiceInfo then
 		return list
 	end
@@ -1378,7 +1384,10 @@ function Compat.OpenTrainerServices()
 	end
 	for i = 1, count do
 		local ok, name, rank, category = pcall(GetTrainerServiceInfo, i)
-		if ok and not Compat.IsSecret(name) and type(name) == "string" and name ~= "" and category == "available" then
+		local named = ok and not Compat.IsSecret(name) and type(name) == "string" and name ~= ""
+		if named and category == "unavailable" then
+			later[#later + 1] = { name = name, rank = (not Compat.IsSecret(rank) and type(rank) == "string") and rank or "" }
+		elseif named and category == "available" then
 			local icon = GetTrainerServiceIcon and Compat.Call(GetTrainerServiceIcon, i)
 			local cost = GetTrainerServiceCost and Compat.Number(Compat.Call(GetTrainerServiceCost, i))
 			local level = GetTrainerServiceLevelReq and Compat.Number(Compat.Call(GetTrainerServiceLevelReq, i))
@@ -1391,11 +1400,8 @@ function Compat.OpenTrainerServices()
 			}
 		end
 	end
-	return list
-end
-
-local function truthy(value)
-	return value == true or value == 1
+	local shown = not GetTrainerServiceTypeFilter or truthy(Compat.Call(GetTrainerServiceTypeFilter, "available"))
+	return list, shown and later or nil
 end
 
 local function mapPercent(pos)

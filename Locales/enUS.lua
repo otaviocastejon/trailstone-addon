@@ -282,6 +282,7 @@ L["No repair vendor is listed for this area yet."] = "No repair vendor is listed
 L["Guiding to %s in %s for repairs."] = "Guiding to %s in %s for repairs."
 L["Repair with %s"] = "Repair with %s"
 L["Repair"] = "Repair"
+L["1 skill ready"] = "1 skill ready"
 L["%d skills ready"] = "%d skills ready"
 L["Lowest gear %d%%"] = "Lowest gear %d%%"
 L["Northshire Abbey"] = "Northshire Abbey"
